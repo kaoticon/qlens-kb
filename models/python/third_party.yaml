@@ -1,0 +1,190 @@
+# Breadcrumb: qlens-kb / models/python/third_party.yaml
+- model: python.argon2
+  library:
+    ecosystem: python
+    purl: pkg:pypi/argon2-cffi
+  maturity: stable
+  refs:
+  - https://argon2-cffi.readthedocs.io/en/stable/
+  types:
+    argon2.PasswordHasher:
+      methods:
+        verify:
+          implies: argon2
+          operation: password_hash
+          symbols:
+          - argon2.PasswordHasher.verify
+  functions:
+    Argon2PasswordHash:
+      implies: argon2
+      operation: password_hash
+      symbols:
+      - argon2.low_level.hash_secret
+  tests:
+  - repo: https://github.com/hynek/argon2-cffi
+    commit: 5faaa4c335704e1323754db03ff447825007d092
+    path: tests/test_low_level.py
+    span: L117-L125
+    symbol: argon2.low_level.hash_secret
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: sha256:ca3b4e39e92514030f3063fd530efcc6a3e6b65a23e3380d60c6fa7a681cd539
+  - repo: https://github.com/hynek/argon2-cffi
+    commit: 5faaa4c335704e1323754db03ff447825007d092
+    path: tests/test_password_hasher.py
+    span: L92-L92
+    symbol: argon2.PasswordHasher.verify
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: sha256:1778b65a02a2948ae59e2f14b9f101c1f2f46a1952f58dd3b6ebb2ffabaac37b
+- model: python.m2crypto
+  library:
+    ecosystem: python
+    purl: pkg:pypi/m2crypto
+  maturity: stable
+  refs:
+  - https://m2crypto.readthedocs.io/
+  functions:
+    M2Crypto.SSL.Context:
+      implies: tls
+      operation: protocol_config
+      returns:
+        type: M2Crypto.SSL.Context
+      symbols:
+      - M2Crypto.SSL.Context
+    M2Crypto.X509.load_cert:
+      operation: key_load
+      symbols:
+      - M2Crypto.X509.load_cert
+      - M2Crypto.X509.load_cert_string
+      - M2Crypto.X509.load_cert_bio
+  tests:
+  - repo: https://github.com/cloudflare/cfssl
+    commit: 96259aa29c9cc9b2f4e04bad7d4bc152e5405dda
+    path: testdata/test.py
+    span: L6-L6
+    symbol: M2Crypto.X509.load_cert
+    expected_operation: key_load
+    source_sha256: sha256:bdae38c70089107b04f5ca1140064a3df29059c40db9935556ce359bc570881e
+  - repo: https://github.com/sailfishos-mirror/m2crypto
+    commit: f618131fe9a5679a42ea805c5bddd64f60693b1c
+    path: tests/test_x509.py
+    span: L519-L519
+    symbol: M2Crypto.X509.load_cert
+    expected_operation: key_load
+    source_sha256: sha256:636927190baccb0f5d2e32bdb05570a999486f07403bf6ae254ac9c650a757ff
+  - repo: https://github.com/sailfishos-mirror/m2crypto
+    commit: f618131fe9a5679a42ea805c5bddd64f60693b1c
+    path: tests/test_ssl.py
+    span: L202-L202
+    symbol: M2Crypto.SSL.Context
+    expected_operation: protocol_config
+    expected_algorithm: tls
+    source_sha256: sha256:6eaf6d3edcc2186cb94ed3179d9a898565c85d1a348ea035f6f4aaaab8cde503
+  - repo: https://github.com/sailfishos-mirror/m2crypto
+    commit: f618131fe9a5679a42ea805c5bddd64f60693b1c
+    path: tests/test_x509.py
+    span: L566-L566
+    symbol: M2Crypto.X509.load_cert_string
+    expected_operation: key_load
+    source_sha256: sha256:636927190baccb0f5d2e32bdb05570a999486f07403bf6ae254ac9c650a757ff
+  - repo: https://github.com/sailfishos-mirror/m2crypto
+    commit: f618131fe9a5679a42ea805c5bddd64f60693b1c
+    path: tests/test_x509.py
+    span: L550-L550
+    symbol: M2Crypto.X509.load_cert_bio
+    expected_operation: key_load
+    source_sha256: sha256:636927190baccb0f5d2e32bdb05570a999486f07403bf6ae254ac9c650a757ff
+- model: python.m2ext
+  library:
+    ecosystem: python
+    purl: pkg:pypi/m2crypto
+  maturity: stable
+  refs:
+  - https://m2crypto.readthedocs.io/
+  types:
+    m2ext.SSL.Context:
+      methods:
+        load_verify_locations:
+          implies: tls
+          operation: protocol_config
+          symbols:
+          - m2ext.SSL.Context.load_verify_locations
+        validate_certificate:
+          operation: certificate_validation
+          symbols:
+          - m2ext.SSL.Context.validate_certificate
+  functions:
+    m2ext.SSL.Context:
+      implies: tls
+      operation: protocol_config
+      returns:
+        type: m2ext.SSL.Context
+      symbols:
+      - m2ext.SSL.Context
+  tests:
+  - repo: https://github.com/cloudflare/cfssl
+    commit: 96259aa29c9cc9b2f4e04bad7d4bc152e5405dda
+    path: testdata/test.py
+    span: L7-L7
+    symbol: m2ext.SSL.Context
+    expected_operation: protocol_config
+    expected_algorithm: tls
+    source_sha256: sha256:bdae38c70089107b04f5ca1140064a3df29059c40db9935556ce359bc570881e
+  - repo: https://github.com/cloudflare/cfssl
+    commit: 96259aa29c9cc9b2f4e04bad7d4bc152e5405dda
+    path: testdata/test.py
+    span: L8-L8
+    symbol: m2ext.SSL.Context.load_verify_locations
+    expected_operation: protocol_config
+    expected_algorithm: tls
+    source_sha256: sha256:bdae38c70089107b04f5ca1140064a3df29059c40db9935556ce359bc570881e
+  - repo: https://github.com/cloudflare/cfssl
+    commit: 96259aa29c9cc9b2f4e04bad7d4bc152e5405dda
+    path: testdata/test.py
+    span: L9-L9
+    symbol: m2ext.SSL.Context.validate_certificate
+    expected_operation: certificate_validation
+    source_sha256: sha256:bdae38c70089107b04f5ca1140064a3df29059c40db9935556ce359bc570881e
+- model: python.gcp_kms
+  library:
+    ecosystem: python
+    purl: pkg:pypi/google-cloud-kms
+  maturity: stable
+  required_module: google.cloud.kms
+  refs:
+  - https://cloud.google.com/kms/docs/reference/rest
+  functions:
+    GcpKmsAsymmetricSign:
+      operation: sign
+      symbols:
+      - google.cloud.kms.KeyManagementServiceClient.asymmetric_sign
+  tests:
+  - repo: https://github.com/GoogleCloudPlatform/python-docs-samples
+    commit: acf978a10853211daf83585e08d523fbf1abac5d
+    path: kms/snippets/sign_asymmetric.py
+    span: L73-L79
+    symbol: google.cloud.kms.KeyManagementServiceClient.asymmetric_sign
+    expected_operation: sign
+    source_sha256: sha256:7c8c1a16f8a385cd2c6ec00ec1ae65ba159cc21735f187fd480ca99c58bf3cb9
+- model: python.azure_kms
+  library:
+    ecosystem: python
+    purl: pkg:pypi/azure-keyvault-keys
+  maturity: stable
+  required_module: azure.keyvault
+  refs:
+  - https://learn.microsoft.com/en-us/python/api/azure-keyvault-keys/
+  functions:
+    AzureKeyVaultWrapKey:
+      operation: key_wrap
+      symbols:
+      - azure.keyvault.keys.crypto.CryptographyClient.wrap_key
+  tests:
+  - repo: https://github.com/Azure/azure-sdk-for-python
+    commit: 6cea2c95b7d7fddac85781f69ad73d05d4649699
+    path: sdk/keyvault/azure-keyvault-keys/tests/test_crypto_client.py
+    span: L898-L898
+    symbol: azure.keyvault.keys.crypto.CryptographyClient.wrap_key
+    expected_operation: key_wrap
+    source_sha256: sha256:4f4f28146ff1bff3efa46e18072fd992fb86017a6044dc598301055f861a12a8

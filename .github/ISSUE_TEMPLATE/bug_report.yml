@@ -1,0 +1,36 @@
+name: Data bug report
+description: Report an incorrect API model, alias, algorithm entry, policy rule, recipe, or sink definition.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not disclose unsafe guidance or suspected tampering publicly. Use [GitHub private vulnerability reporting](https://github.com/kaoticon/qlens-kb/security/advisories/new) instead (see `SECURITY.md`).
+  - type: input
+    id: model_or_entry
+    attributes:
+      label: Model, alias, policy, or file path
+      placeholder: e.g. models/python/bcrypt.yaml or algorithms/families.yaml
+    validations:
+      required: true
+  - type: input
+    id: kb_version
+    attributes:
+      label: KB version or archive SHA-256
+      placeholder: e.g. 1.0.0 or sha256:...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Pinned upstream citation
+      description: Upstream repository URL, 40-char commit SHA, file path, line span, and expected vs actual semantics.
+    validations:
+      required: true
+  - type: textarea
+    id: refs
+    attributes:
+      label: Primary-source references
+      description: Links to official library docs, RFCs, or standards supporting the correction.
+    validations:
+      required: false

@@ -1,0 +1,2700 @@
+# Breadcrumb: qlens-kb / models/js/node-crypto.yaml
+- model: js.node.crypto
+  library:
+    ecosystem: js
+    purl: pkg:generic/nodejs
+  maturity: stable
+  module_aliases:
+    crypto: node:crypto
+    node:crypto: node:crypto
+    nodeCrypto: node:crypto
+    tls: node:tls
+    node:tls: node:tls
+    https: node:https
+    node:https: node:https
+    http2: node:http2
+    node:http2: node:http2
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://nodejs.org/api/tls.html
+  - https://nodejs.org/api/https.html
+  - https://nodejs.org/api/http2.html
+  types:
+    node:crypto.Hash:
+      factory:
+      - params:
+        - index: 0
+          meaning: algorithm
+        - index: 1
+          optional: true
+          meaning: options
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: node:crypto.createHash
+        operation: hash
+      - operation: hash
+        params:
+        - index: 0
+          meaning: algorithm
+        - index: 1
+          optional: true
+          meaning: options
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: crypto.createHash
+      methods:
+        digest:
+          operation: hash
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - node:crypto.Hash.digest
+          params:
+          - index: 0
+            optional: true
+            meaning: output_encoding
+        update:
+          params:
+          - index: 0
+            meaning: data_in
+          - index: 1
+            optional: true
+            meaning: input_encoding
+          returns:
+            binds: this
+          lifecycle: update
+          symbols:
+          - node:crypto.Hash.update
+      operation: hash
+      operation_from:
+        algorithm_from: algorithm
+    node:crypto.Hmac:
+      factory:
+      - params:
+        - index: 0
+          meaning: algorithm
+        - index: 1
+          meaning: key
+        returns:
+          binds: this
+        lifecycle: one_shot
+        symbol: node:crypto.createHmac
+      implies: hmac
+      methods:
+        digest:
+          operation: mac
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - node:crypto.Hmac.digest
+        update:
+          params:
+          - index: 0
+            meaning: data_in
+          returns:
+            binds: this
+          lifecycle: update
+          symbols:
+          - node:crypto.Hmac.update
+      operation: mac
+      operation_from:
+        algorithm_from: algorithm
+    node:crypto.KeyObject:
+      methods:
+        toCryptoKey:
+          operation: key_load
+          params:
+          - index: 0
+            meaning: algorithm
+          returns:
+            type: webcrypto.CryptoKey
+          lifecycle: key_load
+          symbols:
+          - node:crypto.KeyObject.toCryptoKey
+    node:crypto.KeyPairOptions:
+      fields:
+        algorithm:
+          meaning: algorithm
+        iv:
+          meaning: iv
+        key:
+          meaning: key
+        modulusLength:
+          meaning: key_size
+        namedCurve:
+          meaning: curve
+    node:crypto.Sign:
+      factory:
+      - params:
+        - index: 0
+          meaning: algorithm
+        returns:
+          binds: this
+        lifecycle: one_shot
+        symbol: node:crypto.createSign
+        when_arg:
+        - in:
+          - SHA256
+          - sha256
+          - SHA-256
+          - sha-256
+          index: 0
+          then:
+            implies: rsassa-pkcs1-v1-5?hash=sha-256
+            params: []
+        - in:
+          - SHA384
+          - sha384
+          - SHA-384
+          - sha-384
+          index: 0
+          then:
+            implies: rsassa-pkcs1-v1-5?hash=sha-384
+            params: []
+        - in:
+          - SHA512
+          - sha512
+          - SHA-512
+          - sha-512
+          index: 0
+          then:
+            implies: rsassa-pkcs1-v1-5?hash=sha-512
+            params: []
+        - in:
+          - SHA1
+          - sha1
+          - SHA-1
+          - sha-1
+          index: 0
+          then:
+            implies: rsassa-pkcs1-v1-5?hash=sha-1
+            params: []
+        - in:
+          - SHA224
+          - sha224
+          - SHA-224
+          - sha-224
+          index: 0
+          then:
+            implies: rsassa-pkcs1-v1-5?hash=sha-224
+            params: []
+      implies: rsassa-pkcs1-v1-5
+      methods:
+        sign:
+          operation: sign
+          params:
+          - index: 0
+            meaning: key
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - node:crypto.Sign.sign
+        update:
+          params:
+          - index: 0
+            meaning: data_in
+          returns:
+            binds: this
+          lifecycle: update
+          symbols:
+          - node:crypto.Sign.update
+      operation: sign
+      operation_from:
+        algorithm_from: algorithm
+    node:tls.SecureContextOptions:
+      fields:
+        ciphers:
+          meaning: cipher_suites
+        ecdhCurve:
+          meaning: curve
+        maxVersion:
+          meaning: protocol_version
+        minVersion:
+          meaning: protocol_version
+    node:crypto.Cipheriv:
+      methods:
+        final:
+          operation: encrypt
+          params:
+          - index: 0
+            optional: true
+            meaning: output_encoding
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - node:crypto.Cipheriv.final
+        getAuthTag:
+          returns:
+            binds: data_out
+          lifecycle: unknown
+          symbols:
+          - node:crypto.Cipheriv.getAuthTag
+        setAAD:
+          params:
+          - index: 0
+            meaning: associated_data
+          returns:
+            binds: this
+          lifecycle: configure
+          symbols:
+          - node:crypto.Cipheriv.setAAD
+        update:
+          params:
+          - index: 0
+            meaning: data_in
+          - index: 1
+            optional: true
+            meaning: input_encoding
+          - index: 2
+            optional: true
+            meaning: output_encoding
+          returns:
+            binds: data_out
+          lifecycle: update
+          symbols:
+          - node:crypto.Cipheriv.update
+    node:crypto.Decipheriv:
+      methods:
+        final:
+          operation: decrypt
+          params:
+          - index: 0
+            optional: true
+            meaning: output_encoding
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - node:crypto.Decipheriv.final
+        setAAD:
+          params:
+          - index: 0
+            meaning: associated_data
+          returns:
+            binds: this
+          lifecycle: configure
+          symbols:
+          - node:crypto.Decipheriv.setAAD
+        setAuthTag:
+          params:
+          - index: 0
+            meaning: authentication_tag
+          returns:
+            binds: this
+          lifecycle: configure
+          symbols:
+          - node:crypto.Decipheriv.setAuthTag
+        update:
+          params:
+          - index: 0
+            meaning: data_in
+          - index: 1
+            optional: true
+            meaning: input_encoding
+          - index: 2
+            optional: true
+            meaning: output_encoding
+          returns:
+            binds: data_out
+          lifecycle: update
+          symbols:
+          - node:crypto.Decipheriv.update
+    node:crypto.ECDH:
+      implies: ecdh
+      methods:
+        computeSecret:
+          operation: key_agreement
+          params:
+          - index: 0
+            meaning: public_key
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - node:crypto.ECDH.computeSecret
+        setPrivateKey:
+          params:
+          - index: 0
+            meaning: private_key
+          returns:
+            binds: this
+          lifecycle: configure
+          symbols:
+          - node:crypto.ECDH.setPrivateKey
+      operation: key_agreement
+    node:crypto.Verify:
+      methods:
+        end:
+          returns:
+            binds: this
+          lifecycle: configure
+          symbols:
+          - node:crypto.Verify.end
+        update:
+          params:
+          - index: 0
+            meaning: data_in
+          returns:
+            binds: this
+          lifecycle: update
+          symbols:
+          - node:crypto.Verify.update
+        verify:
+          operation: verify
+          params:
+          - index: 0
+            meaning: key
+          - index: 1
+            meaning: signature
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - node:crypto.Verify.verify
+      operation: verify
+  functions:
+    '@aws-sdk/client-kms.KMSClient.send':
+      operation: key_generation
+      symbols:
+      - '@aws-sdk/client-kms.KMSClient.send'
+      - '@aws-sdk/client-kms.GenerateDataKeyCommand'
+      - GenerateDataKeyCommand
+    node:crypto.KeyObject.export:
+      lifecycle: unknown
+      symbols:
+      - node:crypto.KeyObject.export
+    node:crypto.createCipheriv:
+      operation: encrypt
+      params:
+      - index: 0
+        meaning: algorithm
+      - index: 1
+        meaning: key
+      - index: 2
+        meaning: iv
+      - index: 3
+        optional: true
+        meaning: options
+        fields:
+        - path: authTagLength
+          meaning: tag_length
+      returns:
+        type: node:crypto.Cipheriv
+      symbols:
+      - node:crypto.createCipheriv
+      - crypto.createCipheriv
+      - createCipheriv
+      - node:crypto.createCipher
+      - crypto.createCipher
+      - createCipher
+      lifecycle: factory
+    node:crypto.createDecipheriv:
+      operation: decrypt
+      params:
+      - index: 0
+        meaning: algorithm
+      - index: 1
+        meaning: key
+      - index: 2
+        meaning: iv
+      - index: 3
+        optional: true
+        meaning: options
+        fields:
+        - path: authTagLength
+          meaning: tag_length
+      returns:
+        type: node:crypto.Decipheriv
+      symbols:
+      - node:crypto.createDecipheriv
+      - crypto.createDecipheriv
+      - createDecipheriv
+      - node:crypto.createDecipher
+      - crypto.createDecipher
+      - createDecipher
+      lifecycle: factory
+    node:crypto.createECDH:
+      implies: ecdh
+      operation: key_agreement
+      params:
+      - index: 0
+        meaning: curve
+      returns:
+        type: node:crypto.ECDH
+      symbols:
+      - node:crypto.createECDH
+      - crypto.createECDH
+      - createECDH
+    node:crypto.createPrivateKey:
+      operation: key_load
+      params:
+      - index: 0
+        meaning: key
+      returns:
+        type: node:crypto.KeyObject
+      symbols:
+      - node:crypto.createPrivateKey
+      - crypto.createPrivateKey
+      - createPrivateKey
+    node:crypto.createPublicKey:
+      operation: key_load
+      params:
+      - index: 0
+        meaning: key
+      returns:
+        type: node:crypto.KeyObject
+      symbols:
+      - node:crypto.createPublicKey
+      - crypto.createPublicKey
+      - createPublicKey
+      when_arg:
+      - arg_type_in:
+        - node:crypto.KeyObject
+        index: 0
+        then:
+          lifecycle: unknown
+          clear:
+          - operation
+    node:crypto.createSecretKey:
+      operation: key_load
+      params:
+      - index: 0
+        meaning: key
+      symbols:
+      - node:crypto.createSecretKey
+      - crypto.createSecretKey
+      - createSecretKey
+    node:crypto.createVerify:
+      operation: verify
+      params:
+      - index: 0
+        meaning: algorithm
+      returns:
+        type: node:crypto.Verify
+      symbols:
+      - node:crypto.createVerify
+      - crypto.createVerify
+      - createVerify
+      - node:crypto.verify
+      - crypto.verify
+      when_arg:
+      - in:
+        - SHA256
+        - sha256
+        - SHA-256
+        - sha-256
+        index: 0
+        then:
+          implies: rsassa-pkcs1-v1-5?hash=sha-256
+          params: []
+      - in:
+        - SHA384
+        - sha384
+        - SHA-384
+        - sha-384
+        index: 0
+        then:
+          implies: rsassa-pkcs1-v1-5?hash=sha-384
+          params: []
+      - in:
+        - SHA512
+        - sha512
+        - SHA-512
+        - sha-512
+        index: 0
+        then:
+          implies: rsassa-pkcs1-v1-5?hash=sha-512
+          params: []
+      - in:
+        - SHA1
+        - sha1
+        - SHA-1
+        - sha-1
+        index: 0
+        then:
+          implies: rsassa-pkcs1-v1-5?hash=sha-1
+          params: []
+      - in:
+        - SHA224
+        - sha224
+        - SHA-224
+        - sha-224
+        index: 0
+        then:
+          implies: rsassa-pkcs1-v1-5?hash=sha-224
+          params: []
+    node:crypto.diffieHellman:
+      operation: key_agreement
+      params:
+      - index: 0
+        meaning: algorithm_params
+        fields:
+        - path: privateKey
+          meaning: private_key
+        - path: publicKey
+          meaning: public_key
+      symbols:
+      - node:crypto.diffieHellman
+      - crypto.diffieHellman
+      - diffieHellman
+    node:crypto.generateKeyPairSync:
+      operation: key_generation
+      params:
+      - index: 0
+        meaning: algorithm
+      - index: 1
+        meaning: algorithm_params
+        fields:
+        - path: modulusLength
+          meaning: key_size
+        - path: namedCurve
+          meaning: curve
+        - path: publicExponent
+          meaning: public_exponent
+      symbols:
+      - node:crypto.generateKeyPairSync
+      - crypto.generateKeyPairSync
+      - generateKeyPairSync
+      - node:crypto.generateKeyPair
+      - crypto.generateKeyPair
+      - generateKeyPair
+      when_arg:
+      - in:
+        - ec
+        - EC
+        index: 0
+        then:
+          implies: ecdsa
+          params:
+          - index: 1
+            meaning: algorithm_params
+      - in:
+        - x25519
+        index: 0
+        then:
+          implies: x25519
+      - in:
+        - x448
+        index: 0
+        then:
+          implies: x448
+      - in:
+        - ed25519
+        index: 0
+        then:
+          implies: ed25519
+      - in:
+        - ed448
+        index: 0
+        then:
+          implies: ed448
+      - in:
+        - rsa-pss
+        index: 0
+        then:
+          implies: rsassa-pss
+      - in:
+        - dsa
+        index: 0
+        then:
+          implies: dsa
+      - in:
+        - dh
+        index: 0
+        then:
+          implies: dh
+      - in:
+        - ml-kem-512
+        index: 0
+        then:
+          implies: ml-kem@ML-KEM-512
+      - in:
+        - ml-kem-768
+        index: 0
+        then:
+          implies: ml-kem@ML-KEM-768
+      - in:
+        - ml-kem-1024
+        index: 0
+        then:
+          implies: ml-kem@ML-KEM-1024
+      - in:
+        - ml-dsa-44
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-44
+      - in:
+        - ml-dsa-65
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-65
+      - in:
+        - ml-dsa-87
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-87
+      - in:
+        - slh-dsa-sha2-128f
+        index: 0
+        then:
+          implies: slh-dsa@SLH-DSA-SHA2-128f
+      - in:
+        - slh-dsa-sha2-128s
+        index: 0
+        then:
+          implies: slh-dsa@SLH-DSA-SHA2-128s
+      - in:
+        - slh-dsa-sha2-192f
+        index: 0
+        then:
+          implies: slh-dsa@SLH-DSA-SHA2-192f
+      - in:
+        - slh-dsa-sha2-192s
+        index: 0
+        then:
+          implies: slh-dsa@SLH-DSA-SHA2-192s
+      - in:
+        - slh-dsa-sha2-256f
+        index: 0
+        then:
+          implies: slh-dsa@SLH-DSA-SHA2-256f
+      - in:
+        - slh-dsa-sha2-256s
+        index: 0
+        then:
+          implies: slh-dsa@SLH-DSA-SHA2-256s
+      - in:
+        - slh-dsa-shake-128f
+        index: 0
+        then:
+          implies: slh-dsa@SLH-DSA-SHAKE-128f
+      - in:
+        - slh-dsa-shake-128s
+        index: 0
+        then:
+          implies: slh-dsa@SLH-DSA-SHAKE-128s
+      - in:
+        - slh-dsa-shake-192f
+        index: 0
+        then:
+          implies: slh-dsa@SLH-DSA-SHAKE-192f
+      - in:
+        - slh-dsa-shake-192s
+        index: 0
+        then:
+          implies: slh-dsa@SLH-DSA-SHAKE-192s
+      - in:
+        - slh-dsa-shake-256f
+        index: 0
+        then:
+          implies: slh-dsa@SLH-DSA-SHAKE-256f
+      - in:
+        - slh-dsa-shake-256s
+        index: 0
+        then:
+          implies: slh-dsa@SLH-DSA-SHAKE-256s
+    node:crypto.hash:
+      operation: hash
+      params:
+      - index: 0
+        meaning: algorithm
+      - index: 1
+        meaning: data_in
+      - index: 2
+        optional: true
+        meaning: output_encoding
+      lifecycle: one_shot
+      symbols:
+      - node:crypto.hash
+      - crypto.hash
+    node:crypto.hkdf:
+      implies: hkdf
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: hash
+      - index: 1
+        meaning: key
+      - index: 2
+        meaning: salt
+      symbols:
+      - node:crypto.hkdf
+      - crypto.hkdf
+      - hkdf
+      - node:crypto.hkdfSync
+      - crypto.hkdfSync
+      - hkdfSync
+      - '@panva/hkdf.hkdf'
+      - '@panva/hkdf.default'
+    node:crypto.pbkdf2:
+      implies: pbkdf2
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: password
+      - index: 1
+        meaning: salt
+      - index: 2
+        meaning: iterations
+      - index: 4
+        meaning: hash
+      symbols:
+      - node:crypto.pbkdf2
+      - crypto.pbkdf2
+      - pbkdf2
+      - node:crypto.pbkdf2Sync
+      - crypto.pbkdf2Sync
+      - pbkdf2Sync
+    node:crypto.privateDecrypt:
+      implies: rsaes-oaep
+      operation: decrypt
+      params:
+      - index: 0
+        meaning: key
+      - index: 1
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - node:crypto.privateDecrypt
+      - crypto.privateDecrypt
+      - privateDecrypt
+      - forge.pki.rsa.decrypt
+    node:crypto.publicEncrypt:
+      implies: rsaes-oaep
+      operation: encrypt
+      params:
+      - index: 0
+        meaning: key
+      - index: 1
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - node:crypto.publicEncrypt
+      - crypto.publicEncrypt
+      - publicEncrypt
+      - forge.pki.rsa.encrypt
+    node:crypto.randomBytes:
+      implies: csprng
+      operation: random
+      symbols:
+      - node:crypto.randomBytes
+      - crypto.randomBytes
+      - randomBytes
+      - node:crypto.randomFillSync
+      - crypto.randomFillSync
+      - randomFillSync
+      - node:crypto.randomFill
+      - crypto.randomFill
+      - randomFill
+      - node:crypto.randomUUID
+      - crypto.randomUUID
+      - randomUUID
+      - globalThis.crypto.randomUUID
+      - window.crypto.randomUUID
+      - self.crypto.randomUUID
+      - node:crypto.randomInt
+      - crypto.randomInt
+      - randomInt
+    node:crypto.scrypt:
+      implies: scrypt
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: password
+      - index: 1
+        meaning: salt
+      symbols:
+      - node:crypto.scrypt
+      - crypto.scrypt
+      - scrypt
+      - node:crypto.scryptSync
+      - crypto.scryptSync
+      - scryptSync
+    node:crypto.sign:
+      operation: sign
+      params:
+      - index: 0
+        meaning: algorithm
+      lifecycle: one_shot
+      symbols:
+      - node:crypto.sign
+      - crypto.sign
+      when_arg:
+      - in:
+        - SHA256
+        - sha256
+        - SHA-256
+        - sha-256
+        index: 0
+        then:
+          implies: rsassa-pkcs1-v1-5?hash=sha-256
+          params: []
+      - in:
+        - SHA384
+        - sha384
+        - SHA-384
+        - sha-384
+        index: 0
+        then:
+          implies: rsassa-pkcs1-v1-5?hash=sha-384
+          params: []
+      - in:
+        - SHA512
+        - sha512
+        - SHA-512
+        - sha-512
+        index: 0
+        then:
+          implies: rsassa-pkcs1-v1-5?hash=sha-512
+          params: []
+      - in:
+        - SHA1
+        - sha1
+        - SHA-1
+        - sha-1
+        index: 0
+        then:
+          implies: rsassa-pkcs1-v1-5?hash=sha-1
+          params: []
+      - in:
+        - SHA224
+        - sha224
+        - SHA-224
+        - sha-224
+        index: 0
+        then:
+          implies: rsassa-pkcs1-v1-5?hash=sha-224
+          params: []
+    node:crypto.timingSafeEqual:
+      operation: mac_verify
+      symbols:
+      - node:crypto.timingSafeEqual
+      - crypto.timingSafeEqual
+    node:http2.createSecureServer:
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 0
+        meaning: protocol_config
+        fields:
+        - path: ciphers
+          meaning: cipher_suites
+        - path: ecdhCurve
+          meaning: curve
+        - path: minVersion
+          meaning: min_protocol_version
+        - path: maxVersion
+          meaning: max_protocol_version
+        - path: rejectUnauthorized
+          meaning: tls_insecure_skip_verify
+        - path: requestCert
+          meaning: client_auth
+        - path: ca
+          meaning: ca_certificate
+        - path: cert
+          meaning: certificate
+        - path: key
+          meaning: key
+      symbols:
+      - node:http2.createSecureServer
+      - http2.createSecureServer
+    node:https.createServer:
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 0
+        meaning: protocol_config
+        fields:
+        - path: ciphers
+          meaning: cipher_suites
+        - path: ecdhCurve
+          meaning: curve
+        - path: minVersion
+          meaning: min_protocol_version
+        - path: maxVersion
+          meaning: max_protocol_version
+        - path: rejectUnauthorized
+          meaning: tls_insecure_skip_verify
+        - path: requestCert
+          meaning: client_auth
+        - path: ca
+          meaning: ca_certificate
+        - path: cert
+          meaning: certificate
+        - path: key
+          meaning: key
+      symbols:
+      - node:https.createServer
+      - https.createServer
+    node:https.request:
+      params:
+      - index: 0
+        meaning: protocol_config
+        fields:
+        - path: ciphers
+          meaning: cipher_suites
+        - path: ecdhCurve
+          meaning: curve
+        - path: minVersion
+          meaning: min_protocol_version
+        - path: maxVersion
+          meaning: max_protocol_version
+        - path: rejectUnauthorized
+          meaning: tls_insecure_skip_verify
+        - path: ca
+          meaning: ca_certificate
+        - path: cert
+          meaning: certificate
+        - path: key
+          meaning: key
+        - path: servername
+          meaning: server_name
+      - index: 1
+        meaning: protocol_config
+        fields:
+        - path: ciphers
+          meaning: cipher_suites
+        - path: ecdhCurve
+          meaning: curve
+        - path: minVersion
+          meaning: min_protocol_version
+        - path: maxVersion
+          meaning: max_protocol_version
+        - path: rejectUnauthorized
+          meaning: tls_insecure_skip_verify
+        - path: ca
+          meaning: ca_certificate
+        - path: cert
+          meaning: certificate
+        - path: key
+          meaning: key
+        - path: servername
+          meaning: server_name
+      lifecycle: unknown
+      symbols:
+      - node:https.request
+      - https.request
+      when_arg:
+      - field_equals:
+          field: rejectUnauthorized
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: rejectUnauthorized
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ca
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ca
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: cert
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: cert
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: key
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: key
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: pfx
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: pfx
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ciphers
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ciphers
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: minVersion
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: minVersion
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: maxVersion
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: maxVersion
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureProtocol
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureProtocol
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ecdhCurve
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ecdhCurve
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureOptions
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureOptions
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureContext
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureContext
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+    node:tls.TLSSocket.exportKeyingMaterial:
+      implies: tls-prf
+      operation: key_derivation
+      symbols:
+      - node:tls.TLSSocket.exportKeyingMaterial
+      - TLSSocket.exportKeyingMaterial
+      - tlsSocket.exportKeyingMaterial
+    node:tls.connect:
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 0
+        meaning: protocol_config
+        fields:
+        - path: ciphers
+          meaning: cipher_suites
+        - path: ecdhCurve
+          meaning: curve
+        - path: minVersion
+          meaning: min_protocol_version
+        - path: maxVersion
+          meaning: max_protocol_version
+        - path: rejectUnauthorized
+          meaning: tls_insecure_skip_verify
+        - path: ca
+          meaning: ca_certificate
+        - path: cert
+          meaning: certificate
+        - path: key
+          meaning: key
+        - path: servername
+          meaning: server_name
+      - index: 1
+        meaning: protocol_config
+        fields:
+        - path: ciphers
+          meaning: cipher_suites
+        - path: ecdhCurve
+          meaning: curve
+        - path: minVersion
+          meaning: min_protocol_version
+        - path: maxVersion
+          meaning: max_protocol_version
+        - path: rejectUnauthorized
+          meaning: tls_insecure_skip_verify
+        - path: ca
+          meaning: ca_certificate
+        - path: cert
+          meaning: certificate
+        - path: key
+          meaning: key
+        - path: servername
+          meaning: server_name
+      - index: 2
+        meaning: protocol_config
+        fields:
+        - path: ciphers
+          meaning: cipher_suites
+        - path: ecdhCurve
+          meaning: curve
+        - path: minVersion
+          meaning: min_protocol_version
+        - path: maxVersion
+          meaning: max_protocol_version
+        - path: rejectUnauthorized
+          meaning: tls_insecure_skip_verify
+        - path: ca
+          meaning: ca_certificate
+        - path: cert
+          meaning: certificate
+        - path: key
+          meaning: key
+        - path: servername
+          meaning: server_name
+      lifecycle: one_shot
+      symbols:
+      - node:tls.connect
+      - tls.connect
+      when_arg:
+      - field_equals:
+          field: rejectUnauthorized
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: rejectUnauthorized
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: rejectUnauthorized
+          value: '*'
+        index: 2
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ca
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ca
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ca
+          value: '*'
+        index: 2
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: cert
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: cert
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: cert
+          value: '*'
+        index: 2
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: key
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: key
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: key
+          value: '*'
+        index: 2
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: pfx
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: pfx
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: pfx
+          value: '*'
+        index: 2
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ciphers
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ciphers
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ciphers
+          value: '*'
+        index: 2
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: minVersion
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: minVersion
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: minVersion
+          value: '*'
+        index: 2
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: maxVersion
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: maxVersion
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: maxVersion
+          value: '*'
+        index: 2
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureProtocol
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureProtocol
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureProtocol
+          value: '*'
+        index: 2
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ecdhCurve
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ecdhCurve
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: ecdhCurve
+          value: '*'
+        index: 2
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureOptions
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureOptions
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureOptions
+          value: '*'
+        index: 2
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureContext
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureContext
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: secureContext
+          value: '*'
+        index: 2
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: servername
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: servername
+          value: '*'
+        index: 1
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+      - field_equals:
+          field: servername
+          value: '*'
+        index: 2
+        then:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+    node:tls.createSecureContext:
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 0
+        meaning: protocol_config
+        fields:
+        - path: ciphers
+          meaning: cipher_suites
+        - path: ecdhCurve
+          meaning: curve
+        - path: minVersion
+          meaning: min_protocol_version
+        - path: maxVersion
+          meaning: max_protocol_version
+        - path: ca
+          meaning: ca_certificate
+        - path: cert
+          meaning: certificate
+        - path: key
+          meaning: key
+      symbols:
+      - node:tls.createSecureContext
+      when_arg:
+      - field_equals:
+          field: ca
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+      - field_equals:
+          field: cert
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+      - field_equals:
+          field: key
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+      - field_equals:
+          field: pfx
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+      - field_equals:
+          field: ciphers
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+      - field_equals:
+          field: minVersion
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+      - field_equals:
+          field: maxVersion
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+      - field_equals:
+          field: secureProtocol
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+      - field_equals:
+          field: ecdhCurve
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+      - field_equals:
+          field: secureOptions
+          value: '*'
+        index: 0
+        then:
+          implies: tls
+          operation: protocol_config
+    node:tls.createServer:
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 0
+        meaning: protocol_config
+        fields:
+        - path: ciphers
+          meaning: cipher_suites
+        - path: ecdhCurve
+          meaning: curve
+        - path: minVersion
+          meaning: min_protocol_version
+        - path: maxVersion
+          meaning: max_protocol_version
+        - path: rejectUnauthorized
+          meaning: tls_insecure_skip_verify
+        - path: requestCert
+          meaning: client_auth
+        - path: ca
+          meaning: ca_certificate
+        - path: cert
+          meaning: certificate
+        - path: key
+          meaning: key
+      symbols:
+      - node:tls.createServer
+      - tls.createServer
+  tests:
+  - commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    expected_algorithm: sha-256
+    expected_operation: hash
+    source_sha256: sha256:cfe4101e6029479d44b0e64d3a72c1e7d21178edaba1316d8e8f19c66ac0b31a
+    path: packages/sync-server/src/util/hash.ts
+    repo: https://github.com/actualbudget/actual
+    span: L4-L4
+    symbol: node:crypto.createHash
+  - commit: 439932687856694de61d7270b69a0958ee7207cf
+    expected_algorithm: md5
+    expected_operation: hash
+    source_sha256: sha256:610a7f55ceb0a744dcd6a38096e44efb1f77099de1297680de74fb12218f88c2
+    path: ghost/core/server/lib/image/gravatar.js
+    repo: https://github.com/TryGhost/Ghost
+    span: L21-L21
+    symbol: node:crypto.createHash
+  - commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    expected_operation: encrypt
+    source_sha256: sha256:dce5441d39e0caba120a5c7cee8d98d99bac186bfd4ddf2d9f377a94c6bc706b
+    path: packages/loot-core/src/server/encryption/encryption-internals.electron.ts
+    repo: https://github.com/actualbudget/actual
+    span: L16-L16
+    symbol: node:crypto.createCipheriv
+  - commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    expected_operation: decrypt
+    source_sha256: sha256:dce5441d39e0caba120a5c7cee8d98d99bac186bfd4ddf2d9f377a94c6bc706b
+    path: packages/loot-core/src/server/encryption/encryption-internals.electron.ts
+    repo: https://github.com/actualbudget/actual
+    span: L43-L43
+    symbol: node:crypto.createDecipheriv
+  - commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    expected_operation: encrypt
+    source_sha256: sha256:dce5441d39e0caba120a5c7cee8d98d99bac186bfd4ddf2d9f377a94c6bc706b
+    path: packages/loot-core/src/server/encryption/encryption-internals.electron.ts
+    repo: https://github.com/actualbudget/actual
+    span: L22-L22
+    symbol: node:crypto.Cipheriv.final
+  - commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    expected_operation: decrypt
+    source_sha256: sha256:dce5441d39e0caba120a5c7cee8d98d99bac186bfd4ddf2d9f377a94c6bc706b
+    path: packages/loot-core/src/server/encryption/encryption-internals.electron.ts
+    repo: https://github.com/actualbudget/actual
+    span: L47-L47
+    symbol: node:crypto.Decipheriv.final
+  - repo: https://github.com/actualbudget/actual
+    commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    path: packages/loot-core/src/server/encryption/encryption-internals.electron.ts
+    span: L21-L21
+    symbol: node:crypto.Cipheriv.update
+    expected_operation: unknown
+    source_sha256: sha256:dce5441d39e0caba120a5c7cee8d98d99bac186bfd4ddf2d9f377a94c6bc706b
+  - repo: https://github.com/actualbudget/actual
+    commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    path: packages/loot-core/src/server/encryption/encryption-internals.electron.ts
+    span: L46-L46
+    symbol: node:crypto.Decipheriv.update
+    expected_operation: unknown
+    source_sha256: sha256:dce5441d39e0caba120a5c7cee8d98d99bac186bfd4ddf2d9f377a94c6bc706b
+  - repo: https://github.com/actualbudget/actual
+    commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    path: packages/loot-core/src/server/encryption/encryption-internals.electron.ts
+    span: L15-L15
+    symbol: node:crypto.randomBytes
+    expected_operation: random
+    source_sha256: sha256:dce5441d39e0caba120a5c7cee8d98d99bac186bfd4ddf2d9f377a94c6bc706b
+  - repo: https://github.com/actualbudget/actual
+    commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    path: packages/loot-core/src/server/encryption/encryption-internals.electron.ts
+    span: L82-L88
+    symbol: node:crypto.pbkdf2Sync
+    expected_operation: key_derivation
+    expected_algorithm: pbkdf2
+    source_sha256: sha256:dce5441d39e0caba120a5c7cee8d98d99bac186bfd4ddf2d9f377a94c6bc706b
+  - repo: https://github.com/TryGhost/Ghost
+    commit: 439932687856694de61d7270b69a0958ee7207cf
+    path: ghost/core/server/lib/image/gravatar.js
+    span: L21-L21
+    symbol: crypto.createHash
+    expected_operation: hash
+    expected_algorithm: md5
+    source_sha256: sha256:610a7f55ceb0a744dcd6a38096e44efb1f77099de1297680de74fb12218f88c2
+  - repo: https://github.com/TryGhost/Ghost
+    commit: 439932687856694de61d7270b69a0958ee7207cf
+    path: ghost/core/server/lib/image/gravatar.js
+    span: L21-L21
+    symbol: node:crypto.Hash.update
+    expected_operation: unknown
+    expected_algorithm: md5
+    source_sha256: sha256:610a7f55ceb0a744dcd6a38096e44efb1f77099de1297680de74fb12218f88c2
+  - repo: https://github.com/TryGhost/Ghost
+    commit: 439932687856694de61d7270b69a0958ee7207cf
+    path: ghost/core/server/lib/image/gravatar.js
+    span: L21-L21
+    symbol: node:crypto.Hash.digest
+    expected_operation: hash
+    expected_algorithm: md5
+    source_sha256: sha256:610a7f55ceb0a744dcd6a38096e44efb1f77099de1297680de74fb12218f88c2
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_hash_test.ts
+    span: L170-L170
+    symbol: node:crypto.hash
+    expected_operation: hash
+    expected_algorithm: sha-1
+    source_sha256: sha256:bccd426c9c9001f770a4f957febc586e8fedd0ce8cae2bcb6e87fe7ce4e3cd1d
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_hash_test.ts
+    span: L175-L175
+    symbol: node:crypto.hash
+    expected_operation: hash
+    source_sha256: sha256:bccd426c9c9001f770a4f957febc586e8fedd0ce8cae2bcb6e87fe7ce4e3cd1d
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_hash_test.ts
+    span: L42-L42
+    symbol: node:crypto.createHash
+    expected_operation: hash
+    expected_algorithm: sha-256
+    source_sha256: sha256:bccd426c9c9001f770a4f957febc586e8fedd0ce8cae2bcb6e87fe7ce4e3cd1d
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_hash_test.ts
+    span: L12-L12
+    symbol: node:crypto.Hmac.update
+    expected_operation: unknown
+    source_sha256: sha256:bccd426c9c9001f770a4f957febc586e8fedd0ce8cae2bcb6e87fe7ce4e3cd1d
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_hash_test.ts
+    span: L12-L12
+    symbol: node:crypto.Hmac.digest
+    expected_operation: mac
+    source_sha256: sha256:bccd426c9c9001f770a4f957febc586e8fedd0ce8cae2bcb6e87fe7ce4e3cd1d
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_cipher_test.ts
+    span: L25-L25
+    symbol: node:crypto.publicEncrypt
+    expected_operation: encrypt
+    source_sha256: sha256:4a0bae2cceb30a6ee7abbcafa2521909b581df58145c694ece7eefb68ccf04db
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_cipher_test.ts
+    span: L26-L29
+    symbol: node:crypto.privateDecrypt
+    expected_operation: decrypt
+    source_sha256: sha256:4a0bae2cceb30a6ee7abbcafa2521909b581df58145c694ece7eefb68ccf04db
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_cipher_test.ts
+    span: L1318-L1320
+    symbol: node:crypto.createCipheriv
+    expected_operation: encrypt
+    source_sha256: sha256:4a0bae2cceb30a6ee7abbcafa2521909b581df58145c694ece7eefb68ccf04db
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_cipher_test.ts
+    span: L1328-L1330
+    symbol: node:crypto.createDecipheriv
+    expected_operation: decrypt
+    source_sha256: sha256:4a0bae2cceb30a6ee7abbcafa2521909b581df58145c694ece7eefb68ccf04db
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_cipher_test.ts
+    span: L568-L568
+    symbol: node:crypto.Cipheriv.update
+    expected_operation: unknown
+    source_sha256: sha256:4a0bae2cceb30a6ee7abbcafa2521909b581df58145c694ece7eefb68ccf04db
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_cipher_test.ts
+    span: L581-L581
+    symbol: node:crypto.Decipheriv.update
+    expected_operation: unknown
+    source_sha256: sha256:4a0bae2cceb30a6ee7abbcafa2521909b581df58145c694ece7eefb68ccf04db
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_cipher_test.ts
+    span: L186-L186
+    symbol: node:crypto.Cipheriv.final
+    expected_operation: encrypt
+    source_sha256: sha256:4a0bae2cceb30a6ee7abbcafa2521909b581df58145c694ece7eefb68ccf04db
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_cipher_test.ts
+    span: L479-L479
+    symbol: node:crypto.Decipheriv.final
+    expected_operation: decrypt
+    source_sha256: sha256:4a0bae2cceb30a6ee7abbcafa2521909b581df58145c694ece7eefb68ccf04db
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_sign_test.ts
+    span: L64-L65
+    symbol: node:crypto.Sign.update
+    expected_operation: unknown
+    source_sha256: sha256:d85e33c1ba3ba1a507b88dcf34e7ef2d3c3c33d418eb9d82949ea0441982eb15
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_sign_test.ts
+    span: L64-L66
+    symbol: node:crypto.Sign.sign
+    expected_operation: sign
+    source_sha256: sha256:d85e33c1ba3ba1a507b88dcf34e7ef2d3c3c33d418eb9d82949ea0441982eb15
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_sign_test.ts
+    span: L70-L70
+    symbol: node:crypto.sign
+    expected_operation: sign
+    source_sha256: sha256:d85e33c1ba3ba1a507b88dcf34e7ef2d3c3c33d418eb9d82949ea0441982eb15
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_sign_test.ts
+    span: L85-L85
+    symbol: node:crypto.createVerify
+    expected_operation: verify
+    source_sha256: sha256:d85e33c1ba3ba1a507b88dcf34e7ef2d3c3c33d418eb9d82949ea0441982eb15
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_sign_test.ts
+    span: L92-L97
+    symbol: node:crypto.verify
+    expected_operation: verify
+    source_sha256: sha256:d85e33c1ba3ba1a507b88dcf34e7ef2d3c3c33d418eb9d82949ea0441982eb15
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_key_test.ts
+    span: L36-L42
+    symbol: node:crypto.generateKeyPair
+    expected_operation: key_generation
+    source_sha256: sha256:3d53dd781f6e471aa3d22dbebe2827646e03d88ac1d10cc5c14e07d53d0956ad
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_key_test.ts
+    span: L102-L102
+    symbol: node:crypto.generateKeyPairSync
+    expected_operation: key_generation
+    source_sha256: sha256:3d53dd781f6e471aa3d22dbebe2827646e03d88ac1d10cc5c14e07d53d0956ad
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_key_test.ts
+    span: L52-L52
+    symbol: node:crypto.createPrivateKey
+    expected_operation: key_load
+    source_sha256: sha256:3d53dd781f6e471aa3d22dbebe2827646e03d88ac1d10cc5c14e07d53d0956ad
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_key_test.ts
+    span: L60-L60
+    symbol: node:crypto.createPublicKey
+    expected_operation: key_load
+    source_sha256: sha256:3d53dd781f6e471aa3d22dbebe2827646e03d88ac1d10cc5c14e07d53d0956ad
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_key_test.ts
+    span: L167-L167
+    symbol: node:crypto.createSecretKey
+    expected_operation: key_load
+    source_sha256: sha256:3d53dd781f6e471aa3d22dbebe2827646e03d88ac1d10cc5c14e07d53d0956ad
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_key_test.ts
+    span: L64-L64
+    symbol: node:crypto.KeyObject.export
+    expected_operation: unknown
+    source_sha256: sha256:3d53dd781f6e471aa3d22dbebe2827646e03d88ac1d10cc5c14e07d53d0956ad
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_key_test.ts
+    span: L507-L507
+    symbol: node:crypto.createECDH
+    expected_operation: key_agreement
+    source_sha256: sha256:3d53dd781f6e471aa3d22dbebe2827646e03d88ac1d10cc5c14e07d53d0956ad
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_key_test.ts
+    span: L104-L107
+    symbol: node:crypto.diffieHellman
+    expected_operation: key_agreement
+    source_sha256: sha256:3d53dd781f6e471aa3d22dbebe2827646e03d88ac1d10cc5c14e07d53d0956ad
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_cipher_test.ts
+    span: L68-L68
+    symbol: node:crypto.generateKeyPairSync
+    expected_operation: key_generation
+    source_sha256: sha256:4a0bae2cceb30a6ee7abbcafa2521909b581df58145c694ece7eefb68ccf04db
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_misc_test.ts
+    span: L21-L21
+    symbol: node:crypto.randomUUID
+    expected_operation: random
+    source_sha256: sha256:44cb1b3585c069ae14bf79070648b925b89c30332196d3eee54da5ff98892311
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_misc_test.ts
+    span: L27-L27
+    symbol: node:crypto.randomFillSync
+    expected_operation: random
+    source_sha256: sha256:44cb1b3585c069ae14bf79070648b925b89c30332196d3eee54da5ff98892311
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_misc_test.ts
+    span: L28-L28
+    symbol: node:crypto.randomFillSync
+    expected_operation: random
+    source_sha256: sha256:44cb1b3585c069ae14bf79070648b925b89c30332196d3eee54da5ff98892311
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_misc_test.ts
+    span: L49-L49
+    symbol: node:crypto.timingSafeEqual
+    expected_operation: mac_verify
+    source_sha256: sha256:44cb1b3585c069ae14bf79070648b925b89c30332196d3eee54da5ff98892311
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_pbkdf2_test.ts
+    span: L335-L353
+    symbol: node:crypto.pbkdf2
+    expected_operation: key_derivation
+    source_sha256: sha256:ee85e8d7d9ffa146c145a2ff7760dce3c5e9c9f5bdfe381b987225d16dd736c5
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_pbkdf2_test.ts
+    span: L374-L374
+    symbol: node:crypto.pbkdf2Sync
+    expected_operation: key_derivation
+    source_sha256: sha256:ee85e8d7d9ffa146c145a2ff7760dce3c5e9c9f5bdfe381b987225d16dd736c5
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_scrypt_test.ts
+    span: L9-L49
+    symbol: node:crypto.scrypt
+    expected_operation: key_derivation
+    source_sha256: sha256:f3a2dbf73841528226b3a5baf123c4aa60fb22b9fbba2e5a779f2338754b12ee
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_scrypt_test.ts
+    span: L57-L105
+    symbol: node:crypto.scrypt
+    expected_operation: key_derivation
+    source_sha256: sha256:f3a2dbf73841528226b3a5baf123c4aa60fb22b9fbba2e5a779f2338754b12ee
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_scrypt_test.ts
+    span: L111-L111
+    symbol: node:crypto.scryptSync
+    expected_operation: key_derivation
+    source_sha256: sha256:f3a2dbf73841528226b3a5baf123c4aa60fb22b9fbba2e5a779f2338754b12ee
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_scrypt_test.ts
+    span: L152-L152
+    symbol: node:crypto.scryptSync
+    expected_operation: key_derivation
+    source_sha256: sha256:f3a2dbf73841528226b3a5baf123c4aa60fb22b9fbba2e5a779f2338754b12ee
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_hkdf_test.ts
+    span: L310-L313
+    symbol: node:crypto.hkdf
+    expected_operation: key_derivation
+    source_sha256: sha256:d7ba50a6ee5a41b3aa0d951ff4219dc62af394a88068751f2d1cbe289b4d4168
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_hkdf_test.ts
+    span: L43-L43
+    symbol: node:crypto.hkdfSync
+    expected_operation: key_derivation
+    source_sha256: sha256:d7ba50a6ee5a41b3aa0d951ff4219dc62af394a88068751f2d1cbe289b4d4168
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/internal/_randomFill_test.ts
+    span: L19-L23
+    symbol: node:crypto.randomFill
+    expected_operation: random
+    source_sha256: sha256:f6c379778a48c85f27b127c3a4a11c52b310a5f461bc343f5891c47306bef24b
+  - repo: https://github.com/TryGhost/Ghost
+    commit: 439932687856694de61d7270b69a0958ee7207cf
+    path: ghost/core/server/services/gifts/gift-service.ts
+    span: L504-L504
+    symbol: node:crypto.randomInt
+    expected_operation: random
+    source_sha256: sha256:346bda314c6565a98c5c85fca52fba2b6e637df4fcdcd0d63a07f332f8641414
+  - repo: https://github.com/TryGhost/Ghost
+    commit: 439932687856694de61d7270b69a0958ee7207cf
+    path: ghost/core/server/auth/better-auth/plugins/device-verification.ts
+    span: L244-L244
+    symbol: node:crypto.randomInt
+    expected_operation: random
+    source_sha256: sha256:5ecbe850d8bc482fe1b47ddc274ca701caa4e15aa357ce94a64505c683e5e2df
+  - repo: https://github.com/nodejs/node
+    commit: 4d0b4e70773298c2cd08954aae879b1d61055bd3
+    path: test/parallel/test-crypto-cipher-decipher.js
+    span: L25-L25
+    symbol: node:crypto.createCipher
+    expected_operation: encrypt
+    source_sha256: sha256:b23e3bce2c96b03bf6c7820da5e8665099be184413fdfd77b4c81d691208dc3e
+  - repo: https://github.com/nodejs/node
+    commit: 4d0b4e70773298c2cd08954aae879b1d61055bd3
+    path: test/parallel/test-crypto-cipher-decipher.js
+    span: L33-L33
+    symbol: node:crypto.createDecipher
+    expected_operation: decrypt
+    source_sha256: sha256:b23e3bce2c96b03bf6c7820da5e8665099be184413fdfd77b4c81d691208dc3e
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: src/lib/key.ts
+    span: L115-L115
+    symbol: node:crypto.KeyObject.toCryptoKey
+    expected_operation: key_load
+    source_sha256: sha256:e45bcd760bfaa29586b22911bdd150ffa3aa2731e86ccca33cc18e3b545777ea
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/tls_test.ts
+    span: L1318-L1318
+    symbol: node:tls.createSecureContext
+    expected_operation: protocol_config
+    source_sha256: sha256:3f4ddba0f2c49584b4daa127c68d02adbb5e0a1056842393212b0c7d3540a675
+  - repo: https://github.com/nodemailer/nodemailer
+    commit: f2b13c5dfa8c0358a627fa16d2123506009b5778
+    path: src/smtp-connection/index.ts
+    span: L1838-L1847
+    symbol: node:tls.connect
+    expected_operation: protocol_config
+    source_sha256: sha256:9075b57016bb356c0c7e27e793dbb31b5beb51e708f955ee623cc0859d1ffb0f
+  - repo: https://github.com/nodejs/node
+    commit: 4d0b4e70773298c2cd08954aae879b1d61055bd3
+    path: test/parallel/test-tls-exportkeyingmaterial.js
+    span: L36-L36
+    symbol: node:tls.TLSSocket.exportKeyingMaterial
+    expected_operation: key_derivation
+    source_sha256: sha256:580fb6b4ca735e7e7f9ff25d73970e034763f8dcb353e7a74c3cbb78684d076e
+  - repo: https://github.com/nodejs/node
+    commit: 4d0b4e70773298c2cd08954aae879b1d61055bd3
+    path: test/parallel/test-tls-exportkeyingmaterial.js
+    span: L39-L40
+    symbol: node:tls.TLSSocket.exportKeyingMaterial
+    expected_operation: key_derivation
+    source_sha256: sha256:580fb6b4ca735e7e7f9ff25d73970e034763f8dcb353e7a74c3cbb78684d076e
+  - repo: https://github.com/nextauthjs/next-auth
+    commit: a1a16a5a7780488c7449feece410033f445d0b31
+    path: packages/core/src/jwt.ts
+    span: L216-L222
+    symbol: '@panva/hkdf.hkdf'
+    expected_operation: key_derivation
+    source_sha256: sha256:e54c244987c02b61f97784a0447ed2fbe3df127870689b22a2fde8ad4c137b8f
+  - repo: https://github.com/suletetes/vaultstream
+    commit: 1360c1c3fbd8fee3b65f90d13666a37bc0718832
+    path: packages/api/src/services/encryption-service.ts
+    span: L76-L79
+    symbol: '@aws-sdk/client-kms.GenerateDataKeyCommand'
+    expected_operation: key_generation
+    source_sha256: sha256:a0b7376d64875463909a5a1b2c94205822e7eb19fbd586af61a53a6b8e681df0
+  - repo: https://github.com/suletetes/vaultstream
+    commit: 1360c1c3fbd8fee3b65f90d13666a37bc0718832
+    path: packages/api/src/services/encryption-service.ts
+    span: L81-L81
+    symbol: '@aws-sdk/client-kms.KMSClient.send'
+    expected_operation: key_generation
+    source_sha256: sha256:a0b7376d64875463909a5a1b2c94205822e7eb19fbd586af61a53a6b8e681df0
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-oneshot-hash.js
+    span: L36-L36
+    symbol: crypto.hash
+    expected_operation: hash
+    source_sha256: sha256:d8e287d5a60c0b221b04e437282049b5a4af722bfdf60dd811111814e35e7125
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-oneshot-hash-xof.js
+    span: L25-L25
+    symbol: crypto.hash
+    expected_operation: hash
+    source_sha256: sha256:e2848e022f916de63d11fa8567d3e1baa4baaba9b615e0862c8895924f17e672
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-hash.js
+    span: L204-L204
+    symbol: crypto.createHash
+    expected_operation: hash
+    source_sha256: sha256:f1d31f34dea863c3f2a1c1d16dc9083edae8c224d3670c701271f5f355de353f
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-hash.js
+    span: L144-L144
+    symbol: node:crypto.Hash.update
+    expected_operation: unknown
+    source_sha256: sha256:f1d31f34dea863c3f2a1c1d16dc9083edae8c224d3670c701271f5f355de353f
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-hash.js
+    span: L19-L19
+    symbol: node:crypto.Hash.digest
+    expected_operation: hash
+    source_sha256: sha256:f1d31f34dea863c3f2a1c1d16dc9083edae8c224d3670c701271f5f355de353f
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-hmac.js
+    span: L459-L459
+    symbol: node:crypto.Hmac.digest
+    expected_operation: mac
+    source_sha256: sha256:152d6264ca5556a13561ecf6270ef94a9634657e86be896198a6d4acf295eec4
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-async-sign-verify.js
+    span: L47-L54
+    symbol: crypto.sign
+    expected_operation: sign
+    source_sha256: sha256:fbaf8fb38db93c2a3788aaacf4103404e370cc879c19b085c58a644a4ae44aa8
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-async-sign-verify.js
+    span: L60-L61
+    symbol: crypto.verify
+    expected_operation: verify
+    source_sha256: sha256:fbaf8fb38db93c2a3788aaacf4103404e370cc879c19b085c58a644a4ae44aa8
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-random.js
+    span: L130-L133
+    symbol: crypto.randomFill
+    expected_operation: random
+    source_sha256: sha256:87bd10ebd0d94a032b3ea5e4dd99540cb3ec6d9c3b24b109618b740f290c8e8f
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-random.js
+    span: L525-L525
+    symbol: crypto.randomFill
+    expected_operation: random
+    source_sha256: sha256:87bd10ebd0d94a032b3ea5e4dd99540cb3ec6d9c3b24b109618b740f290c8e8f
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-random.js
+    span: L177-L177
+    symbol: crypto.randomFillSync
+    expected_operation: random
+    source_sha256: sha256:87bd10ebd0d94a032b3ea5e4dd99540cb3ec6d9c3b24b109618b740f290c8e8f
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-random.js
+    span: L480-L480
+    symbol: crypto.randomInt
+    expected_operation: random
+    source_sha256: sha256:87bd10ebd0d94a032b3ea5e4dd99540cb3ec6d9c3b24b109618b740f290c8e8f
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-random.js
+    span: L481-L481
+    symbol: crypto.randomInt
+    expected_operation: random
+    source_sha256: sha256:87bd10ebd0d94a032b3ea5e4dd99540cb3ec6d9c3b24b109618b740f290c8e8f
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-dh-stateless-async.js
+    span: L178-L187
+    symbol: crypto.diffieHellman
+    expected_operation: key_agreement
+    source_sha256: sha256:1f206cceb0fa9d5718780fbb84d90e723aeb617c6497b7917f76562b897ca1d3
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-keygen-eddsa.js
+    span: L16-L24
+    symbol: crypto.generateKeyPair
+    expected_operation: key_generation
+    source_sha256: sha256:16299af000736f269e9be66528282e7b64d84e81465360c4ba68a44c4ef5b512
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-tls-connect-simple.js
+    span: L58-L58
+    symbol: tls.connect
+    expected_operation: protocol_config
+    source_sha256: sha256:e5402f35de45d8ac1be211c3120f399063e6ce745ff6632b807425047348b52f
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_key_test.ts
+    span: L148-L148
+    symbol: node:crypto.KeyObject.export
+    expected_operation: unknown
+    source_sha256: sha256:3d53dd781f6e471aa3d22dbebe2827646e03d88ac1d10cc5c14e07d53d0956ad
+  - repo: https://github.com/nodemailer/nodemailer
+    commit: f2b13c5dfa8c0358a627fa16d2123506009b5778
+    path: src/smtp-connection/index.ts
+    span: L2523-L2523
+    symbol: node:crypto.Hmac.update
+    expected_operation: unknown
+    source_sha256: sha256:9075b57016bb356c0c7e27e793dbb31b5beb51e708f955ee623cc0859d1ffb0f
+  - repo: https://github.com/nodemailer/nodemailer
+    commit: f2b13c5dfa8c0358a627fa16d2123506009b5778
+    path: src/smtp-connection/index.ts
+    span: L2525-L2525
+    symbol: node:crypto.Hmac.digest
+    expected_operation: mac
+    source_sha256: sha256:9075b57016bb356c0c7e27e793dbb31b5beb51e708f955ee623cc0859d1ffb0f
+  - repo: https://github.com/nodemailer/nodemailer
+    commit: f2b13c5dfa8c0358a627fa16d2123506009b5778
+    path: src/xoauth2/index.ts
+    span: L564-L566
+    symbol: node:crypto.Sign.update
+    expected_operation: unknown
+    source_sha256: sha256:bfe0bab6a128ebec785d6d2d20bbc62392c9feea58c68cfec53ccfcd6bd14040
+  - repo: https://github.com/nodemailer/nodemailer
+    commit: f2b13c5dfa8c0358a627fa16d2123506009b5778
+    path: src/xoauth2/index.ts
+    span: L564-L567
+    symbol: node:crypto.Sign.sign
+    expected_operation: sign
+    source_sha256: sha256:bfe0bab6a128ebec785d6d2d20bbc62392c9feea58c68cfec53ccfcd6bd14040
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-randomuuid.js
+    span: L28-L28
+    symbol: crypto.randomUUID
+    expected_operation: random
+    source_sha256: sha256:a7b7c2a1ba1791276e1b7d911b3084d8f5fc82f72b88671a13cf8643583a9f2e
+  - repo: https://github.com/aws/aws-encryption-sdk-javascript
+    commit: bc6dfb665126197b9676e257ad25efb145d8be3d
+    path: modules/raw-aes-keyring-node/src/raw_aes_keyring_node.ts
+    span: L241-L244
+    symbol: crypto.randomBytes
+    expected_operation: random
+    source_sha256: sha256:046bc762d25fc7e25a9931446920c1e14237638fde80841cf4e75ef5a8f86ca0
+  - repo: https://github.com/nodejs/node
+    commit: 4d0b4e70773298c2cd08954aae879b1d61055bd3
+    path: test/parallel/test-crypto-cipher-decipher.js
+    span: L186-L186
+    symbol: node:crypto.Cipheriv.update
+    expected_operation: unknown
+    source_sha256: sha256:b23e3bce2c96b03bf6c7820da5e8665099be184413fdfd77b4c81d691208dc3e
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/crypto/crypto_cipher_test.ts
+    span: L274-L274
+    symbol: node:crypto.Decipheriv.update
+    expected_operation: unknown
+    source_sha256: sha256:4a0bae2cceb30a6ee7abbcafa2521909b581df58145c694ece7eefb68ccf04db
+  - repo: https://github.com/nodemailer/nodemailer
+    commit: f2b13c5dfa8c0358a627fa16d2123506009b5778
+    path: src/dkim/sign.ts
+    span: L92-L92
+    symbol: node:crypto.Sign.update
+    expected_operation: unknown
+    source_sha256: sha256:a0692f360b396d715b0a059eb6c0f7b791531cd1e84fb26f060b8369dbaf4c1c
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-tls-connect-pipe.js
+    span: L44-L46
+    symbol: tls.connect
+    expected_operation: protocol_config
+    source_sha256: sha256:89d485a1e1878e08aa2c836cc3e37d19f1ebc38bc50ee58f0344e989770458f1
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/unit_node/http_upgrade_create_connection_test.ts
+    span: L49-L60
+    symbol: https.request
+    expected_operation: unknown
+    source_sha256: sha256:e0793b937aa6cdc7cadb5a6c552d9e566edaeefa4e9a727e0a1e1dc568317ac2
+  - repo: https://github.com/denoland/deno
+    commit: d8c551b5a5b46d8ec3892a91d0364cfcbca2c681
+    path: tests/specs/node/tls_jsstreamsocket_https_request/main.ts
+    span: L53-L72
+    symbol: https.request
+    expected_operation: unknown
+    source_sha256: sha256:96bfb77a67a838735177a35bfb813e8792c7f44af30249428db8f193d7e1558b
+  - repo: https://github.com/nodejs/node
+    commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    path: test/parallel/test-crypto-update-encoding.js
+    span: L22-L22
+    symbol: node:crypto.Hmac.update
+    expected_operation: unknown
+    source_sha256: sha256:274d0e3840d9383e1ab9da0bce2040cab4a9002bf05fe51fb79943805478278b
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-crypto-pqc-keygen-ml-kem.js
+    span: L56-L56
+    symbol: generateKeyPair
+    expected_operation: key_generation
+    expected_algorithm: ml-kem
+    source_sha256: sha256:3d2d0221982936799c0641e3105a359f8d04274e2b56b2132b237e676abce38f
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-crypto-pqc-keygen-ml-dsa.js
+    span: L56-L56
+    symbol: generateKeyPair
+    expected_operation: key_generation
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:91d00a635ab8fcba768624069c75c46c596c022ae1cce5ecb1c15d41a3a16eec
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-crypto-pqc-keygen-slh-dsa.js
+    span: L58-L58
+    symbol: generateKeyPair
+    expected_operation: key_generation
+    expected_algorithm: slh-dsa
+    source_sha256: sha256:84f7995491f380eba3be7380c4b0da690ecaf7c6f3131fbf36045e06f2acdec6
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-crypto-keygen.js
+    span: L394-L396
+    symbol: generateKeyPair
+    expected_operation: key_generation
+    expected_algorithm: dsa
+    source_sha256: sha256:50d4298a74cd340279e8d8d3cd7a3a5d9debd3cdcc6ad529610c524710d2b2b2
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-crypto-keygen.js
+    span: L623-L626
+    symbol: generateKeyPairSync
+    expected_operation: key_generation
+    expected_algorithm: dh
+    source_sha256: sha256:50d4298a74cd340279e8d8d3cd7a3a5d9debd3cdcc6ad529610c524710d2b2b2
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-crypto-keygen.js
+    span: L657-L660
+    symbol: generateKeyPairSync
+    expected_operation: key_generation
+    expected_algorithm: rsassa-pss
+    source_sha256: sha256:50d4298a74cd340279e8d8d3cd7a3a5d9debd3cdcc6ad529610c524710d2b2b2
+  - repo: https://github.com/nodejs/node
+    commit: df1bc0270d54f554ff79842dd2301271151f05f5
+    path: test/parallel/test-https-simple.js
+    span: L58-L58
+    symbol: node:https.createServer
+    expected_operation: protocol_config
+    expected_algorithm: tls
+    source_sha256: sha256:6ed2f521c3e830e9beb23aadd1140217bc2966b6b2cc80cd8585f25fad67e2ff
+  - repo: https://github.com/nodejs/node
+    commit: df1bc0270d54f554ff79842dd2301271151f05f5
+    path: test/parallel/test-tls-server-setkeycert.js
+    span: L38-L38
+    symbol: node:tls.createServer
+    expected_operation: protocol_config
+    expected_algorithm: tls
+    source_sha256: sha256:678e9703cce9899e4cb236b8a98a5ba5169614066dd317822de0e110a482f188
+  - repo: https://github.com/nodejs/node
+    commit: df1bc0270d54f554ff79842dd2301271151f05f5
+    path: test/parallel/test-http2-createsecureserver-options.js
+    span: L74-L74
+    symbol: node:http2.createSecureServer
+    expected_operation: protocol_config
+    expected_algorithm: tls
+    source_sha256: sha256:d5948d59ebe9f0ccb7f139f31c9f33d54ac56cd1546066ef45d3890b6e41598d
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/aes-gcm.js
+    span: L177-L177
+    symbol: node:crypto.Cipheriv.setAAD
+    expected_operation: unknown
+    source_sha256: sha256:24c5c5ded98a7cf5cffb70f05ef908a9f21cb485d4379f710e261134addc3b4e
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/aes-gcm.js
+    span: L184-L184
+    symbol: node:crypto.Cipheriv.getAuthTag
+    expected_operation: unknown
+    source_sha256: sha256:24c5c5ded98a7cf5cffb70f05ef908a9f21cb485d4379f710e261134addc3b4e
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/aes-gcm.js
+    span: L333-L333
+    symbol: node:crypto.Decipheriv.setAuthTag
+    expected_operation: unknown
+    source_sha256: sha256:24c5c5ded98a7cf5cffb70f05ef908a9f21cb485d4379f710e261134addc3b4e
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/aes-gcm.js
+    span: L335-L335
+    symbol: node:crypto.Decipheriv.setAAD
+    expected_operation: unknown
+    source_sha256: sha256:24c5c5ded98a7cf5cffb70f05ef908a9f21cb485d4379f710e261134addc3b4e
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/ecdh.js
+    span: L170-L170
+    symbol: node:crypto.ECDH.setPrivateKey
+    expected_operation: unknown
+    source_sha256: sha256:a56473aadecca70529e0ada2965eb29463125adb14d33f156e30f7c40ab53051
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/ecdh.js
+    span: L171-L171
+    symbol: node:crypto.ECDH.computeSecret
+    expected_operation: key_agreement
+    expected_algorithm: ecdh
+    source_sha256: sha256:a56473aadecca70529e0ada2965eb29463125adb14d33f156e30f7c40ab53051
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/ecdsa.js
+    span: L220-L220
+    symbol: node:crypto.Verify.update
+    expected_operation: unknown
+    source_sha256: sha256:bec3f7a7103c7f890dc916c97a1559ffb3856cf6f6b21850e02c653d83bfaadb
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/ecdsa.js
+    span: L221-L221
+    symbol: node:crypto.Verify.end
+    expected_operation: unknown
+    source_sha256: sha256:bec3f7a7103c7f890dc916c97a1559ffb3856cf6f6b21850e02c653d83bfaadb
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/ecdsa.js
+    span: L222-L222
+    symbol: node:crypto.Verify.verify
+    expected_operation: verify
+    expected_algorithm: ecdsa
+    source_sha256: sha256:bec3f7a7103c7f890dc916c97a1559ffb3856cf6f6b21850e02c653d83bfaadb
+- model: js.node.crypto.kem
+  library:
+    ecosystem: js
+    purl: pkg:generic/nodejs
+    versions: '>=24.7.0'
+  maturity: stable
+  refs:
+  - https://nodejs.org/api/crypto.html#cryptoencapsulatekey-callback
+  functions:
+    node:crypto.decapsulate:
+      implies: ml-kem
+      operation: decapsulate
+      params:
+      - index: 0
+        meaning: private_key
+      - index: 1
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - node:crypto.decapsulate
+      - crypto.decapsulate
+    node:crypto.encapsulate:
+      implies: ml-kem
+      operation: encapsulate
+      params:
+      - index: 0
+        meaning: public_key
+      returns:
+        binds: data_out
+      symbols:
+      - node:crypto.encapsulate
+      - crypto.encapsulate
+  tests:
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-crypto-encap-decap.js
+    span: L170-L170
+    symbol: crypto.encapsulate
+    expected_operation: encapsulate
+    expected_algorithm: ml-kem
+    source_sha256: sha256:20a1569fd30a6e074b26726fa73dd9aee1b4d7fa2d99aac801eb9348c4e65f46
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-crypto-encap-decap.js
+    span: L175-L175
+    symbol: crypto.decapsulate
+    expected_operation: decapsulate
+    expected_algorithm: ml-kem
+    source_sha256: sha256:20a1569fd30a6e074b26726fa73dd9aee1b4d7fa2d99aac801eb9348c4e65f46
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-crypto-encap-decap.js
+    span: L183-L183
+    symbol: node:crypto.encapsulate
+    expected_operation: encapsulate
+    expected_algorithm: ml-kem
+    source_sha256: sha256:20a1569fd30a6e074b26726fa73dd9aee1b4d7fa2d99aac801eb9348c4e65f46
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-crypto-encap-decap.js
+    span: L188-L188
+    symbol: node:crypto.decapsulate
+    expected_operation: decapsulate
+    expected_algorithm: ml-kem
+    source_sha256: sha256:20a1569fd30a6e074b26726fa73dd9aee1b4d7fa2d99aac801eb9348c4e65f46
+- model: js.node.crypto.argon2
+  library:
+    ecosystem: js
+    purl: pkg:generic/nodejs
+    versions: '>=24.7.0'
+  maturity: stable
+  refs:
+  - https://nodejs.org/api/crypto.html#cryptoargon2algorithm-parameters-callback
+  - https://nodejs.org/api/crypto.html#cryptoargon2syncalgorithm-parameters
+  functions:
+    node:crypto.argon2:
+      implies: argon2
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: algorithm
+      - index: 1
+        meaning: algorithm_params
+        fields:
+        - path: message
+          meaning: password
+        - path: nonce
+          meaning: salt
+        - path: parallelism
+          meaning: parallelism
+        - path: memory
+          meaning: memory_cost
+        - path: passes
+          meaning: iterations
+        - path: tagLength
+          meaning: output_length
+        - path: associatedData
+          meaning: associated_data
+      returns:
+        binds: data_out
+      symbols:
+      - node:crypto.argon2
+      - crypto.argon2
+      - argon2
+      when_arg:
+      - in:
+        - argon2d
+        index: 0
+        then:
+          implies: argon2@argon2d
+      - in:
+        - argon2i
+        index: 0
+        then:
+          implies: argon2@argon2i
+      - in:
+        - argon2id
+        index: 0
+        then:
+          implies: argon2@argon2id
+    node:crypto.argon2Sync:
+      implies: argon2
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: algorithm
+      - index: 1
+        meaning: algorithm_params
+        fields:
+        - path: message
+          meaning: password
+        - path: nonce
+          meaning: salt
+        - path: parallelism
+          meaning: parallelism
+        - path: memory
+          meaning: memory_cost
+        - path: passes
+          meaning: iterations
+        - path: tagLength
+          meaning: output_length
+        - path: associatedData
+          meaning: associated_data
+      returns:
+        binds: data_out
+      symbols:
+      - node:crypto.argon2Sync
+      - crypto.argon2Sync
+      - argon2Sync
+      when_arg:
+      - in:
+        - argon2d
+        index: 0
+        then:
+          implies: argon2@argon2d
+      - in:
+        - argon2i
+        index: 0
+        then:
+          implies: argon2@argon2i
+      - in:
+        - argon2id
+        index: 0
+        then:
+          implies: argon2@argon2id
+  tests:
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-crypto-argon2.js
+    span: L15-L15
+    symbol: node:crypto.argon2Sync
+    expected_operation: key_derivation
+    expected_algorithm: argon2
+    source_sha256: sha256:1e3969a1eb5f961791da0af95d282e86dcdf53c3597820ccf5be748c45a74eaa
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-crypto-argon2.js
+    span: L18-L21
+    symbol: node:crypto.argon2
+    expected_operation: key_derivation
+    expected_algorithm: argon2
+    source_sha256: sha256:1e3969a1eb5f961791da0af95d282e86dcdf53c3597820ccf5be748c45a74eaa
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-crypto-argon2.js
+    span: L34-L34
+    symbol: node:crypto.argon2Sync
+    expected_operation: key_derivation
+    expected_algorithm: argon2
+    source_sha256: sha256:1e3969a1eb5f961791da0af95d282e86dcdf53c3597820ccf5be748c45a74eaa
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-crypto-argon2.js
+    span: L37-L40
+    symbol: node:crypto.argon2
+    expected_operation: key_derivation
+    expected_algorithm: argon2
+    source_sha256: sha256:1e3969a1eb5f961791da0af95d282e86dcdf53c3597820ccf5be748c45a74eaa

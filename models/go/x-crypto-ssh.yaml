@@ -1,0 +1,322 @@
+# Breadcrumb: qlens-kb / models/go/x-crypto-ssh.yaml
+- model: go.x_crypto.ssh
+  library:
+    ecosystem: go
+    purl: pkg:golang/golang.org/x/crypto
+  maturity: stable
+  precedence: 100
+  refs:
+  - https://pkg.go.dev/golang.org/x/crypto/ssh
+  types:
+    golang.org/x/crypto/ssh.ClientConfig:
+      factory:
+      - lifecycle: factory
+        symbol: golang.org/x/crypto/ssh.ClientConfig
+      - lifecycle: factory
+        symbol: ssh.ClientConfig
+      fields:
+        Ciphers:
+          meaning: cipher_suites
+        Config:
+          meaning: protocol_config
+        HostKeyCallback:
+          meaning: verify_mode
+        KeyExchanges:
+          meaning: key_exchange
+        MACs:
+          meaning: algorithm
+      implies: ssh
+      operation: protocol_config
+    golang.org/x/crypto/ssh.Config:
+      factory:
+      - lifecycle: factory
+        symbol: golang.org/x/crypto/ssh.Config
+      - lifecycle: factory
+        symbol: ssh.Config
+      fields:
+        Ciphers:
+          constants:
+            CipherAES128CTR: aes128-ctr
+            CipherAES128GCM: aes128-gcm@openssh.com
+            CipherAES192CTR: aes192-ctr
+            CipherAES256CTR: aes256-ctr
+            CipherAES256GCM: aes256-gcm@openssh.com
+            CipherChaCha20Poly1305: chacha20-poly1305@openssh.com
+            InsecureCipherAES128CBC: aes128-cbc
+            InsecureCipherRC4: arcfour
+            InsecureCipherRC4128: arcfour128
+            InsecureCipherRC4256: arcfour256
+            InsecureCipherTripleDESCBC: 3des-cbc
+            golang.org/x/crypto/ssh.CipherAES128CTR: aes128-ctr
+            golang.org/x/crypto/ssh.CipherAES128GCM: aes128-gcm@openssh.com
+            golang.org/x/crypto/ssh.CipherAES192CTR: aes192-ctr
+            golang.org/x/crypto/ssh.CipherAES256CTR: aes256-ctr
+            golang.org/x/crypto/ssh.CipherAES256GCM: aes256-gcm@openssh.com
+            golang.org/x/crypto/ssh.CipherChaCha20Poly1305: chacha20-poly1305@openssh.com
+            golang.org/x/crypto/ssh.InsecureCipherAES128CBC: aes128-cbc
+            golang.org/x/crypto/ssh.InsecureCipherRC4: arcfour
+            golang.org/x/crypto/ssh.InsecureCipherRC4128: arcfour128
+            golang.org/x/crypto/ssh.InsecureCipherRC4256: arcfour256
+            golang.org/x/crypto/ssh.InsecureCipherTripleDESCBC: 3des-cbc
+            ssh.CipherAES128CTR: aes128-ctr
+            ssh.CipherAES128GCM: aes128-gcm@openssh.com
+            ssh.CipherAES192CTR: aes192-ctr
+            ssh.CipherAES256CTR: aes256-ctr
+            ssh.CipherAES256GCM: aes256-gcm@openssh.com
+            ssh.CipherChaCha20Poly1305: chacha20-poly1305@openssh.com
+            ssh.InsecureCipherAES128CBC: aes128-cbc
+            ssh.InsecureCipherRC4: arcfour
+            ssh.InsecureCipherRC4128: arcfour128
+            ssh.InsecureCipherRC4256: arcfour256
+            ssh.InsecureCipherTripleDESCBC: 3des-cbc
+          meaning: cipher_suites
+        KeyExchanges:
+          constants:
+            InsecureKeyExchangeDH14SHA1: diffie-hellman-group14-sha1
+            InsecureKeyExchangeDH1SHA1: diffie-hellman-group1-sha1
+            InsecureKeyExchangeDHGEXSHA1: diffie-hellman-group-exchange-sha1
+            KeyExchangeCurve25519: curve25519-sha256
+            KeyExchangeDH14SHA256: diffie-hellman-group14-sha256
+            KeyExchangeDH16SHA512: diffie-hellman-group16-sha512
+            KeyExchangeDHGEXSHA256: diffie-hellman-group-exchange-sha256
+            KeyExchangeECDHP256: ecdh-sha2-nistp256
+            KeyExchangeECDHP384: ecdh-sha2-nistp384
+            KeyExchangeECDHP521: ecdh-sha2-nistp521
+            KeyExchangeMLKEM768X25519: mlkem768x25519-sha256
+            golang.org/x/crypto/ssh.InsecureKeyExchangeDH14SHA1: diffie-hellman-group14-sha1
+            golang.org/x/crypto/ssh.InsecureKeyExchangeDH1SHA1: diffie-hellman-group1-sha1
+            golang.org/x/crypto/ssh.InsecureKeyExchangeDHGEXSHA1: diffie-hellman-group-exchange-sha1
+            golang.org/x/crypto/ssh.KeyExchangeCurve25519: curve25519-sha256
+            golang.org/x/crypto/ssh.KeyExchangeDH14SHA256: diffie-hellman-group14-sha256
+            golang.org/x/crypto/ssh.KeyExchangeDH16SHA512: diffie-hellman-group16-sha512
+            golang.org/x/crypto/ssh.KeyExchangeDHGEXSHA256: diffie-hellman-group-exchange-sha256
+            golang.org/x/crypto/ssh.KeyExchangeECDHP256: ecdh-sha2-nistp256
+            golang.org/x/crypto/ssh.KeyExchangeECDHP384: ecdh-sha2-nistp384
+            golang.org/x/crypto/ssh.KeyExchangeECDHP521: ecdh-sha2-nistp521
+            golang.org/x/crypto/ssh.KeyExchangeMLKEM768X25519: mlkem768x25519-sha256
+            ssh.InsecureKeyExchangeDH14SHA1: diffie-hellman-group14-sha1
+            ssh.InsecureKeyExchangeDH1SHA1: diffie-hellman-group1-sha1
+            ssh.InsecureKeyExchangeDHGEXSHA1: diffie-hellman-group-exchange-sha1
+            ssh.KeyExchangeCurve25519: curve25519-sha256
+            ssh.KeyExchangeDH14SHA256: diffie-hellman-group14-sha256
+            ssh.KeyExchangeDH16SHA512: diffie-hellman-group16-sha512
+            ssh.KeyExchangeDHGEXSHA256: diffie-hellman-group-exchange-sha256
+            ssh.KeyExchangeECDHP256: ecdh-sha2-nistp256
+            ssh.KeyExchangeECDHP384: ecdh-sha2-nistp384
+            ssh.KeyExchangeECDHP521: ecdh-sha2-nistp521
+            ssh.KeyExchangeMLKEM768X25519: mlkem768x25519-sha256
+          meaning: key_exchange
+        MACs:
+          constants:
+            HMACSHA1: hmac-sha1
+            HMACSHA256: hmac-sha2-256
+            HMACSHA256ETM: hmac-sha2-256-etm@openssh.com
+            HMACSHA512: hmac-sha2-512
+            HMACSHA512ETM: hmac-sha2-512-etm@openssh.com
+            InsecureHMACSHA196: hmac-sha1-96
+            golang.org/x/crypto/ssh.HMACSHA1: hmac-sha1
+            golang.org/x/crypto/ssh.HMACSHA256: hmac-sha2-256
+            golang.org/x/crypto/ssh.HMACSHA256ETM: hmac-sha2-256-etm@openssh.com
+            golang.org/x/crypto/ssh.HMACSHA512: hmac-sha2-512
+            golang.org/x/crypto/ssh.HMACSHA512ETM: hmac-sha2-512-etm@openssh.com
+            golang.org/x/crypto/ssh.InsecureHMACSHA196: hmac-sha1-96
+            ssh.HMACSHA1: hmac-sha1
+            ssh.HMACSHA256: hmac-sha2-256
+            ssh.HMACSHA256ETM: hmac-sha2-256-etm@openssh.com
+            ssh.HMACSHA512: hmac-sha2-512
+            ssh.HMACSHA512ETM: hmac-sha2-512-etm@openssh.com
+            ssh.InsecureHMACSHA196: hmac-sha1-96
+          meaning: algorithm
+      implies: ssh
+      operation: protocol_config
+    golang.org/x/crypto/ssh.ServerConfig:
+      factory:
+      - lifecycle: factory
+        symbol: golang.org/x/crypto/ssh.ServerConfig
+      - lifecycle: factory
+        symbol: ssh.ServerConfig
+      fields:
+        Ciphers:
+          meaning: cipher_suites
+        Config:
+          meaning: protocol_config
+        KeyExchanges:
+          meaning: key_exchange
+        MACs:
+          meaning: algorithm
+      implies: ssh
+      operation: protocol_config
+    golang.org/x/crypto/ssh.Signer:
+      methods:
+        Sign:
+          operation: sign
+          params:
+          - index: 1
+            meaning: data_in
+          lifecycle: one_shot
+          symbols:
+          - golang.org/x/crypto/ssh.Signer.Sign
+          - ssh.Signer.Sign
+  functions:
+    golang.org/x/crypto/ssh.Dial:
+      implies: ssh
+      operation: protocol_config
+      params:
+      - index: 0
+        meaning: network
+      - index: 1
+        meaning: address
+      - index: 2
+        meaning: protocol_config
+      symbols:
+      - golang.org/x/crypto/ssh.Dial
+      - ssh.Dial
+    golang.org/x/crypto/ssh.InsecureIgnoreHostKey:
+      implies: ssh
+      operation: protocol_config
+      symbols:
+      - golang.org/x/crypto/ssh.InsecureIgnoreHostKey
+      - ssh.InsecureIgnoreHostKey
+    golang.org/x/crypto/ssh.NewClientConn:
+      implies: ssh
+      operation: protocol_config
+      params:
+      - index: 1
+        meaning: address
+      - index: 2
+        meaning: protocol_config
+      symbols:
+      - golang.org/x/crypto/ssh.NewClientConn
+      - ssh.NewClientConn
+    golang.org/x/crypto/ssh.NewPublicKey:
+      lifecycle: unknown
+      symbols:
+      - golang.org/x/crypto/ssh.NewPublicKey
+      - ssh.NewPublicKey
+    golang.org/x/crypto/ssh.NewServerConn:
+      implies: ssh
+      operation: protocol_config
+      params:
+      - index: 1
+        meaning: protocol_config
+      symbols:
+      - golang.org/x/crypto/ssh.NewServerConn
+      - ssh.NewServerConn
+    golang.org/x/crypto/ssh.ParsePublicKey:
+      operation: key_load
+      params:
+      - index: 0
+        meaning: public_key
+      lifecycle: key_load
+      symbols:
+      - golang.org/x/crypto/ssh.ParsePublicKey
+      - ssh.ParsePublicKey
+    golang.org/x/crypto/ssh.Signer.Sign:
+      operation: sign
+      params:
+      - index: 1
+        meaning: data_in
+      lifecycle: one_shot
+      symbols:
+      - golang.org/x/crypto/ssh.Signer.Sign
+      - ssh.Signer.Sign
+    golang.org/x/crypto/ssh.ParseRawPrivateKey:
+      lifecycle: key_load
+      operation: key_load
+      params:
+      - index: 0
+        meaning: private_key
+      symbols:
+      - golang.org/x/crypto/ssh.ParseRawPrivateKey
+      - golang.org/x/crypto/ssh.ParsePrivateKey
+      - ssh.ParseRawPrivateKey
+      - ssh.ParsePrivateKey
+  tests:
+  - repo: https://github.com/golang/crypto
+    commit: 24b868333c623ffdcd702e89b01310ea42220786
+    path: ssh/example_test.go
+    span: L49-L49
+    symbol: ssh.ServerConfig
+    expected_operation: unknown
+    source_sha256: sha256:cc00158abc073c9c32df5e7b976df512d45aebe7c09d7b7f9029c966db90a8aa
+  - repo: https://github.com/golang/crypto
+    commit: 24b868333c623ffdcd702e89b01310ea42220786
+    path: ssh/example_test.go
+    span: L98-L98
+    symbol: ssh.NewServerConn
+    expected_operation: protocol_config
+    expected_algorithm: ssh
+    source_sha256: sha256:cc00158abc073c9c32df5e7b976df512d45aebe7c09d7b7f9029c966db90a8aa
+  - repo: https://github.com/golang/crypto
+    commit: 24b868333c623ffdcd702e89b01310ea42220786
+    path: ssh/example_test.go
+    span: L355-L355
+    symbol: ssh.ClientConfig
+    expected_operation: unknown
+    source_sha256: sha256:cc00158abc073c9c32df5e7b976df512d45aebe7c09d7b7f9029c966db90a8aa
+  - repo: https://github.com/golang/crypto
+    commit: 24b868333c623ffdcd702e89b01310ea42220786
+    path: ssh/example_test.go
+    span: L356-L356
+    symbol: ssh.Config
+    expected_operation: unknown
+    source_sha256: sha256:cc00158abc073c9c32df5e7b976df512d45aebe7c09d7b7f9029c966db90a8aa
+  - repo: https://github.com/golang/crypto
+    commit: 24b868333c623ffdcd702e89b01310ea42220786
+    path: ssh/example_test.go
+    span: L370-L370
+    symbol: ssh.Dial
+    expected_operation: protocol_config
+    expected_algorithm: ssh
+    source_sha256: sha256:cc00158abc073c9c32df5e7b976df512d45aebe7c09d7b7f9029c966db90a8aa
+  - repo: https://github.com/golang/crypto
+    commit: 24b868333c623ffdcd702e89b01310ea42220786
+    path: ssh/client_test.go
+    span: L352-L352
+    symbol: golang.org/x/crypto/ssh.InsecureIgnoreHostKey
+    expected_operation: protocol_config
+    expected_algorithm: ssh
+    source_sha256: sha256:01ac39407502e8c2c78125f698361e2eeccfe84ed5d27de2d391adc5707fe289
+  - repo: https://github.com/golang/crypto
+    commit: 24b868333c623ffdcd702e89b01310ea42220786
+    path: ssh/client_test.go
+    span: L359-L359
+    symbol: golang.org/x/crypto/ssh.NewClientConn
+    expected_operation: protocol_config
+    expected_algorithm: ssh
+    source_sha256: sha256:01ac39407502e8c2c78125f698361e2eeccfe84ed5d27de2d391adc5707fe289
+  - repo: https://github.com/smallstep/certificates
+    commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    path: authority/ssh.go
+    span: L617-L617
+    symbol: golang.org/x/crypto/ssh.Signer.Sign
+    expected_operation: sign
+    source_sha256: sha256:6014d055e59f9ffffa74035bbcbd62280e37d72f507c7dd8d863b2f6f841acec
+  - repo: https://github.com/go-gitea/gitea
+    commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    path: modules/generate/generate.go
+    span: L96-L96
+    symbol: golang.org/x/crypto/ssh.NewPublicKey
+    expected_operation: unknown
+    source_sha256: sha256:0de1b87afe3a252fb8a8881e45ed45d8e0d5eb2acd08205261a75208c7ecaf53
+  - repo: https://github.com/hashicorp/vault
+    commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    path: builtin/logical/ssh/backend_test.go
+    span: L497-L497
+    symbol: golang.org/x/crypto/ssh.ParsePublicKey
+    expected_operation: key_load
+    source_sha256: sha256:e6380014f3f4a483dc4cbdfccdd7299998da0d01611507cd0a867c202c024c74
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_operation: key_load
+    source_sha256: sha256:700803d8bc2894bf24d13d73be3bcabf06ae96d281956c3c3dbd40809978ecb9
+    path: agessh/agessh.go
+    repo: https://github.com/FiloSottile/age
+    span: L274-L274
+    symbol: golang.org/x/crypto/ssh.ParseRawPrivateKey
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_operation: key_load
+    source_sha256: sha256:e6380014f3f4a483dc4cbdfccdd7299998da0d01611507cd0a867c202c024c74
+    path: builtin/logical/ssh/backend_test.go
+    repo: https://github.com/hashicorp/vault
+    span: L164-L164
+    symbol: golang.org/x/crypto/ssh.ParsePrivateKey

@@ -1,0 +1,207 @@
+name: Release Community KB
+on:
+  push:
+    tags:
+      - '[0-9]*.[0-9]*.[0-9]*'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      base_sha256: ${{ steps.verify.outputs.base_sha256 }}
+      xtask_sha256: ${{ steps.verify.outputs.xtask_sha256 }}
+    steps:
+      - name: Validate plain SemVer 2.0 release tag
+        id: tag
+        env:
+          TAG_CANDIDATE: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF_TYPE:-}" != "tag" ] || [ "${GITHUB_REF:-}" != "refs/tags/${TAG_CANDIDATE}" ]; then
+            echo "error: release workflow requires a tag ref, got ${GITHUB_REF:-<unset>}" >&2
+            exit 1
+          fi
+          semver_re='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-((0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*)(\.(0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*))*))?(\+([0-9a-zA-Z-]+(\.[0-9a-zA-Z-]+)*))?$'
+          if [[ ! "$TAG_CANDIDATE" =~ $semver_re ]]; then
+            echo "error: release tag must be plain SemVer 2.0 without a v prefix, got '${TAG_CANDIDATE}'" >&2
+            exit 1
+          fi
+          echo "TAG=${TAG_CANDIDATE}" >> "$GITHUB_ENV"
+          echo "tag=${TAG_CANDIDATE}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Load pinned tooling configuration
+        run: grep -vE '^[[:space:]]*(#|$)' .github/tools.env >> "$GITHUB_ENV"
+      - name: Cache xtask Cargo target
+        if: env.XTASK_RELEASE_URL == ''
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/cargo-target
+          key: xtask-${{ runner.os }}-${{ env.QLENS_COMMIT }}-${{ env.RUST_VERSION }}
+      - name: Prepare verified xtask
+        run: |
+          set -euo pipefail
+          bin_dir="$RUNNER_TEMP/xtask-bin"
+          mkdir -p "$bin_dir"
+          if [ -n "${XTASK_RELEASE_URL:-}" ] || [ -n "${XTASK_SHA256:-}" ]; then
+            test -n "${XTASK_RELEASE_URL:-}" && test -n "${XTASK_SHA256:-}"
+            curl -fsSL --proto '=https' --tlsv1.2 "$XTASK_RELEASE_URL" -o "$bin_dir/xtask"
+            echo "${XTASK_SHA256}  ${bin_dir}/xtask" | sha256sum -c -
+            chmod 0755 "$bin_dir/xtask"
+          else
+            src_dir="$RUNNER_TEMP/qlens-src"
+            git init "$src_dir"
+            git -C "$src_dir" remote add origin "$QLENS_REPO"
+            git -C "$src_dir" fetch --depth 1 origin "$QLENS_COMMIT"
+            git -C "$src_dir" checkout --detach FETCH_HEAD
+            rustup toolchain list | grep -q "^${RUST_VERSION}" || rustup toolchain install "$RUST_VERSION" --profile minimal
+            CARGO_TARGET_DIR="$RUNNER_TEMP/cargo-target" \
+              cargo "+${RUST_VERSION}" build --manifest-path "$src_dir/Cargo.toml" --locked --release -p qlens-kb-tool --bin xtask --features signing
+            install -m 0755 "$RUNNER_TEMP/cargo-target/release/xtask" "$bin_dir/xtask"
+          fi
+          echo "XTASK=$bin_dir/xtask" >> "$GITHUB_ENV"
+      - name: Bundle reproducibly and run unit tests
+        id: verify
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/kb-work"
+          mkdir -p "$work"
+          "$XTASK" kb-info .
+          "$XTASK" kb-fmt --check --kb-dir .
+          "$XTASK" kb-bundle --kb-dir . --version "$TAG" --out "$work/base.tar"
+          "$XTASK" kb-bundle --kb-dir . --version "$TAG" --out "$work/repeat.tar"
+          cmp "$work/base.tar" "$work/repeat.tar"
+          "$XTASK" kb-verify --allow-unsigned "$work/base.tar"
+          QLENS_KB_BUNDLE="$work/base.tar" XTASK="$XTASK" python3 -IB -m unittest discover -s tests
+          install -m 0755 "$XTASK" "$work/xtask"
+          echo "base_sha256=$(sha256sum "$work/base.tar" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+          echo "xtask_sha256=$(sha256sum "$work/xtask" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kb-release-inputs
+          path: |
+            ${{ runner.temp }}/kb-work/base.tar
+            ${{ runner.temp }}/kb-work/xtask
+          if-no-files-found: error
+  release:
+    needs: test
+    environment: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: kb-release-inputs
+          path: ${{ runner.temp }}/kb-work
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Verify staged inputs and extract manifest
+        env:
+          BASE_SHA256: ${{ needs.test.outputs.base_sha256 }}
+          XTASK_SHA256: ${{ needs.test.outputs.xtask_sha256 }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/kb-work"
+          out="$RUNNER_TEMP/kb-release"
+          mkdir -p "$out"
+          echo "${BASE_SHA256}  ${work}/base.tar" | sha256sum -c -
+          echo "${XTASK_SHA256}  ${work}/xtask" | sha256sum -c -
+          chmod 0755 "$work/xtask"
+          tar -xOf "$work/base.tar" manifest.json > "$work/manifest.json"
+          test -s "$work/manifest.json"
+      - name: Sign bundle manifest and archive with keyless Sigstore
+        env:
+          TAG: ${{ needs.test.outputs.tag }}
+          PQ_PUBLIC_KEY_PEM: ${{ secrets.QLENS_KB_PQ_PUBLIC_KEY_PEM }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/kb-work"
+          out="$RUNNER_TEMP/kb-release"
+          cosign sign-blob --yes \
+            --bundle "$work/manifest.sigstore.json" \
+            "$work/manifest.json"
+          attach_args=(
+            --bundle "$work/base.tar"
+            --out "$out/base.tar"
+            --sigstore-bundle "$work/manifest.sigstore.json"
+          )
+          # Optional ML-DSA-87 co-signature hook: once an external KMS/HSM signer is configured,
+          # compute external-mu with `xtask pq-compute-mu --extract-kb-manifest --context qlens-kb-v1`,
+          # wrap the raw KMS/HSM signature with `xtask pq-sign --extract-kb-manifest --context qlens-kb-v1`,
+          # pass `--pq-sig "$out/base.tar.ml-dsa-87.json"` to `kb-attach-signatures`, and copy the
+          # sidecar alongside `base.tar`. Hosted runners without HSM keys skip this step when
+          # QLENS_KB_PQ_PUBLIC_KEY_PEM is unset.
+          if [ -n "${PQ_PUBLIC_KEY_PEM:-}" ]; then
+            echo "error: QLENS_KB_PQ_PUBLIC_KEY_PEM is set, but external KMS/HSM signing is not configured in ship.yml" >&2
+            exit 1
+          fi
+          echo "ML-DSA-87 co-signature skipped: QLENS_KB_PQ_PUBLIC_KEY_PEM is not configured."
+          "$work/xtask" kb-attach-signatures "${attach_args[@]}"
+          "$work/xtask" kb-verify "$out/base.tar"
+          cosign sign-blob --yes \
+            --bundle "$out/base.tar.sigstore.json" \
+            "$out/base.tar"
+          cosign verify-blob \
+            --bundle "$out/base.tar.sigstore.json" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            --certificate-identity "https://github.com/${GITHUB_REPOSITORY}/.github/workflows/ship.yml@refs/tags/${TAG}" \
+            "$out/base.tar"
+      - name: Attest SLSA build provenance
+        id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/kb-release/base.tar
+      - name: Write provenance statement and SHA256SUMS
+        env:
+          ATTESTATION_BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/kb-release"
+          test -s "$ATTESTATION_BUNDLE"
+          cp "$ATTESTATION_BUNDLE" "$out/base.tar.intoto.sigstore.json"
+          jq -er '.dsseEnvelope.payload' "$ATTESTATION_BUNDLE" | base64 -d > "$out/base.tar.intoto.json"
+          jq -e '._type == "https://in-toto.io/Statement/v1"' "$out/base.tar.intoto.json" > /dev/null
+          assets=(base.tar base.tar.sigstore.json base.tar.intoto.json base.tar.intoto.sigstore.json)
+          if [ -f "$out/base.tar.ml-dsa-87.json" ]; then
+            assets+=(base.tar.ml-dsa-87.json)
+          fi
+          (cd "$out" && sha256sum "${assets[@]}" > SHA256SUMS)
+          (cd "$out" && sha256sum -c SHA256SUMS)
+      - name: Create draft GitHub Release
+        env:
+          TAG: ${{ needs.test.outputs.tag }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/kb-release"
+          flags=(--repo "$REPO" --verify-tag --draft --title "$TAG" --generate-notes)
+          if [[ "$TAG" == *-* ]]; then
+            flags+=(--prerelease)
+          fi
+          assets=(
+            "$out/base.tar"
+            "$out/SHA256SUMS"
+            "$out/base.tar.sigstore.json"
+            "$out/base.tar.intoto.json"
+            "$out/base.tar.intoto.sigstore.json"
+          )
+          if [ -f "$out/base.tar.ml-dsa-87.json" ]; then
+            assets+=("$out/base.tar.ml-dsa-87.json")
+          fi
+          gh release create "$TAG" "${flags[@]}" "${assets[@]}"

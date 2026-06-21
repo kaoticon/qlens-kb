@@ -1,0 +1,843 @@
+# Breadcrumb: qlens-kb / models/js/noble.yaml
+- model: js.noble
+  library:
+    ecosystem: js
+    purl: pkg:npm/%40noble/hashes
+  maturity: stable
+  refs:
+  - https://github.com/paulmillr/noble-hashes
+  - https://github.com/paulmillr/noble-ciphers
+  - https://github.com/paulmillr/noble-post-quantum
+  functions:
+    '@noble/ciphers/aes.gcm':
+      implies: aes?mode=gcm
+      operation: encrypt
+      params:
+      - index: 0
+        meaning: key
+      - index: 1
+        meaning: iv
+      symbols:
+      - '@noble/ciphers/aes.gcm'
+    '@noble/ciphers/chacha.chacha20poly1305':
+      implies: chacha20-poly1305
+      operation: encrypt
+      params:
+      - index: 0
+        meaning: key
+      - index: 1
+        meaning: iv
+      symbols:
+      - '@noble/ciphers/chacha.chacha20poly1305'
+      - tweetnacl.box
+      - nacl.box
+      - tweetnacl.secretbox
+      - nacl.secretbox
+    '@noble/curves/ed25519.ed25519.sign':
+      implies: ed25519
+      operation: sign
+      symbols:
+      - '@noble/curves/ed25519.ed25519.sign'
+      - ed25519.sign
+      - tweetnacl.sign
+      - nacl.sign
+    '@noble/curves/ed25519.ed25519.verify':
+      implies: ed25519
+      operation: verify
+      symbols:
+      - '@noble/curves/ed25519.ed25519.verify'
+      - ed25519.verify
+      - tweetnacl.sign.open
+      - nacl.sign.open
+    '@noble/curves/p256.p256.sign':
+      implies: ecdsa?curve=secp256r1
+      operation: sign
+      symbols:
+      - '@noble/curves/p256.p256.sign'
+      - p256.sign
+    '@noble/hashes/blake3.blake3':
+      implies: blake3
+      operation: hash
+      symbols:
+      - '@noble/hashes/blake3.blake3'
+    '@noble/hashes/hkdf.hkdf':
+      implies: hkdf
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: hash
+      - index: 1
+        meaning: key
+      - index: 2
+        meaning: salt
+      symbols:
+      - '@noble/hashes/hkdf.hkdf'
+    '@noble/hashes/hmac.hmac':
+      implies: hmac?hash=sha-256
+      operation: mac
+      params:
+      - index: 0
+        meaning: hash
+      - index: 1
+        meaning: key
+      symbols:
+      - '@noble/hashes/hmac.hmac'
+      - noble.hmac
+    '@noble/hashes/pbkdf2.pbkdf2':
+      implies: pbkdf2
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: hash
+      - index: 1
+        meaning: password
+      - index: 2
+        meaning: salt
+      - index: 3
+        meaning: options
+        fields:
+        - path: c
+          meaning: iterations
+        - path: dkLen
+          meaning: output_length
+      symbols:
+      - '@noble/hashes/pbkdf2.pbkdf2'
+      - '@noble/hashes/pbkdf2.pbkdf2Async'
+    '@noble/hashes/scrypt.scrypt':
+      implies: scrypt
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: password
+      - index: 1
+        meaning: salt
+      - index: 2
+        meaning: options
+        fields:
+        - path: N
+          meaning: scrypt_n
+        - path: r
+          meaning: scrypt_r
+        - path: p
+          meaning: parallelism
+        - path: dkLen
+          meaning: output_length
+      symbols:
+      - '@noble/hashes/scrypt.scrypt'
+      - '@noble/hashes/scrypt.scryptAsync'
+    '@noble/hashes/sha256.sha256':
+      implies: sha-256
+      operation: hash
+      symbols:
+      - '@noble/hashes/sha256.sha256'
+      - '@noble/hashes/sha2.sha256'
+    '@noble/hashes/sha3.sha3_256':
+      implies: sha3-256
+      operation: hash
+      symbols:
+      - '@noble/hashes/sha3.sha3_256'
+    '@noble/hashes/sha512.sha512':
+      implies: sha-512
+      operation: hash
+      symbols:
+      - '@noble/hashes/sha512.sha512'
+      - '@noble/hashes/sha2.sha512'
+    '@noble/post-quantum/ml-dsa.ml_dsa65.sign':
+      implies: ml-dsa
+      operation: sign
+      symbols:
+      - '@noble/post-quantum/ml-dsa.ml_dsa65.sign'
+      - ml_dsa65.sign
+    '@noble/post-quantum/ml-kem.ml_kem768.encapsulate':
+      implies: ml-kem@ML-KEM-768
+      operation: encapsulate
+      symbols:
+      - '@noble/post-quantum/ml-kem.ml_kem768.encapsulate'
+      - ml_kem768.encapsulate
+    '@noble/post-quantum/ml-kem.ml_kem768.keygen':
+      implies: ml-kem@ML-KEM-768
+      operation: key_generation
+      symbols:
+      - '@noble/post-quantum/ml-kem.ml_kem768.keygen'
+      - ml_kem768.keygen
+  tests:
+  - repo: https://github.com/paulmillr/noble-hashes
+    commit: 17cbd0b0c9fad101aa03fe0a45035e98e917640c
+    path: benchmark/thirdparty/hashes.ts
+    span: L84-L84
+    symbol: '@noble/hashes/sha256.sha256'
+    expected_operation: hash
+    expected_algorithm: sha-256
+    source_sha256: sha256:be5ec3e30fcf4c053307dad3f6778c40233a7aba28d8606d1d227c9ddf104582
+  - repo: https://github.com/paulmillr/noble-hashes
+    commit: 17cbd0b0c9fad101aa03fe0a45035e98e917640c
+    path: benchmark/thirdparty/hashes.ts
+    span: L93-L93
+    symbol: '@noble/hashes/sha512.sha512'
+    expected_operation: hash
+    expected_algorithm: sha-512
+    source_sha256: sha256:be5ec3e30fcf4c053307dad3f6778c40233a7aba28d8606d1d227c9ddf104582
+  - repo: https://github.com/paulmillr/noble-hashes
+    commit: 17cbd0b0c9fad101aa03fe0a45035e98e917640c
+    path: test/keccak.test.ts
+    span: L85-L85
+    symbol: '@noble/hashes/sha3.sha3_256'
+    expected_operation: hash
+    expected_algorithm: sha3-256
+    source_sha256: sha256:709b60a8b14dfd1e7d8097417b01b10f6007709ff20bca06b750379935696152
+  - repo: https://github.com/paulmillr/noble-hashes
+    commit: 17cbd0b0c9fad101aa03fe0a45035e98e917640c
+    path: benchmark/thirdparty/hashes.ts
+    span: L132-L132
+    symbol: '@noble/hashes/blake3.blake3'
+    expected_operation: hash
+    expected_algorithm: blake3
+    source_sha256: sha256:be5ec3e30fcf4c053307dad3f6778c40233a7aba28d8606d1d227c9ddf104582
+  - repo: https://github.com/paulmillr/noble-hashes
+    commit: 17cbd0b0c9fad101aa03fe0a45035e98e917640c
+    path: test/blake.test.ts
+    span: L273-L273
+    symbol: '@noble/hashes/blake3.blake3'
+    expected_operation: hash
+    source_sha256: sha256:1c2462faf2678d65aec650bd555be8853a824380bf260919c93f9f2ad018cc16
+  - repo: https://github.com/paulmillr/noble-hashes
+    commit: 17cbd0b0c9fad101aa03fe0a45035e98e917640c
+    path: test/noble-hashes-only.test.ts
+    span: L28-L28
+    symbol: '@noble/hashes/hkdf.hkdf'
+    expected_operation: key_derivation
+    expected_algorithm: hkdf
+    source_sha256: sha256:a8dfe1befb75fc6a8b7fe5431c37461929da270260bdc765ab51ba3f435b4fec
+  - repo: https://github.com/paulmillr/noble-hashes
+    commit: 17cbd0b0c9fad101aa03fe0a45035e98e917640c
+    path: test/noble-hashes-only.test.ts
+    span: L47-L47
+    symbol: '@noble/hashes/pbkdf2.pbkdf2'
+    expected_operation: key_derivation
+    expected_algorithm: pbkdf2
+    source_sha256: sha256:a8dfe1befb75fc6a8b7fe5431c37461929da270260bdc765ab51ba3f435b4fec
+  - repo: https://github.com/paulmillr/noble-hashes
+    commit: 17cbd0b0c9fad101aa03fe0a45035e98e917640c
+    path: test/async.test.ts
+    span: L59-L62
+    symbol: '@noble/hashes/pbkdf2.pbkdf2Async'
+    expected_operation: key_derivation
+    expected_algorithm: pbkdf2
+    source_sha256: sha256:6b2421f3d7871d9857d5d0e9b43f7b7520b3fd3c73558da29da59e3e08afd0a7
+  - repo: https://github.com/paulmillr/noble-hashes
+    commit: 17cbd0b0c9fad101aa03fe0a45035e98e917640c
+    path: test/slow-kdf.test.ts
+    span: L45-L45
+    symbol: '@noble/hashes/scrypt.scrypt'
+    expected_operation: key_derivation
+    expected_algorithm: scrypt
+    source_sha256: sha256:000e26fa1a1760489ef805a767811451f334f9f46b9b909677a5f8361c829cd4
+  - repo: https://github.com/paulmillr/noble-hashes
+    commit: 17cbd0b0c9fad101aa03fe0a45035e98e917640c
+    path: test/slow-kdf.test.ts
+    span: L46-L46
+    symbol: '@noble/hashes/scrypt.scryptAsync'
+    expected_operation: key_derivation
+    expected_algorithm: scrypt
+    source_sha256: sha256:000e26fa1a1760489ef805a767811451f334f9f46b9b909677a5f8361c829cd4
+  - repo: https://github.com/paulmillr/noble-ciphers
+    commit: fe4336756e8b352ea520d8bd6e8547552e352189
+    path: test/crosstest.test.ts
+    span: L257-L257
+    symbol: '@noble/ciphers/aes.gcm'
+    expected_operation: encrypt
+    expected_algorithm: aes?mode=gcm
+    source_sha256: sha256:d269c12ba5ffb1f9e276ead46b38f0499725e0a281ef75d891c4f4cc45ad4f52
+  - repo: https://github.com/paulmillr/noble-ciphers
+    commit: fe4336756e8b352ea520d8bd6e8547552e352189
+    path: test/crosstest.test.ts
+    span: L281-L281
+    symbol: '@noble/ciphers/chacha.chacha20poly1305'
+    expected_operation: encrypt
+    expected_algorithm: chacha20-poly1305
+    source_sha256: sha256:d269c12ba5ffb1f9e276ead46b38f0499725e0a281ef75d891c4f4cc45ad4f52
+  - repo: https://github.com/paulmillr/noble-curves
+    commit: 17d2df98518594c9c88ebe018f6da8f936d03ec8
+    path: test/options.test.ts
+    span: L176-L176
+    symbol: '@noble/curves/ed25519.ed25519.sign'
+    expected_operation: sign
+    expected_algorithm: ed25519
+    source_sha256: sha256:09995be0edc6ca8afd6a9b521d7e5d128f088a5b709d14e047803fcd17a4ad6a
+  - repo: https://github.com/paulmillr/noble-curves
+    commit: 17d2df98518594c9c88ebe018f6da8f936d03ec8
+    path: test/options.test.ts
+    span: L185-L185
+    symbol: '@noble/curves/ed25519.ed25519.sign'
+    expected_operation: sign
+    expected_algorithm: ed25519
+    source_sha256: sha256:09995be0edc6ca8afd6a9b521d7e5d128f088a5b709d14e047803fcd17a4ad6a
+  - repo: https://github.com/paulmillr/noble-curves
+    commit: 17d2df98518594c9c88ebe018f6da8f936d03ec8
+    path: test/options.test.ts
+    span: L186-L186
+    symbol: '@noble/curves/ed25519.ed25519.verify'
+    expected_operation: verify
+    expected_algorithm: ed25519
+    source_sha256: sha256:09995be0edc6ca8afd6a9b521d7e5d128f088a5b709d14e047803fcd17a4ad6a
+  - repo: https://github.com/paulmillr/noble-curves
+    commit: 17d2df98518594c9c88ebe018f6da8f936d03ec8
+    path: test/options.test.ts
+    span: L187-L187
+    symbol: '@noble/curves/ed25519.ed25519.verify'
+    expected_operation: verify
+    expected_algorithm: ed25519
+    source_sha256: sha256:09995be0edc6ca8afd6a9b521d7e5d128f088a5b709d14e047803fcd17a4ad6a
+  - repo: https://github.com/paulmillr/noble-curves
+    commit: 17d2df98518594c9c88ebe018f6da8f936d03ec8
+    path: test/options.test.ts
+    span: L130-L130
+    symbol: '@noble/curves/p256.p256.sign'
+    expected_operation: sign
+    expected_algorithm: ecdsa
+    source_sha256: sha256:09995be0edc6ca8afd6a9b521d7e5d128f088a5b709d14e047803fcd17a4ad6a
+  - repo: https://github.com/paulmillr/noble-curves
+    commit: 17d2df98518594c9c88ebe018f6da8f936d03ec8
+    path: test/ecdsa.test.ts
+    span: L151-L151
+    symbol: '@noble/curves/p256.p256.sign'
+    expected_operation: sign
+    source_sha256: sha256:74a09528ac22a3b3b5cdd5a6a74a4866735ae768a4e6496d43ec2b829d403fa0
+  - repo: https://github.com/paulmillr/noble-post-quantum
+    commit: 6daec8b07df8d830b9d18865fb22557123341a55
+    path: test/acvp.test.ts
+    span: L153-L153
+    symbol: '@noble/post-quantum/ml-kem.ml_kem768.encapsulate'
+    expected_operation: encapsulate
+    expected_algorithm: ml-kem
+    source_sha256: sha256:6f38cb1527687a39ce95798d9ccca735ce7b16b8a5095d115f1ef91f718a7122
+  - repo: https://github.com/paulmillr/noble-post-quantum
+    commit: 6daec8b07df8d830b9d18865fb22557123341a55
+    path: test/acvp.test.ts
+    span: L176-L176
+    symbol: '@noble/post-quantum/ml-kem.ml_kem768.encapsulate'
+    expected_operation: encapsulate
+    expected_algorithm: ml-kem
+    source_sha256: sha256:6f38cb1527687a39ce95798d9ccca735ce7b16b8a5095d115f1ef91f718a7122
+  - repo: https://github.com/paulmillr/noble-post-quantum
+    commit: 6daec8b07df8d830b9d18865fb22557123341a55
+    path: test/basic.test.ts
+    span: L739-L739
+    symbol: '@noble/post-quantum/ml-dsa.ml_dsa65.sign'
+    expected_operation: sign
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0
+  - repo: https://github.com/dchest/tweetnacl-js
+    commit: e6141a20553498697e9e7d92fbc4517994caff52
+    path: test/08-sign.js
+    span: L16-L16
+    symbol: tweetnacl.sign
+    expected_operation: sign
+    expected_algorithm: ed25519
+    source_sha256: sha256:8ae11ff80b9e8daed5ed8e37ce57b02cbd62e1988ba72f1c4169f3c454a59a03
+  - repo: https://github.com/dchest/tweetnacl-js
+    commit: e6141a20553498697e9e7d92fbc4517994caff52
+    path: test/08-sign.js
+    span: L18-L18
+    symbol: tweetnacl.sign.open
+    expected_operation: verify
+    expected_algorithm: ed25519
+    source_sha256: sha256:8ae11ff80b9e8daed5ed8e37ce57b02cbd62e1988ba72f1c4169f3c454a59a03
+  - repo: https://github.com/paulmillr/noble-ciphers
+    commit: fe4336756e8b352ea520d8bd6e8547552e352189
+    path: benchmark/ciphers.ts
+    span: L34-L34
+    symbol: '@noble/ciphers/chacha.chacha20poly1305'
+    expected_operation: encrypt
+    expected_algorithm: chacha20-poly1305
+    source_sha256: sha256:e1a1f81277cad426ef92c8ec9667ea7a7f9ff0865516c29ff2b13210630f9f41
+  - repo: https://github.com/paulmillr/noble-ciphers
+    commit: fe4336756e8b352ea520d8bd6e8547552e352189
+    path: benchmark/ciphers.ts
+    span: L36-L36
+    symbol: '@noble/ciphers/aes.gcm'
+    expected_operation: encrypt
+    expected_algorithm: aes?mode=gcm
+    source_sha256: sha256:e1a1f81277cad426ef92c8ec9667ea7a7f9ff0865516c29ff2b13210630f9f41
+  - repo: https://github.com/paulmillr/noble-post-quantum
+    commit: 6daec8b07df8d830b9d18865fb22557123341a55
+    path: benchmark/pq.ts
+    span: L22-L22
+    symbol: '@noble/post-quantum/ml-dsa.ml_dsa65.sign'
+    expected_operation: sign
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:ec13f323a3e1cdb3d9001720bf3c9c498a1c62a25024da489fa6991109072b5a
+- model: js.noble.hashes.v2
+  library:
+    ecosystem: js
+    purl: "pkg:npm/%40noble/hashes"
+    versions: ">=2.0.0"
+  maturity: stable
+  refs:
+  - "https://github.com/paulmillr/noble-hashes"
+  functions:
+    "@noble/hashes/argon2.argon2d":
+      implies: "argon2@argon2d"
+      operation: password_hash
+      params:
+      - index: 0
+        meaning: password
+      - index: 1
+        meaning: salt
+      - index: 2
+        meaning: options
+        fields:
+        - path: t
+          meaning: iterations
+        - path: m
+          meaning: memory_cost
+        - path: p
+          meaning: parallelism
+        - path: dkLen
+          meaning: output_length
+      symbols:
+      - "@noble/hashes/argon2.argon2d"
+      - "@noble/hashes/argon2.argon2dAsync"
+    "@noble/hashes/argon2.argon2i":
+      implies: "argon2@argon2i"
+      operation: password_hash
+      params:
+      - index: 0
+        meaning: password
+      - index: 1
+        meaning: salt
+      - index: 2
+        meaning: options
+        fields:
+        - path: t
+          meaning: iterations
+        - path: m
+          meaning: memory_cost
+        - path: p
+          meaning: parallelism
+        - path: dkLen
+          meaning: output_length
+      symbols:
+      - "@noble/hashes/argon2.argon2i"
+      - "@noble/hashes/argon2.argon2iAsync"
+    "@noble/hashes/argon2.argon2id":
+      implies: "argon2@argon2id"
+      operation: password_hash
+      params:
+      - index: 0
+        meaning: password
+      - index: 1
+        meaning: salt
+      - index: 2
+        meaning: options
+        fields:
+        - path: t
+          meaning: iterations
+        - path: m
+          meaning: memory_cost
+        - path: p
+          meaning: parallelism
+        - path: dkLen
+          meaning: output_length
+      symbols:
+      - "@noble/hashes/argon2.argon2id"
+      - "@noble/hashes/argon2.argon2idAsync"
+    "@noble/hashes/sha3-addons.turboshake128":
+      implies: turboshake128
+      operation: hash
+      symbols:
+      - "@noble/hashes/sha3-addons.turboshake128"
+    "@noble/hashes/sha3-addons.turboshake256":
+      implies: turboshake256
+      operation: hash
+      symbols:
+      - "@noble/hashes/sha3-addons.turboshake256"
+  tests:
+  - repo: "https://github.com/paulmillr/noble-hashes"
+    commit: 65c54f2bd35363e33e6a36676b3e38e31384548d
+    path: test/keccak.test.ts
+    span: "L976-L980"
+    symbol: "@noble/hashes/sha3-addons.turboshake128"
+    expected_operation: hash
+    expected_algorithm: turboshake128
+    source_sha256: "sha256:a8a4dd61498605a004ba4eece4bbc4d0c848980e70e4bfb13112b661e74d5ce3"
+  - repo: "https://github.com/paulmillr/noble-hashes"
+    commit: 65c54f2bd35363e33e6a36676b3e38e31384548d
+    path: test/keccak.test.ts
+    span: "L986-L990"
+    symbol: "@noble/hashes/sha3-addons.turboshake256"
+    expected_operation: hash
+    expected_algorithm: turboshake256
+    source_sha256: "sha256:a8a4dd61498605a004ba4eece4bbc4d0c848980e70e4bfb13112b661e74d5ce3"
+  - repo: "https://github.com/paulmillr/noble-hashes"
+    commit: 65c54f2bd35363e33e6a36676b3e38e31384548d
+    path: test/argon2.test.ts
+    span: "L35-L35"
+    symbol: "@noble/hashes/argon2.argon2d"
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: "sha256:f46ec749723c0017d840d56ec57cabed44d52fe04d499663e8760914295c47c6"
+  - repo: "https://github.com/paulmillr/noble-hashes"
+    commit: 65c54f2bd35363e33e6a36676b3e38e31384548d
+    path: test/argon2.test.ts
+    span: "L25-L25"
+    symbol: "@noble/hashes/argon2.argon2i"
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: "sha256:f46ec749723c0017d840d56ec57cabed44d52fe04d499663e8760914295c47c6"
+  - repo: "https://github.com/paulmillr/noble-hashes"
+    commit: 65c54f2bd35363e33e6a36676b3e38e31384548d
+    path: test/argon2.test.ts
+    span: "L365-L365"
+    symbol: "@noble/hashes/argon2.argon2id"
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: "sha256:f46ec749723c0017d840d56ec57cabed44d52fe04d499663e8760914295c47c6"
+- model: js.noble.ciphers.v2
+  library:
+    ecosystem: js
+    purl: "pkg:npm/%40noble/ciphers"
+    versions: ">=2.0.0"
+  maturity: stable
+  refs:
+  - "https://github.com/paulmillr/noble-ciphers"
+  functions:
+    "@noble/ciphers/aes.aessiv":
+      implies: "aes?mode=siv"
+      operation: encrypt
+      params:
+      - index: 0
+        meaning: key
+      symbols:
+      - "@noble/ciphers/aes.aessiv"
+    "@noble/ciphers/aes.gcmsiv":
+      implies: "aes?mode=gcm-siv"
+      operation: encrypt
+      params:
+      - index: 0
+        meaning: key
+      - index: 1
+        meaning: iv
+      symbols:
+      - "@noble/ciphers/aes.gcmsiv"
+  tests:
+  - repo: "https://github.com/paulmillr/noble-ciphers"
+    commit: 0883e65e6a26bc63ac508c97b1de40d57386cb09
+    path: test/aes.test.ts
+    span: "L360-L360"
+    symbol: "@noble/ciphers/aes.gcmsiv"
+    expected_operation: encrypt
+    expected_algorithm: "aes?mode=gcm-siv"
+    source_sha256: "sha256:3f613a3e8a110a26d037d0fe8a9674134ed3f5b96a5820faf6d8c880391c8257"
+  - repo: "https://github.com/paulmillr/noble-ciphers"
+    commit: 0883e65e6a26bc63ac508c97b1de40d57386cb09
+    path: benchmark/ciphers.ts
+    span: "L37-L37"
+    symbol: "@noble/ciphers/aes.gcmsiv"
+    expected_operation: encrypt
+    expected_algorithm: "aes?mode=gcm-siv"
+    source_sha256: "sha256:b68e8a1d57b5dfada16c4a000d218a2fe1aa5858b71134fedda3ac06b063adff"
+  - repo: "https://github.com/paulmillr/noble-ciphers"
+    commit: 0883e65e6a26bc63ac508c97b1de40d57386cb09
+    path: test/siv.test.ts
+    span: "L90-L90"
+    symbol: "@noble/ciphers/aes.aessiv"
+    expected_operation: encrypt
+    expected_algorithm: "aes?mode=siv"
+    source_sha256: "sha256:8738c8ea1a55fe9a6db75aedd724999fb61f65b0829d24923dcaad66c0393f92"
+  - repo: "https://github.com/paulmillr/noble-ciphers"
+    commit: 0883e65e6a26bc63ac508c97b1de40d57386cb09
+    path: benchmark/ciphers.ts
+    span: "L38-L38"
+    symbol: "@noble/ciphers/aes.aessiv"
+    expected_operation: encrypt
+    expected_algorithm: "aes?mode=siv"
+    source_sha256: "sha256:b68e8a1d57b5dfada16c4a000d218a2fe1aa5858b71134fedda3ac06b063adff"
+- model: js.noble.post_quantum
+  library:
+    ecosystem: js
+    purl: "pkg:npm/%40noble/post-quantum"
+    versions: ">=0.5.0"
+  maturity: stable
+  refs:
+  - "https://github.com/paulmillr/noble-post-quantum"
+  functions:
+    "@noble/post-quantum/ml-dsa.ml_dsa44.keygen":
+      implies: "ml-dsa@ML-DSA-44"
+      operation: key_generation
+      symbols:
+      - "@noble/post-quantum/ml-dsa.ml_dsa44.keygen"
+      - ml_dsa44.keygen
+    "@noble/post-quantum/ml-dsa.ml_dsa44.sign":
+      implies: "ml-dsa@ML-DSA-44"
+      operation: sign
+      symbols:
+      - "@noble/post-quantum/ml-dsa.ml_dsa44.sign"
+      - ml_dsa44.sign
+    "@noble/post-quantum/ml-dsa.ml_dsa44.verify":
+      implies: "ml-dsa@ML-DSA-44"
+      operation: verify
+      symbols:
+      - "@noble/post-quantum/ml-dsa.ml_dsa44.verify"
+      - ml_dsa44.verify
+    "@noble/post-quantum/ml-dsa.ml_dsa65.keygen":
+      implies: "ml-dsa@ML-DSA-65"
+      operation: key_generation
+      symbols:
+      - "@noble/post-quantum/ml-dsa.ml_dsa65.keygen"
+      - ml_dsa65.keygen
+    "@noble/post-quantum/ml-dsa.ml_dsa65.verify":
+      implies: "ml-dsa@ML-DSA-65"
+      operation: verify
+      symbols:
+      - "@noble/post-quantum/ml-dsa.ml_dsa65.verify"
+      - ml_dsa65.verify
+    "@noble/post-quantum/ml-dsa.ml_dsa87.keygen":
+      implies: "ml-dsa@ML-DSA-87"
+      operation: key_generation
+      symbols:
+      - "@noble/post-quantum/ml-dsa.ml_dsa87.keygen"
+      - ml_dsa87.keygen
+    "@noble/post-quantum/ml-dsa.ml_dsa87.sign":
+      implies: "ml-dsa@ML-DSA-87"
+      operation: sign
+      symbols:
+      - "@noble/post-quantum/ml-dsa.ml_dsa87.sign"
+      - ml_dsa87.sign
+    "@noble/post-quantum/ml-dsa.ml_dsa87.verify":
+      implies: "ml-dsa@ML-DSA-87"
+      operation: verify
+      symbols:
+      - "@noble/post-quantum/ml-dsa.ml_dsa87.verify"
+      - ml_dsa87.verify
+    "@noble/post-quantum/ml-kem.ml_kem1024.decapsulate":
+      implies: "ml-kem@ML-KEM-1024"
+      operation: decapsulate
+      symbols:
+      - "@noble/post-quantum/ml-kem.ml_kem1024.decapsulate"
+      - ml_kem1024.decapsulate
+    "@noble/post-quantum/ml-kem.ml_kem1024.encapsulate":
+      implies: "ml-kem@ML-KEM-1024"
+      operation: encapsulate
+      symbols:
+      - "@noble/post-quantum/ml-kem.ml_kem1024.encapsulate"
+      - ml_kem1024.encapsulate
+    "@noble/post-quantum/ml-kem.ml_kem1024.keygen":
+      implies: "ml-kem@ML-KEM-1024"
+      operation: key_generation
+      symbols:
+      - "@noble/post-quantum/ml-kem.ml_kem1024.keygen"
+      - ml_kem1024.keygen
+    "@noble/post-quantum/ml-kem.ml_kem512.decapsulate":
+      implies: "ml-kem@ML-KEM-512"
+      operation: decapsulate
+      symbols:
+      - "@noble/post-quantum/ml-kem.ml_kem512.decapsulate"
+      - ml_kem512.decapsulate
+    "@noble/post-quantum/ml-kem.ml_kem512.encapsulate":
+      implies: "ml-kem@ML-KEM-512"
+      operation: encapsulate
+      symbols:
+      - "@noble/post-quantum/ml-kem.ml_kem512.encapsulate"
+      - ml_kem512.encapsulate
+    "@noble/post-quantum/ml-kem.ml_kem512.keygen":
+      implies: "ml-kem@ML-KEM-512"
+      operation: key_generation
+      symbols:
+      - "@noble/post-quantum/ml-kem.ml_kem512.keygen"
+      - ml_kem512.keygen
+    "@noble/post-quantum/ml-kem.ml_kem768.decapsulate":
+      implies: "ml-kem@ML-KEM-768"
+      operation: decapsulate
+      symbols:
+      - "@noble/post-quantum/ml-kem.ml_kem768.decapsulate"
+      - ml_kem768.decapsulate
+    "@noble/post-quantum/slh-dsa.slh_dsa_sha2_128f.keygen":
+      implies: "slh-dsa@SLH-DSA-SHA2-128f"
+      operation: key_generation
+      symbols:
+      - "@noble/post-quantum/slh-dsa.slh_dsa_sha2_128f.keygen"
+      - slh_dsa_sha2_128f.keygen
+    "@noble/post-quantum/slh-dsa.slh_dsa_sha2_128f.sign":
+      implies: "slh-dsa@SLH-DSA-SHA2-128f"
+      operation: sign
+      symbols:
+      - "@noble/post-quantum/slh-dsa.slh_dsa_sha2_128f.sign"
+      - slh_dsa_sha2_128f.sign
+    "@noble/post-quantum/slh-dsa.slh_dsa_sha2_128f.verify":
+      implies: "slh-dsa@SLH-DSA-SHA2-128f"
+      operation: verify
+      symbols:
+      - "@noble/post-quantum/slh-dsa.slh_dsa_sha2_128f.verify"
+      - slh_dsa_sha2_128f.verify
+    "@noble/post-quantum/slh-dsa.slh_dsa_shake_128f.keygen":
+      implies: "slh-dsa@SLH-DSA-SHAKE-128f"
+      operation: key_generation
+      symbols:
+      - "@noble/post-quantum/slh-dsa.slh_dsa_shake_128f.keygen"
+      - slh_dsa_shake_128f.keygen
+    "@noble/post-quantum/slh-dsa.slh_dsa_shake_128f.sign":
+      implies: "slh-dsa@SLH-DSA-SHAKE-128f"
+      operation: sign
+      symbols:
+      - "@noble/post-quantum/slh-dsa.slh_dsa_shake_128f.sign"
+      - slh_dsa_shake_128f.sign
+    "@noble/post-quantum/slh-dsa.slh_dsa_shake_128f.verify":
+      implies: "slh-dsa@SLH-DSA-SHAKE-128f"
+      operation: verify
+      symbols:
+      - "@noble/post-quantum/slh-dsa.slh_dsa_shake_128f.verify"
+      - slh_dsa_shake_128f.verify
+  tests:
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L110-L110"
+    symbol: "@noble/post-quantum/ml-dsa.ml_dsa44.keygen"
+    expected_operation: key_generation
+    expected_algorithm: "ml-dsa"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L111-L111"
+    symbol: "@noble/post-quantum/ml-dsa.ml_dsa44.sign"
+    expected_operation: sign
+    expected_algorithm: "ml-dsa"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L234-L234"
+    symbol: "@noble/post-quantum/ml-dsa.ml_dsa44.verify"
+    expected_operation: verify
+    expected_algorithm: "ml-dsa"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L460-L460"
+    symbol: "@noble/post-quantum/ml-dsa.ml_dsa65.keygen"
+    expected_operation: key_generation
+    expected_algorithm: "ml-dsa"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L740-L740"
+    symbol: "@noble/post-quantum/ml-dsa.ml_dsa65.verify"
+    expected_operation: verify
+    expected_algorithm: "ml-dsa"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L598-L598"
+    symbol: "@noble/post-quantum/ml-dsa.ml_dsa87.keygen"
+    expected_operation: key_generation
+    expected_algorithm: "ml-dsa"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L608-L608"
+    symbol: "@noble/post-quantum/ml-dsa.ml_dsa87.sign"
+    expected_operation: sign
+    expected_algorithm: "ml-dsa"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L175-L175"
+    symbol: "@noble/post-quantum/ml-kem.ml_kem512.keygen"
+    expected_operation: key_generation
+    expected_algorithm: "ml-kem"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L185-L185"
+    symbol: "@noble/post-quantum/ml-kem.ml_kem512.encapsulate"
+    expected_operation: encapsulate
+    expected_algorithm: "ml-kem"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L191-L191"
+    symbol: "@noble/post-quantum/ml-kem.ml_kem512.decapsulate"
+    expected_operation: decapsulate
+    expected_algorithm: "ml-kem"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/acvp.test.ts
+    span: "L159-L159"
+    symbol: "@noble/post-quantum/ml-kem.ml_kem768.decapsulate"
+    expected_operation: decapsulate
+    expected_algorithm: "ml-kem"
+    source_sha256: "sha256:6f38cb1527687a39ce95798d9ccca735ce7b16b8a5095d115f1ef91f718a7122"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/acvp.test.ts
+    span: "L136-L141"
+    symbol: "@noble/post-quantum/ml-kem.ml_kem1024.keygen"
+    expected_operation: key_generation
+    expected_algorithm: "ml-kem"
+    source_sha256: "sha256:6f38cb1527687a39ce95798d9ccca735ce7b16b8a5095d115f1ef91f718a7122"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/acvp.test.ts
+    span: "L153-L153"
+    symbol: "@noble/post-quantum/ml-kem.ml_kem1024.encapsulate"
+    expected_operation: encapsulate
+    expected_algorithm: "ml-kem"
+    source_sha256: "sha256:6f38cb1527687a39ce95798d9ccca735ce7b16b8a5095d115f1ef91f718a7122"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/acvp.test.ts
+    span: "L159-L159"
+    symbol: "@noble/post-quantum/ml-kem.ml_kem1024.decapsulate"
+    expected_operation: decapsulate
+    expected_algorithm: "ml-kem"
+    source_sha256: "sha256:6f38cb1527687a39ce95798d9ccca735ce7b16b8a5095d115f1ef91f718a7122"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L269-L269"
+    symbol: "@noble/post-quantum/slh-dsa.slh_dsa_sha2_128f.keygen"
+    expected_operation: key_generation
+    expected_algorithm: "slh-dsa"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L281-L281"
+    symbol: "@noble/post-quantum/slh-dsa.slh_dsa_sha2_128f.sign"
+    expected_operation: sign
+    expected_algorithm: "slh-dsa"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L288-L288"
+    symbol: "@noble/post-quantum/slh-dsa.slh_dsa_sha2_128f.verify"
+    expected_operation: verify
+    expected_algorithm: "slh-dsa"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L112-L112"
+    symbol: "@noble/post-quantum/slh-dsa.slh_dsa_shake_128f.keygen"
+    expected_operation: key_generation
+    expected_algorithm: "slh-dsa"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"
+  - repo: "https://github.com/paulmillr/noble-post-quantum"
+    commit: da5a863dd55a96b05c00b679bb18e217bc9d5192
+    path: test/basic.test.ts
+    span: "L113-L113"
+    symbol: "@noble/post-quantum/slh-dsa.slh_dsa_shake_128f.sign"
+    expected_operation: sign
+    expected_algorithm: "slh-dsa"
+    source_sha256: "sha256:af69c0a23b35e2624b00eea4776cf994a16895d19a80dd8f09894bbd1a6a4dd0"

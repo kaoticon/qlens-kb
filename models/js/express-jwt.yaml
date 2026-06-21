@@ -1,0 +1,32 @@
+# Breadcrumb: qlens-kb / models/js/express-jwt.yaml
+- model: js.express_jwt
+  library:
+    ecosystem: js
+    purl: pkg:npm/express-jwt
+  maturity: stable
+  stored_format: identified
+  refs:
+  - https://github.com/auth0/express-jwt
+  functions:
+    express-jwt.expressjwt:
+      implies: rsassa-pkcs1-v1-5
+      operation: verify
+      params:
+      - index: 0
+        meaning: algorithm
+        fields:
+        - path: algorithms
+          meaning: algorithm
+        - path: algorithm
+          meaning: algorithm
+      symbols:
+      - express-jwt.expressjwt
+      - expressjwt
+  tests:
+  - repo: https://github.com/auth0/express-jwt
+    commit: 8de53b22f30a0fba175a5ce9e797fa759a8a2413
+    path: test/string_token.test.ts
+    span: L17-L17
+    symbol: express-jwt.expressjwt
+    expected_operation: verify
+    source_sha256: sha256:7ff09236e55eb31c3d35312595f7e1de55cbf8f28aab886c757f65538aa12b33

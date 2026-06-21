@@ -1,0 +1,222 @@
+# Breadcrumb: qlens-kb / models/go/cfssl.yaml
+- model: go.cfssl
+  library:
+    ecosystem: go
+    purl: pkg:golang/github.com/cloudflare/cfssl
+  maturity: stable
+  precedence: 100
+  types:
+    github.com/cloudflare/cfssl/scan/crypto/tls.Config:
+      factory:
+      - lifecycle: factory
+        symbol: github.com/cloudflare/cfssl/scan/crypto/tls.Config
+      fields:
+        Certificates:
+          meaning: certificate
+        CipherSuites:
+          meaning: cipher_suites
+        ClientAuth:
+          meaning: client_auth
+        ClientCAs:
+          kind: descriptor_object
+          meaning: client_cas
+        InsecureSkipVerify:
+          meaning: tls_insecure_skip_verify
+        MaxVersion:
+          meaning: max_protocol_version
+        MinVersion:
+          meaning: min_protocol_version
+        NextProtos:
+          meaning: alpn_protocols
+        RootCAs:
+          kind: descriptor_object
+          meaning: root_cas
+        ServerName:
+          meaning: server_name
+      implies: tls
+      methods:
+        BuildNameToCertificate:
+          lifecycle: configure
+          symbols:
+          - github.com/cloudflare/cfssl/scan/crypto/tls.Config.BuildNameToCertificate
+        Clone:
+          returns:
+            type: github.com/cloudflare/cfssl/scan/crypto/tls.Config
+          lifecycle: configure
+          symbols:
+          - github.com/cloudflare/cfssl/scan/crypto/tls.Config.Clone
+      operation: protocol_config
+  functions:
+    github.com/cloudflare/cfssl/scan/crypto/tls.Client:
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 1
+        keyword: config
+        meaning: protocol_config
+      symbols:
+      - github.com/cloudflare/cfssl/scan/crypto/tls.Client
+    github.com/cloudflare/cfssl/scan/crypto/tls.Dial:
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 0
+        keyword: network
+        meaning: network
+      - index: 1
+        keyword: addr
+        meaning: address
+      - index: 2
+        keyword: config
+        meaning: protocol_config
+      symbols:
+      - github.com/cloudflare/cfssl/scan/crypto/tls.Dial
+    github.com/cloudflare/cfssl/scan/crypto/tls.DialWithDialer:
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 1
+        keyword: network
+        meaning: network
+      - index: 2
+        keyword: addr
+        meaning: address
+      - index: 3
+        keyword: config
+        meaning: protocol_config
+      symbols:
+      - github.com/cloudflare/cfssl/scan/crypto/tls.DialWithDialer
+    github.com/cloudflare/cfssl/scan/crypto/tls.Listen:
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 0
+        keyword: network
+        meaning: network
+      - index: 1
+        keyword: laddr
+        meaning: address
+      - index: 2
+        keyword: config
+        meaning: protocol_config
+      symbols:
+      - github.com/cloudflare/cfssl/scan/crypto/tls.Listen
+    github.com/cloudflare/cfssl/scan/crypto/tls.Server:
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 1
+        keyword: config
+        meaning: protocol_config
+      symbols:
+      - github.com/cloudflare/cfssl/scan/crypto/tls.Server
+      - github.com/cloudflare/cfssl/scan/crypto/tls.NewListener
+    github.com/cloudflare/cfssl/scan/crypto/sha256.New:
+      implies: sha-256
+      lifecycle: factory
+      operation: hash
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          lifecycle: update
+          operation: hash
+        io.Copy:
+          argument: 0
+          lifecycle: update
+          operation: hash
+      returns:
+        type: hash.Hash
+      symbols:
+      - github.com/cloudflare/cfssl/scan/crypto/sha256.New
+    github.com/cloudflare/cfssl/scan/crypto/sha256.New224:
+      implies: sha-224
+      lifecycle: factory
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          lifecycle: update
+          operation: hash
+      returns:
+        type: hash.Hash
+      symbols:
+      - github.com/cloudflare/cfssl/scan/crypto/sha256.New224
+    github.com/cloudflare/cfssl/scan/crypto/sha256.Sum224:
+      implies: sha-224
+      lifecycle: one_shot
+      operation: hash
+      symbols:
+      - github.com/cloudflare/cfssl/scan/crypto/sha256.Sum224
+    github.com/cloudflare/cfssl/scan/crypto/sha256.Sum256:
+      implies: sha-256
+      lifecycle: one_shot
+      operation: hash
+      params:
+      - index: 0
+        meaning: data_in
+      symbols:
+      - github.com/cloudflare/cfssl/scan/crypto/sha256.Sum256
+    github.com/cloudflare/cfssl/scan/crypto/tls.LoadX509KeyPair:
+      lifecycle: key_load
+      operation: key_load
+      returns:
+        type: crypto/tls.Certificate
+      symbols:
+      - github.com/cloudflare/cfssl/scan/crypto/tls.LoadX509KeyPair
+    github.com/cloudflare/cfssl/scan/crypto/tls.X509KeyPair:
+      lifecycle: key_load
+      operation: key_load
+      params:
+      - index: 1
+        meaning: private_key
+      returns:
+        type: crypto/tls.Certificate
+      symbols:
+      - github.com/cloudflare/cfssl/scan/crypto/tls.X509KeyPair
+  tests:
+  - commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    expected_operation: unknown
+    source_sha256: sha256:2ed06d8951a74e591d0c0e95cd6b826b10dd9e73bdda51683ecc4d29cdd807e8
+    path: scan/scan_common.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L276-L280
+    symbol: github.com/cloudflare/cfssl/scan/crypto/tls.Config
+  - commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    expected_operation: unknown
+    source_sha256: sha256:d9467eb8febb34f7ad834d9598452996761f51647328709c8de2bc6d38bfae8f
+    path: scan/crypto/tls/conn_test.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L80-L80
+    symbol: github.com/cloudflare/cfssl/scan/crypto/tls.Config.BuildNameToCertificate
+  - commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    expected_algorithm: sha-256
+    expected_operation: hash
+    source_sha256: sha256:2b57554188f4839f535333f1d114f0026cb77b4f1a357ad07bb2a7bbf0d5d2f2
+    path: scan/crypto/sha256/sha256_test.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L91-L91
+    symbol: github.com/cloudflare/cfssl/scan/crypto/sha256.Sum256
+  - commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    expected_algorithm: sha-256
+    expected_operation: hash
+    source_sha256: sha256:2b57554188f4839f535333f1d114f0026cb77b4f1a357ad07bb2a7bbf0d5d2f2
+    path: scan/crypto/sha256/sha256_test.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L95-L95
+    symbol: github.com/cloudflare/cfssl/scan/crypto/sha256.New
+  - commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    expected_algorithm: sha-224
+    expected_operation: hash
+    source_sha256: sha256:2b57554188f4839f535333f1d114f0026cb77b4f1a357ad07bb2a7bbf0d5d2f2
+    path: scan/crypto/sha256/sha256_test.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L113-L113
+    symbol: github.com/cloudflare/cfssl/scan/crypto/sha256.Sum224
+  - commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    expected_operation: key_load
+    source_sha256: sha256:9e10ff4c6419d8b6488f093b98210dc4ff1ccc71254c636e18ed2c0a70c204d4
+    path: scan/crypto/tls/tls.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L187-L187
+    symbol: github.com/cloudflare/cfssl/scan/crypto/tls.X509KeyPair

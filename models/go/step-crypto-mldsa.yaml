@@ -1,0 +1,82 @@
+# Breadcrumb: qlens-kb / models/go/step-crypto-mldsa.yaml
+- model: go.step_crypto.mldsa
+  library:
+    ecosystem: go
+    purl: pkg:golang/go.step.sm/crypto
+  maturity: stable
+  precedence: 100
+  stored_format: identified
+  refs:
+  - https://pkg.go.dev/go.step.sm/crypto/mldsa
+  types:
+    go.step.sm/crypto/mldsa.PrivateKey:
+      implies: ml-dsa
+    go.step.sm/crypto/mldsa.PublicKey:
+      implies: ml-dsa
+  functions:
+    go.step.sm/crypto/mldsa.GenerateKey:
+      implies: ml-dsa
+      operation: key_generation
+      symbols:
+      - go.step.sm/crypto/mldsa.GenerateKey
+    go.step.sm/crypto/mldsa.MLDSA44:
+      implies: ml-dsa@ML-DSA-44
+      returns:
+        type: go.step.sm/crypto/mldsa.Parameters
+      lifecycle: parameter_descriptor
+      symbols:
+      - go.step.sm/crypto/mldsa.MLDSA44
+    go.step.sm/crypto/mldsa.MLDSA65:
+      implies: ml-dsa@ML-DSA-65
+      returns:
+        type: go.step.sm/crypto/mldsa.Parameters
+      lifecycle: parameter_descriptor
+      symbols:
+      - go.step.sm/crypto/mldsa.MLDSA65
+    go.step.sm/crypto/mldsa.MLDSA87:
+      implies: ml-dsa@ML-DSA-87
+      returns:
+        type: go.step.sm/crypto/mldsa.Parameters
+      lifecycle: parameter_descriptor
+      symbols:
+      - go.step.sm/crypto/mldsa.MLDSA87
+    go.step.sm/crypto/mldsa.Verify:
+      implies: ml-dsa
+      operation: verify
+      params:
+      - index: 0
+        meaning: public_key
+      - index: 1
+        meaning: data_in
+      - index: 2
+        meaning: signature
+      - index: 3
+        meaning: options
+      lifecycle: one_shot
+      symbols:
+      - go.step.sm/crypto/mldsa.Verify
+  tests:
+  - repo: https://github.com/smallstep/certificates
+    commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    path: acme/challenge.go
+    span: L1813-L1813
+    symbol: go.step.sm/crypto/mldsa.Verify
+    expected_operation: verify
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:8d360f1ad4631da450df5d7e4c2c1bf8a30411ac13294a8b64d1d05613ba6279
+  - repo: https://github.com/smallstep/certificates
+    commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    path: internal/cryptoutil/cryptoutil_test.go
+    span: L126-L126
+    symbol: go.step.sm/crypto/mldsa.GenerateKey
+    expected_operation: key_generation
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:58db12981ce82ae3b2b34a700db746dfd85b8cfda493b675cfd37267707c4ee9
+  - repo: https://github.com/smallstep/certificates
+    commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    path: internal/cryptoutil/cryptoutil_test.go
+    span: L126-L126
+    symbol: go.step.sm/crypto/mldsa.MLDSA44
+    expected_operation: unknown
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:58db12981ce82ae3b2b34a700db746dfd85b8cfda493b675cfd37267707c4ee9

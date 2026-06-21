@@ -1,0 +1,528 @@
+# Breadcrumb: qlens-kb / models/js/jose.yaml
+- model: js.jose
+  library:
+    ecosystem: js
+    purl: pkg:npm/jose
+  maturity: stable
+  stored_format: identified
+  module_aliases:
+    jose: jose
+    SignJWT: jose.SignJWT
+    jose.SignJWT: jose.SignJWT
+    CompactEncrypt: jose.CompactEncrypt
+    jose.CompactEncrypt: jose.CompactEncrypt
+    CompactSign: jose.CompactSign
+    jose.CompactSign: jose.CompactSign
+  refs:
+  - https://github.com/panva/jose
+  - https://datatracker.ietf.org/doc/html/rfc7518
+  types:
+    jose.JWTHeaderParameters:
+      fields:
+        alg:
+          meaning: algorithm
+        algorithm:
+          meaning: algorithm
+        algorithms:
+          meaning: algorithm
+        enc:
+          meaning: algorithm
+    jose.SignJWT:
+      factory:
+      - returns:
+          binds: this
+        lifecycle: factory
+        symbol: jose.SignJWT
+      - returns:
+          binds: this
+        lifecycle: factory
+        symbol: SignJWT
+      methods:
+        setProtectedHeader:
+          params:
+          - index: 0
+            meaning: descriptor
+            fields:
+            - path: alg
+              meaning: algorithm
+            - path: enc
+              meaning: algorithm
+            - path: crv
+              meaning: curve
+          returns:
+            binds: this
+          lifecycle: update
+          symbols:
+          - jose.SignJWT.setProtectedHeader
+          - SignJWT.setProtectedHeader
+        sign:
+          operation: sign
+          params:
+          - index: 0
+            meaning: key
+          - index: 1
+            meaning: algorithm
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - jose.SignJWT.sign
+          - SignJWT.sign
+          - jose.CompactSign.sign
+          - CompactSign.sign
+  functions:
+    jose.CompactEncrypt:
+      returns:
+        type: jose.CompactEncrypt
+      lifecycle: unknown
+      symbols:
+      - jose.CompactEncrypt
+      - CompactEncrypt
+    jose.CompactEncrypt.setProtectedHeader:
+      params:
+      - index: 0
+        meaning: descriptor
+        fields:
+        - path: alg
+          meaning: algorithm
+        - path: enc
+          meaning: algorithm
+        - path: crv
+          meaning: curve
+      returns:
+        type: jose.CompactEncrypt
+      lifecycle: unknown
+      symbols:
+      - jose.CompactEncrypt.setProtectedHeader
+      - CompactEncrypt.setProtectedHeader
+    jose.CompactEncrypt.encrypt:
+      implies: aes?mode=gcm
+      operation: encrypt
+      params:
+      - index: 0
+        meaning: key
+      - index: 1
+        meaning: algorithm
+      - index: 2
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - jose.CompactEncrypt.encrypt
+      - CompactEncrypt.encrypt
+      - jose.EncryptJWT.encrypt
+      - EncryptJWT.encrypt
+    jose.EncryptJWT:
+      returns:
+        type: jose.EncryptJWT
+      lifecycle: unknown
+      symbols:
+      - jose.EncryptJWT
+      - EncryptJWT
+    jose.EncryptJWT.setProtectedHeader:
+      params:
+      - index: 0
+        meaning: descriptor
+        fields:
+        - path: alg
+          meaning: algorithm
+        - path: enc
+          meaning: algorithm
+        - path: crv
+          meaning: curve
+      returns:
+        type: jose.EncryptJWT
+      lifecycle: unknown
+      symbols:
+      - jose.EncryptJWT.setProtectedHeader
+      - EncryptJWT.setProtectedHeader
+    jose.calculateJwkThumbprint:
+      operation: hash
+      params:
+      - index: 1
+        meaning: algorithm
+      symbols:
+      - jose.calculateJwkThumbprint
+      when_arg:
+      - index: 1
+        omitted: true
+        then:
+          implies: sha-256
+    jose.generateKeyPair:
+      implies: rsa
+      operation: key_generation
+      params:
+      - index: 0
+        meaning: algorithm
+      symbols:
+      - jose.generateKeyPair
+      - jose.generateSecret
+    jose.importSPKI:
+      implies: rsa
+      operation: key_load
+      params:
+      - index: 0
+        meaning: key
+      - index: 1
+        meaning: algorithm
+      symbols:
+      - jose.importSPKI
+      - importSPKI
+      - jose.importPKCS8
+      - importPKCS8
+      - jose.importJWK
+      - importJWK
+    jose.jwtDecrypt:
+      implies: aes?mode=gcm
+      operation: decrypt
+      params:
+      - index: 0
+        meaning: data_in
+      - index: 1
+        meaning: key
+      - index: 2
+        meaning: algorithm
+        fields:
+        - path: contentEncryptionAlgorithms
+          meaning: algorithm
+        - path: keyManagementAlgorithms
+          meaning: algorithm
+      returns:
+        binds: data_out
+      symbols:
+      - jose.jwtDecrypt
+      - jwtDecrypt
+      - jose.compactDecrypt
+      - compactDecrypt
+    jose.jwtVerify:
+      implies: rsassa-pkcs1-v1-5
+      operation: verify
+      params:
+      - index: 1
+        meaning: key
+      - index: 2
+        meaning: algorithm
+        fields:
+        - path: algorithms
+          meaning: algorithm
+      symbols:
+      - jose.jwtVerify
+      - jwtVerify
+      - jose.compactVerify
+      - compactVerify
+  tests:
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L134-L134
+    symbol: jose.SignJWT
+    expected_operation: unknown
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L134-L134
+    symbol: jose.SignJWT.setProtectedHeader
+    expected_operation: unknown
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L134-L134
+    symbol: jose.SignJWT.sign
+    expected_operation: sign
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L112-L112
+    symbol: jose.CompactSign.sign
+    expected_operation: sign
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L197-L197
+    symbol: jose.CompactEncrypt
+    expected_operation: unknown
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L197-L198
+    symbol: jose.CompactEncrypt.setProtectedHeader
+    expected_operation: unknown
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L197-L199
+    symbol: jose.CompactEncrypt.encrypt
+    expected_operation: encrypt
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L276-L279
+    symbol: jose.EncryptJWT
+    expected_operation: unknown
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L276-L280
+    symbol: jose.EncryptJWT.setProtectedHeader
+    expected_operation: unknown
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L276-L281
+    symbol: jose.EncryptJWT.encrypt
+    expected_operation: encrypt
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L135-L135
+    symbol: jose.jwtVerify
+    expected_operation: verify
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L113-L113
+    symbol: jose.compactVerify
+    expected_operation: verify
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L282-L282
+    symbol: jose.jwtDecrypt
+    expected_operation: decrypt
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L205-L205
+    symbol: jose.compactDecrypt
+    expected_operation: decrypt
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L100-L100
+    symbol: jose.generateKeyPair
+    expected_operation: key_generation
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/root_facades.test.ts
+    span: L96-L96
+    symbol: jose.generateSecret
+    expected_operation: key_generation
+    source_sha256: sha256:353febee4d38d1c34a55f2c16f739595e71f69d2b3956c86aaf3addf39ec5116
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwks/remote.test.ts
+    span: L152-L152
+    symbol: jose.importJWK
+    expected_operation: key_load
+    source_sha256: sha256:7ea389c5cccc0181fa93aabc865ef5c29ad5f0d8f34c14c7aa45400e07bd801c
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwk/import.test.ts
+    span: L25-L25
+    symbol: jose.importSPKI
+    expected_operation: key_load
+    source_sha256: sha256:608d7bd9e360c81a37e10b1c5f74590108944d1e54ef758f27e6c0f02cbe435c
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwk/import.test.ts
+    span: L26-L26
+    symbol: jose.importPKCS8
+    expected_operation: key_load
+    source_sha256: sha256:608d7bd9e360c81a37e10b1c5f74590108944d1e54ef758f27e6c0f02cbe435c
+  - repo: https://github.com/nextauthjs/next-auth
+    commit: a1a16a5a7780488c7449feece410033f445d0b31
+    path: packages/core/src/jwt.ts
+    span: L62-L65
+    symbol: jose.calculateJwkThumbprint
+    expected_operation: hash
+    source_sha256: sha256:e54c244987c02b61f97784a0447ed2fbe3df127870689b22a2fde8ad4c137b8f
+  - repo: https://github.com/nextauthjs/next-auth
+    commit: a1a16a5a7780488c7449feece410033f445d0b31
+    path: packages/core/src/jwt.ts
+    span: L67-L67
+    symbol: jose.EncryptJWT
+    expected_operation: unknown
+    source_sha256: sha256:e54c244987c02b61f97784a0447ed2fbe3df127870689b22a2fde8ad4c137b8f
+  - repo: https://github.com/nextauthjs/next-auth
+    commit: a1a16a5a7780488c7449feece410033f445d0b31
+    path: packages/core/src/jwt.ts
+    span: L67-L68
+    symbol: jose.EncryptJWT.setProtectedHeader
+    expected_operation: unknown
+    source_sha256: sha256:e54c244987c02b61f97784a0447ed2fbe3df127870689b22a2fde8ad4c137b8f
+  - repo: https://github.com/nextauthjs/next-auth
+    commit: a1a16a5a7780488c7449feece410033f445d0b31
+    path: packages/core/src/jwt.ts
+    span: L67-L72
+    symbol: jose.EncryptJWT.encrypt
+    expected_operation: encrypt
+    source_sha256: sha256:e54c244987c02b61f97784a0447ed2fbe3df127870689b22a2fde8ad4c137b8f
+  - repo: https://github.com/nextauthjs/next-auth
+    commit: a1a16a5a7780488c7449feece410033f445d0b31
+    path: packages/core/src/jwt.ts
+    span: L82-L107
+    symbol: jose.jwtDecrypt
+    expected_operation: decrypt
+    source_sha256: sha256:e54c244987c02b61f97784a0447ed2fbe3df127870689b22a2fde8ad4c137b8f
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwt/sign.test.ts
+    span: L31-L31
+    symbol: jose.SignJWT
+    expected_operation: unknown
+    source_sha256: sha256:d98552784e1ec0753db330ec18dc501b9aede68db1344b0dc1a4cdd0fda8491e
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwt/sign.test.ts
+    span: L52-L58
+    symbol: jose.SignJWT.sign
+    expected_operation: sign
+    source_sha256: sha256:d98552784e1ec0753db330ec18dc501b9aede68db1344b0dc1a4cdd0fda8491e
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwt/sign.test.ts
+    span: L69-L69
+    symbol: jose.jwtVerify
+    expected_operation: verify
+    source_sha256: sha256:d98552784e1ec0753db330ec18dc501b9aede68db1344b0dc1a4cdd0fda8491e
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwe/compact.encrypt.test.ts
+    span: L53-L53
+    symbol: jose.EncryptJWT
+    expected_operation: unknown
+    source_sha256: sha256:9bd08cdb645e34d69129748a8f29690cdf7dd0a9c3f868793c58224bdee71bfd
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwe/compact.encrypt.test.ts
+    span: L62-L62
+    symbol: jose.CompactEncrypt.encrypt
+    expected_operation: encrypt
+    source_sha256: sha256:9bd08cdb645e34d69129748a8f29690cdf7dd0a9c3f868793c58224bdee71bfd
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwt/encrypt.test.ts
+    span: L55-L63
+    symbol: jose.EncryptJWT.encrypt
+    expected_operation: encrypt
+    source_sha256: sha256:866f77794237b52d8896c975cba7c7caf213199466145ec7092a0c8a2d346fcf
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwk/key_input.test.ts
+    span: L19-L19
+    symbol: jose.generateKeyPair
+    expected_operation: key_generation
+    source_sha256: sha256:1f6035fa2562c63a1a1fdfa6e5713094badfc5bc407b21f5f76a242635ed236c
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/property.test.ts
+    span: L73-L73
+    symbol: jose.compactDecrypt
+    expected_operation: decrypt
+    source_sha256: sha256:48d4ba6b90d0cb8496f8ca8593e215e2c05da2c3d904dbc2bbf30bb17a2fb7e5
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwe/zip.test.ts
+    span: L96-L96
+    symbol: jose.jwtDecrypt
+    expected_operation: decrypt
+    source_sha256: sha256:7fbc0425adb155717897934ed9aa5e7aef8c8f2888b6ceb6338a97215d6f197a
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwk/jwk2key.test.ts
+    span: L111-L111
+    symbol: jose.importJWK
+    expected_operation: key_load
+    source_sha256: sha256:b2af8f55b80becdd3d9e49ced3d3eaadbf3722cfca0580788e5456bc34b3ac7b
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwk/import.test.ts
+    span: L46-L46
+    symbol: jose.importJWK
+    expected_operation: key_load
+    source_sha256: sha256:608d7bd9e360c81a37e10b1c5f74590108944d1e54ef758f27e6c0f02cbe435c
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwk/import.test.ts
+    span: L45-L45
+    symbol: jose.importPKCS8
+    expected_operation: key_load
+    source_sha256: sha256:608d7bd9e360c81a37e10b1c5f74590108944d1e54ef758f27e6c0f02cbe435c
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwk/generate_key_pair.test.ts
+    span: L48-L48
+    symbol: jose.generateSecret
+    expected_operation: key_generation
+    source_sha256: sha256:7e4951393ea3a98c89ebac8d36976b0f7a3b22333c5fae5d33d22a2378e69f5d
+  - repo: https://github.com/panva/jose
+    commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    path: test/jwk/thumbprint.test.ts
+    span: L84-L84
+    symbol: jose.calculateJwkThumbprint
+    expected_operation: hash
+    source_sha256: sha256:88f7753ca0d74f8bd732112fb6bca0fd5ce8e8619c8b7ee1914bd98a06f1a651
+  - repo: https://github.com/auth0/nextjs-auth0
+    commit: e59528c9e7e1e7108713de5ed07ec82775e78d41
+    path: src/server/auth-client.ts
+    span: L4115-L4120
+    symbol: jose.jwtVerify
+    expected_operation: verify
+    source_sha256: sha256:ab21c5265a9f4ac937c9a1fdeecb8c2536b803cf1a78b2cb8159dd2786100bd6
+  - repo: https://github.com/auth0/nextjs-auth0
+    commit: e59528c9e7e1e7108713de5ed07ec82775e78d41
+    path: src/server/auth-client.ts
+    span: L1058-L1058
+    symbol: jose.calculateJwkThumbprint
+    expected_operation: hash
+    source_sha256: sha256:ab21c5265a9f4ac937c9a1fdeecb8c2536b803cf1a78b2cb8159dd2786100bd6
+  - repo: https://github.com/auth0/nextjs-auth0
+    commit: e59528c9e7e1e7108713de5ed07ec82775e78d41
+    path: src/server/auth-client.ts
+    span: L4399-L4402
+    symbol: jose.importPKCS8
+    expected_operation: key_load
+    source_sha256: sha256:ab21c5265a9f4ac937c9a1fdeecb8c2536b803cf1a78b2cb8159dd2786100bd6
+  - repo: https://github.com/auth0/nextjs-auth0
+    commit: e59528c9e7e1e7108713de5ed07ec82775e78d41
+    path: src/server/auth-client.test.ts
+    span: L78-L78
+    symbol: jose.generateKeyPair
+    expected_operation: key_generation
+    source_sha256: sha256:0118e2a1a50e8f78b96c9a42e243844db486284f10a15e16bf9dfb68ead263a4
+  - repo: https://github.com/panva/oauth4webapi
+    commit: e3d6890834ca11fc9b6b3e1aee9ba5cc0575c63c
+    path: test/jwks_concurrency.test.ts
+    span: L29-L29
+    symbol: jose.SignJWT
+    expected_operation: unknown
+    source_sha256: sha256:6c18e0d9c6fa28a0b527c1385542ea0126455aecf8441d9ef3aee5226cbdfbe8
+  - repo: https://github.com/panva/oauth4webapi
+    commit: e3d6890834ca11fc9b6b3e1aee9ba5cc0575c63c
+    path: test/jwks_concurrency.test.ts
+    span: L29-L30
+    symbol: jose.SignJWT.setProtectedHeader
+    expected_operation: unknown
+    source_sha256: sha256:6c18e0d9c6fa28a0b527c1385542ea0126455aecf8441d9ef3aee5226cbdfbe8
+  - repo: https://github.com/panva/oauth4webapi
+    commit: e3d6890834ca11fc9b6b3e1aee9ba5cc0575c63c
+    path: test/jwks_concurrency.test.ts
+    span: L29-L34
+    symbol: jose.SignJWT.sign
+    expected_operation: sign
+    source_sha256: sha256:6c18e0d9c6fa28a0b527c1385542ea0126455aecf8441d9ef3aee5226cbdfbe8

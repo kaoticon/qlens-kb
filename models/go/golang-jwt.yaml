@@ -1,0 +1,138 @@
+# Breadcrumb: qlens-kb / models/go/golang-jwt.yaml
+- model: go.golang_jwt
+  library:
+    ecosystem: go
+    purl: pkg:golang/github.com/golang-jwt/jwt/v5
+  maturity: stable
+  precedence: 100
+  stored_format: identified
+  types:
+    github.com/golang-jwt/jwt/v5.Token:
+      factory:
+      - params:
+        - enum_map:
+            github.com/golang-jwt/jwt/v5.SigningMethodES256: ecdsa
+            github.com/golang-jwt/jwt/v5.SigningMethodES384: ecdsa
+            github.com/golang-jwt/jwt/v5.SigningMethodES512: ecdsa
+            github.com/golang-jwt/jwt/v5.SigningMethodEdDSA: eddsa
+            github.com/golang-jwt/jwt/v5.SigningMethodHS256: hmac?hash=sha-256
+            github.com/golang-jwt/jwt/v5.SigningMethodHS384: hmac?hash=sha-384
+            github.com/golang-jwt/jwt/v5.SigningMethodHS512: hmac?hash=sha-512
+            github.com/golang-jwt/jwt/v5.SigningMethodPS256: rsassa-pss
+            github.com/golang-jwt/jwt/v5.SigningMethodPS384: rsassa-pss
+            github.com/golang-jwt/jwt/v5.SigningMethodPS512: rsassa-pss
+            github.com/golang-jwt/jwt/v5.SigningMethodRS256: rsassa-pkcs1-v1-5
+            github.com/golang-jwt/jwt/v5.SigningMethodRS384: rsassa-pkcs1-v1-5
+            github.com/golang-jwt/jwt/v5.SigningMethodRS512: rsassa-pkcs1-v1-5
+          index: 0
+          keyword: method
+          optional: true
+          meaning: algorithm
+        lifecycle: factory
+        symbol: github.com/golang-jwt/jwt/v5.NewWithClaims
+      - params:
+        - enum_map:
+            github.com/golang-jwt/jwt/v5.SigningMethodES256: ecdsa
+            github.com/golang-jwt/jwt/v5.SigningMethodES384: ecdsa
+            github.com/golang-jwt/jwt/v5.SigningMethodES512: ecdsa
+            github.com/golang-jwt/jwt/v5.SigningMethodEdDSA: eddsa
+            github.com/golang-jwt/jwt/v5.SigningMethodHS256: hmac?hash=sha-256
+            github.com/golang-jwt/jwt/v5.SigningMethodHS384: hmac?hash=sha-384
+            github.com/golang-jwt/jwt/v5.SigningMethodHS512: hmac?hash=sha-512
+            github.com/golang-jwt/jwt/v5.SigningMethodPS256: rsassa-pss
+            github.com/golang-jwt/jwt/v5.SigningMethodPS384: rsassa-pss
+            github.com/golang-jwt/jwt/v5.SigningMethodPS512: rsassa-pss
+            github.com/golang-jwt/jwt/v5.SigningMethodRS256: rsassa-pkcs1-v1-5
+            github.com/golang-jwt/jwt/v5.SigningMethodRS384: rsassa-pkcs1-v1-5
+            github.com/golang-jwt/jwt/v5.SigningMethodRS512: rsassa-pkcs1-v1-5
+          index: 0
+          keyword: method
+          optional: true
+          meaning: algorithm
+        lifecycle: factory
+        symbol: github.com/golang-jwt/jwt/v5.New
+      methods:
+        SignedString:
+          operation: sign
+          params:
+          - index: 0
+            keyword: key
+            meaning: key
+          lifecycle: terminal
+          symbols:
+          - github.com/golang-jwt/jwt/v5.Token.SignedString
+  functions:
+    github.com/golang-jwt/jwt/v5.NewParser:
+      returns:
+        type: github.com/golang-jwt/jwt/v5.Parser
+      lifecycle: factory
+      symbols:
+      - github.com/golang-jwt/jwt/v5.NewParser
+    github.com/golang-jwt/jwt/v5.ParseWithClaims:
+      operation: verify
+      params:
+      - index: 0
+        meaning: data_in
+      lifecycle: one_shot
+      symbols:
+      - github.com/golang-jwt/jwt/v5.ParseWithClaims
+      - github.com/golang-jwt/jwt/v5.Parse
+      - github.com/golang-jwt/jwt/v5.Parser.ParseWithClaims
+      - github.com/golang-jwt/jwt/v5.Parser.Parse
+  tests:
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_operation: sign
+    source_sha256: sha256:3546f9ae7b89d71d57fd96acd6dd524994f894c80696e43e9c647e8a7b851a3f
+    path: services/oauth2_provider/token.go
+    repo: https://github.com/go-gitea/gitea
+    span: L63-L63
+    symbol: github.com/golang-jwt/jwt/v5.Token.SignedString
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_operation: unknown
+    source_sha256: sha256:3546f9ae7b89d71d57fd96acd6dd524994f894c80696e43e9c647e8a7b851a3f
+    path: services/oauth2_provider/token.go
+    repo: https://github.com/go-gitea/gitea
+    span: L61-L61
+    symbol: github.com/golang-jwt/jwt/v5.NewWithClaims
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_operation: verify
+    source_sha256: sha256:3546f9ae7b89d71d57fd96acd6dd524994f894c80696e43e9c647e8a7b851a3f
+    path: services/oauth2_provider/token.go
+    repo: https://github.com/go-gitea/gitea
+    span: L38-L43
+    symbol: github.com/golang-jwt/jwt/v5.ParseWithClaims
+  - commit: a4c6fc6a4399bcd1ba982c116189f1598d9d5eec
+    expected_operation: verify
+    source_sha256: sha256:65ca25096aef51ab541ca44a34b036272237d6ccba99c7d46ca7ad99589e6003
+    path: protocol/attestation_safetynet.go
+    repo: https://github.com/go-webauthn/webauthn
+    span: L90-L90
+    symbol: github.com/golang-jwt/jwt/v5.Parse
+  - commit: 7ceae619e739dc8a7bf577214aa8ebf26668e9db
+    expected_operation: unknown
+    source_sha256: sha256:498ec3485081d361ddeb96f538d9af432cc842e8c953017dc3bda674ff52fa69
+    path: ecdsa_test.go
+    repo: https://github.com/golang-jwt/jwt
+    span: L170-L170
+    symbol: github.com/golang-jwt/jwt/v5.NewParser
+  - commit: 7ceae619e739dc8a7bf577214aa8ebf26668e9db
+    expected_operation: unknown
+    source_sha256: sha256:9f3d3ad32fb8b769768a4d6901212f9aa0e2d2b2fafcb6a50a18b2cf1a740ea0
+    path: types_test.go
+    repo: https://github.com/golang-jwt/jwt
+    span: L132-L132
+    symbol: github.com/golang-jwt/jwt/v5.New
+  - commit: 7ceae619e739dc8a7bf577214aa8ebf26668e9db
+    expected_operation: verify
+    source_sha256: sha256:17924ec2d5a2360ae3a66b8165f60f38adce7a5368e282c9c9ad679cc0d6bf7a
+    path: parser.go
+    repo: https://github.com/golang-jwt/jwt
+    span: L47-L47
+    symbol: github.com/golang-jwt/jwt/v5.Parser.ParseWithClaims
+  - commit: 7ceae619e739dc8a7bf577214aa8ebf26668e9db
+    expected_operation: verify
+    source_sha256: sha256:17924ec2d5a2360ae3a66b8165f60f38adce7a5368e282c9c9ad679cc0d6bf7a
+    path: parser.go
+    repo: https://github.com/golang-jwt/jwt
+    span: L258-L258
+    symbol: github.com/golang-jwt/jwt/v5.Parser.Parse

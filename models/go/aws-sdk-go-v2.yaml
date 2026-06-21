@@ -1,0 +1,28 @@
+# Breadcrumb: qlens-kb / models/go/aws-sdk-go-v2.yaml
+- model: go.aws_sdk_go_v2
+  library:
+    ecosystem: go
+    purl: pkg:golang/github.com/aws/aws-sdk-go-v2
+  maturity: stable
+  precedence: 100
+  functions:
+    github.com/aws/aws-sdk-go-v2/service/kms.Client.GenerateDataKey:
+      implies: aes?key_size=256&mode=gcm
+      operation: key_generation
+      symbols:
+      - github.com/aws/aws-sdk-go-v2/service/kms.Client.GenerateDataKey
+      - github.com/aws/aws-sdk-go-v2/service/kms.Client.Decrypt
+      - github.com/aws/aws-sdk-go-v2/service/kms.Client.Sign
+      - kms.Client.GenerateDataKey
+      - kms.Client.Decrypt
+      - kms.Client.Sign
+      - cloud.google.com/go/kms/apiv1.KeyManagementClient.AsymmetricSign
+      - cloud.google.com/go/kms/apiv1.KeyManagementClient.Decrypt
+  tests:
+  - commit: e22395addaaf8fb1c4625de223f240e9e7c1c7f1
+    expected_operation: key_generation
+    source_sha256: sha256:a64f0453ee254b204f4d50ceb76e045b31c1d26f0ad71e811b312ef31271b14e
+    path: releases/go/kms/KMSwrapped/shim.go
+    repo: https://github.com/aws/aws-cryptographic-material-providers-library
+    span: L193-L193
+    symbol: github.com/aws/aws-sdk-go-v2/service/kms.Client.GenerateDataKey

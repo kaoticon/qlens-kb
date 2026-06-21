@@ -1,0 +1,31 @@
+# Breadcrumb: qlens-kb / models/go/pkcs11.yaml
+- model: go.pkcs11
+  library:
+    ecosystem: go
+    purl: pkg:golang/github.com/miekg/pkcs11
+  maturity: stable
+  precedence: 100
+  functions:
+    github.com/miekg/pkcs11.Ctx.GenerateKey:
+      implies: aes
+      operation: key_generation
+      symbols:
+      - github.com/miekg/pkcs11.Ctx.GenerateKey
+      - github.com/miekg/pkcs11.Ctx.GenerateKeyPair
+      - pkcs11.Ctx.GenerateKey
+      - pkcs11.Ctx.GenerateKeyPair
+  tests:
+  - commit: b7c7893ab1a71197aabf7c9c9ff069644f1714c3
+    expected_operation: key_generation
+    source_sha256: sha256:d256fe4ca9576b6d9f3296aa18c7a44f9af88014a777ad74e9aeaa114c6794df
+    path: pkcs11_test.go
+    repo: https://github.com/miekg/pkcs11
+    span: L376-L378
+    symbol: github.com/miekg/pkcs11.Ctx.GenerateKey
+  - commit: b7c7893ab1a71197aabf7c9c9ff069644f1714c3
+    expected_operation: key_generation
+    source_sha256: sha256:d256fe4ca9576b6d9f3296aa18c7a44f9af88014a777ad74e9aeaa114c6794df
+    path: pkcs11_test.go
+    repo: https://github.com/miekg/pkcs11
+    span: L276-L278
+    symbol: github.com/miekg/pkcs11.Ctx.GenerateKeyPair

@@ -1,0 +1,16 @@
+# Breadcrumb: qlens-kb / sinks/stdlib-js.yaml
+- id: source.env_read.js.env
+  kind: env_read
+  maturity: stable
+  symbols:
+    - "process.env"
+  purpose: unknown
+  refs:
+    - "https://nodejs.org/api/process.html#processenv"
+  tests:
+    - repo: https://github.com/actualbudget/actual
+      commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+      path: packages/sync-server/src/app.ts
+      span: L38-L38
+      source_sha256: sha256:472f6f28de57fd5aa1d1cbec69ca98c1945dd54a0fac1be8d8906fd6dbca973e
+      symbol: process.env

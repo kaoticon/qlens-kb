@@ -1,0 +1,48 @@
+# Breadcrumb: qlens-kb / models/js/argon2.yaml
+- model: js.argon2
+  library:
+    ecosystem: js
+    purl: pkg:npm/argon2
+  maturity: stable
+  refs:
+  - https://github.com/ranisalt/node-argon2
+  functions:
+    argon2.hash:
+      implies: argon2
+      operation: password_hash
+      symbols:
+      - argon2.hash
+      - argon2.verify
+  tests:
+  - repo: https://github.com/actualbudget/actual
+    commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    path: packages/sync-server/src/accounts/password.js
+    span: L25-L25
+    symbol: argon2.hash
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: sha256:130df8ebde467667a9290108a72de91c25dbda5700066f3c07cba3901f71214d
+  - repo: https://github.com/actualbudget/actual
+    commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    path: packages/sync-server/src/accounts/password.js
+    span: L33-L33
+    symbol: argon2.verify
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: sha256:130df8ebde467667a9290108a72de91c25dbda5700066f3c07cba3901f71214d
+  - repo: https://github.com/ranisalt/node-argon2
+    commit: 3cff3f2c306625204ac27bf4a34b47520ff8d04e
+    path: test/test.js
+    span: L253-L253
+    symbol: argon2.hash
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: sha256:700fff13592a676286d554e9e6ae77629b4b43b0409dccc7ab0be048f5888bf0
+  - repo: https://github.com/ranisalt/node-argon2
+    commit: 3cff3f2c306625204ac27bf4a34b47520ff8d04e
+    path: test/test.js
+    span: L274-L274
+    symbol: argon2.verify
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: sha256:700fff13592a676286d554e9e6ae77629b4b43b0409dccc7ab0be048f5888bf0

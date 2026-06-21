@@ -1,0 +1,305 @@
+# Breadcrumb: qlens-kb / models/js/jsonwebtoken.yaml
+- model: js.jsonwebtoken
+  library:
+    ecosystem: js
+    purl: pkg:npm/jsonwebtoken
+  maturity: stable
+  stored_format: identified
+  refs:
+  - https://github.com/auth0/node-jsonwebtoken
+  functions:
+    jsonwebtoken.decode:
+      lifecycle: unknown
+      params:
+      - index: 0
+        meaning: data_in
+      - index: 1
+        optional: true
+        meaning: options
+      symbols:
+      - jsonwebtoken.decode
+      - jwt.decode
+    jsonwebtoken.sign:
+      operation: sign
+      params:
+      - index: 1
+        meaning: key
+      - index: 2
+        meaning: algorithm
+        fields:
+        - path: algorithm
+          meaning: algorithm
+        - path: alg
+          meaning: algorithm
+        - path: header.alg
+          meaning: algorithm
+      symbols:
+      - jsonwebtoken.sign
+      - jwt.sign
+      when_arg:
+      - in:
+        - none
+        - NONE
+        index: 2
+        then:
+          operation: sign
+          lifecycle: one_shot
+          clear:
+          - implies
+      - field_equals:
+          field: algorithm
+          value: none
+        index: 2
+        then:
+          operation: sign
+          lifecycle: one_shot
+          clear:
+          - implies
+      - field_equals:
+          field: alg
+          value: none
+        index: 2
+        then:
+          operation: sign
+          lifecycle: one_shot
+          clear:
+          - implies
+      - field_equals:
+          field: algorithm
+          value: HS256
+        index: 2
+        then:
+          implies: hmac?hash=sha-256
+          operation: mac
+          lifecycle: one_shot
+      - field_equals:
+          field: algorithm
+          value: HS384
+        index: 2
+        then:
+          implies: hmac?hash=sha-384
+          operation: mac
+          lifecycle: one_shot
+      - field_equals:
+          field: algorithm
+          value: HS512
+        index: 2
+        then:
+          implies: hmac?hash=sha-512
+          operation: mac
+          lifecycle: one_shot
+      - field_equals:
+          field: alg
+          value: HS256
+        index: 2
+        then:
+          implies: hmac?hash=sha-256
+          operation: mac
+          lifecycle: one_shot
+      - field_equals:
+          field: alg
+          value: HS384
+        index: 2
+        then:
+          implies: hmac?hash=sha-384
+          operation: mac
+          lifecycle: one_shot
+      - field_equals:
+          field: alg
+          value: HS512
+        index: 2
+        then:
+          implies: hmac?hash=sha-512
+          operation: mac
+          lifecycle: one_shot
+      - field_equals:
+          field: algorithm
+          value: '*'
+        index: 2
+        then:
+          operation: sign
+          lifecycle: one_shot
+          clear:
+          - implies
+      - field_equals:
+          field: alg
+          value: '*'
+        index: 2
+        then:
+          operation: sign
+          lifecycle: one_shot
+          clear:
+          - implies
+      - index: 2
+        omitted: true
+        then:
+          implies: hmac?hash=sha-256
+          operation: mac
+          lifecycle: one_shot
+          params:
+          - index: 1
+            meaning: key
+      - equals: null
+        index: 2
+        then:
+          implies: hmac?hash=sha-256
+          operation: mac
+          lifecycle: one_shot
+          params:
+          - index: 1
+            meaning: key
+      - arg_type_in:
+        - Function
+        index: 2
+        then:
+          implies: hmac?hash=sha-256
+          operation: mac
+          lifecycle: one_shot
+          params:
+          - index: 1
+            meaning: key
+      - arg_type_in:
+        - Object
+        index: 2
+        then:
+          implies: hmac?hash=sha-256
+          operation: mac
+          lifecycle: one_shot
+          params:
+          - index: 1
+            meaning: key
+    jsonwebtoken.verify:
+      operation: verify
+      params:
+      - index: 1
+        meaning: key
+      - index: 2
+        meaning: algorithm
+        fields:
+        - path: algorithms
+          meaning: algorithm
+        - path: algorithm
+          meaning: algorithm
+      symbols:
+      - jsonwebtoken.verify
+      - jwt.verify
+      when_arg:
+      - field_equals:
+          field: algorithm
+          value: HS256
+        index: 2
+        then:
+          implies: hmac?hash=sha-256
+          operation: mac_verify
+          lifecycle: one_shot
+      - field_equals:
+          field: algorithm
+          value: HS384
+        index: 2
+        then:
+          implies: hmac?hash=sha-384
+          operation: mac_verify
+          lifecycle: one_shot
+      - field_equals:
+          field: algorithm
+          value: HS512
+        index: 2
+        then:
+          implies: hmac?hash=sha-512
+          operation: mac_verify
+          lifecycle: one_shot
+      - field_equals:
+          field: alg
+          value: HS256
+        index: 2
+        then:
+          implies: hmac?hash=sha-256
+          operation: mac_verify
+          lifecycle: one_shot
+      - field_equals:
+          field: alg
+          value: HS384
+        index: 2
+        then:
+          implies: hmac?hash=sha-384
+          operation: mac_verify
+          lifecycle: one_shot
+      - field_equals:
+          field: alg
+          value: HS512
+        index: 2
+        then:
+          implies: hmac?hash=sha-512
+          operation: mac_verify
+          lifecycle: one_shot
+  tests:
+  - repo: https://github.com/auth0/node-jsonwebtoken
+    commit: b924272f29192e12926b5414546f7c5bfcc9579d
+    path: test/async_sign.tests.js
+    span: L13-L20
+    symbol: jsonwebtoken.sign
+    expected_operation: mac
+    source_sha256: sha256:08fbf845c247d0360b04a46e0d16fdc3a039c14509043df83c44489f62d6887d
+  - repo: https://github.com/auth0/node-jsonwebtoken
+    commit: b924272f29192e12926b5414546f7c5bfcc9579d
+    path: test/async_sign.tests.js
+    span: L38-L42
+    symbol: jsonwebtoken.sign
+    expected_operation: sign
+    source_sha256: sha256:08fbf845c247d0360b04a46e0d16fdc3a039c14509043df83c44489f62d6887d
+  - repo: https://github.com/strapi/strapi
+    commit: d42ae3fd836a35e23b42a8b0a32cb3c19fdd20a2
+    path: packages/plugins/users-permissions/server/src/utils/verify-jwt-with-jwks.js
+    span: L30-L36
+    symbol: jsonwebtoken.verify
+    expected_operation: verify
+    source_sha256: sha256:9315fd59da23ba36de2414ecc0b336fd9edebed6f6fb1212a620da6eb0e96e91
+  - repo: https://github.com/auth0/node-jsonwebtoken
+    commit: b924272f29192e12926b5414546f7c5bfcc9579d
+    path: test/buffer.tests.js
+    span: L7-L7
+    symbol: jsonwebtoken.sign
+    expected_operation: mac
+    source_sha256: sha256:b104f03af863d738932d0c61cbc0ee6388e69990fef22616b584be073c662478
+  - repo: https://github.com/auth0/node-jsonwebtoken
+    commit: b924272f29192e12926b5414546f7c5bfcc9579d
+    path: test/async_sign.tests.js
+    span: L15-L15
+    symbol: jsonwebtoken.sign
+    expected_operation: mac
+    source_sha256: sha256:08fbf845c247d0360b04a46e0d16fdc3a039c14509043df83c44489f62d6887d
+  - repo: https://github.com/auth0/node-jsonwebtoken
+    commit: b924272f29192e12926b5414546f7c5bfcc9579d
+    path: test/async_sign.tests.js
+    span: L31-L34
+    symbol: jsonwebtoken.sign
+    expected_operation: mac
+    source_sha256: sha256:08fbf845c247d0360b04a46e0d16fdc3a039c14509043df83c44489f62d6887d
+  - repo: https://github.com/auth0/node-jsonwebtoken
+    commit: b924272f29192e12926b5414546f7c5bfcc9579d
+    path: test/rsa-public-key.tests.js
+    span: L15-L15
+    symbol: jsonwebtoken.verify
+    expected_operation: verify
+    source_sha256: sha256:6e865786cdedb4b9e0c03c49bb171dafa3180b82047e6cd33482537fae8f7d15
+  - repo: https://github.com/auth0/node-jsonwebtoken
+    commit: b924272f29192e12926b5414546f7c5bfcc9579d
+    path: test/non_object_values.tests.js
+    span: L8-L8
+    symbol: jsonwebtoken.verify
+    expected_operation: verify
+    source_sha256: sha256:c47526ad5a32e49a568748cb42a5ee5d08be7ca76d908a5e946048e0bb74a015
+  - repo: https://github.com/auth0/node-jsonwebtoken
+    commit: b924272f29192e12926b5414546f7c5bfcc9579d
+    path: test/buffer.tests.js
+    span: L8-L8
+    symbol: jsonwebtoken.decode
+    expected_operation: unknown
+    source_sha256: sha256:b104f03af863d738932d0c61cbc0ee6388e69990fef22616b584be073c662478
+  - repo: https://github.com/auth0/node-jsonwebtoken
+    commit: b924272f29192e12926b5414546f7c5bfcc9579d
+    path: test/set_headers.tests.js
+    span: L13-L13
+    symbol: jsonwebtoken.sign
+    expected_operation: mac
+    source_sha256: sha256:ea213e00320638da6fa4ee779ebba69260dedf35447d5c0875d0cd177c28e798

@@ -1,0 +1,2044 @@
+{
+  "$defs": {
+    "BindingReturnSpec": {
+      "additionalProperties": false,
+      "description": "Structured abstract return binding descriptor (`{ binds: ... }`).",
+      "properties": {
+        "binds": {
+          "$ref": "#/$defs/ReturnBinding",
+          "description": "Abstract return binding token."
+        }
+      },
+      "required": [
+        "binds"
+      ],
+      "type": "object"
+    },
+    "CombinerHints": {
+      "additionalProperties": false,
+      "description": "Grouped streaming-combiner or accumulator hints consumed by analyzer passes.",
+      "properties": {
+        "clears_dest": {
+          "default": false,
+          "description": "Whether the combiner method clears or overwrites the destination buffer.",
+          "type": "boolean"
+        },
+        "dest_arg": {
+          "description": "Optional zero-based destination buffer argument index written by a combiner method.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "inputs": {
+          "description": "Optional positional input descriptors absorbed or combined by a combiner method.",
+          "items": {
+            "$ref": "#/$defs/CombinerInput"
+          },
+          "type": "array"
+        },
+        "key_field": {
+          "description": "Optional receiver key field name consulted by a keyed combiner method.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "offset_len_args": {
+          "description": "Optional pair of zero-based `(offset, len)` argument indices for combiner input.",
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "minimum": 0,
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        "phase": {
+          "$ref": "#/$defs/CombinerPhase",
+          "description": "Optional combiner or streaming accumulator phase performed by this call."
+        },
+        "reads_receiver_key": {
+          "default": false,
+          "description": "Whether the combiner method reads key material stored on the receiver instance.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "CombinerInput": {
+      "anyOf": [
+        {
+          "description": "Zero-based positional argument index supplying absorbed or combined input bytes.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "$ref": "#/$defs/CombinerInputSpec",
+          "description": "Positional argument index paired with an optional closed semantic meaning."
+        }
+      ],
+      "description": "Input argument descriptor for a cryptographic combiner or streaming accumulator method."
+    },
+    "CombinerInputSpec": {
+      "additionalProperties": false,
+      "description": "Positional input argument paired with an optional closed semantic meaning.",
+      "properties": {
+        "arg": {
+          "description": "Zero-based positional argument index.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "meaning": {
+          "$ref": "#/$defs/paramMeaning",
+          "description": "Optional closed semantic meaning of the input argument."
+        }
+      },
+      "required": [
+        "arg"
+      ],
+      "type": "object"
+    },
+    "CombinerPhase": {
+      "description": "Phase performed by a cryptographic combiner or streaming accumulator method.",
+      "enum": [
+        "absorb",
+        "finalize",
+        "final_reset",
+        "single_shot",
+        "csprng_fill",
+        "extract_bytes"
+      ]
+    },
+    "ConfigurationAnchorKind": {
+      "description": "Anchoring mechanism for an incomplete configuration record.",
+      "enum": [
+        "call",
+        "composite_literal"
+      ]
+    },
+    "CopyReturnSpec": {
+      "additionalProperties": false,
+      "description": "Value-preserving return contract that copies a single positional argument.",
+      "properties": {
+        "copy_of": {
+          "description": "Zero-based positional argument index copied to the return value.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "copy_of"
+      ],
+      "type": "object"
+    },
+    "DynamicReturnSpec": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "map"
+          ]
+        },
+        {
+          "required": [
+            "fallback"
+          ]
+        }
+      ],
+      "description": "Dynamic return contract resolved from a positional call argument.",
+      "properties": {
+        "fallback": {
+          "description": "Fallback return type or role when the argument is unresolved or absent from `map`.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "from_arg": {
+          "description": "Zero-based positional argument index inspected for mapping.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "map": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "description": "Mapping from resolved argument scalar/symbol values to return type or role names.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "from_arg"
+      ],
+      "type": "object"
+    },
+    "EmissionPrerequisites": {
+      "additionalProperties": false,
+      "description": "Cumulative configuration calls required on the same receiver before an operation can emit.",
+      "properties": {
+        "all_calls": {
+          "description": "Every listed configuration call must have occurred on the receiver.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "no_calls": {
+          "description": "No listed configuration call may have occurred on the receiver.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "all_calls"
+      ],
+      "type": "object"
+    },
+    "FactoryEntry": {
+      "additionalProperties": false,
+      "description": "Factory call specification on an API type.",
+      "properties": {
+        "anchor_kind": {
+          "$ref": "#/$defs/ConfigurationAnchorKind",
+          "description": "Anchoring mechanism."
+        },
+        "companion_operations": {
+          "description": "Secondary cryptographic operations emitted alongside the primary operation.",
+          "items": {
+            "$ref": "#/$defs/companionOperationSpec"
+          },
+          "type": "array"
+        },
+        "implies": {
+          "$ref": "#/$defs/implies",
+          "description": "Optional implied bare canonical algorithm value on this factory."
+        },
+        "inherit_factory_operation": {
+          "description": "Whether this method inherits an operation selected by its enclosing factory/constructor\n(for example via factory `when_arg` overrides) instead of using its static fallback.",
+          "type": "boolean"
+        },
+        "key_origin": {
+          "default": null,
+          "description": "Optional key origin implied by this factory (`kms`, `hsm`, `negotiated`).",
+          "enum": [
+            "kms",
+            "hsm",
+            "negotiated"
+          ],
+          "type": "string"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/callLifecycle",
+          "default": null,
+          "description": "Optional explicit API call lifecycle."
+        },
+        "operation": {
+          "$ref": "#/$defs/operation",
+          "description": "Optional fixed operation kind implied by invoking this factory directly."
+        },
+        "params": {
+          "default": [],
+          "description": "Positional parameter bindings.",
+          "items": {
+            "$ref": "#/$defs/paramSpec"
+          },
+          "type": "array"
+        },
+        "returns": {
+          "$ref": "#/$defs/returnSpec",
+          "default": null,
+          "description": "Optional return binding (`this`, type FQN, or dynamic `{ from_arg, map, fallback }`)."
+        },
+        "selector": {
+          "$ref": "#/$defs/selectorSpec",
+          "description": "Optional algorithm-selection source declared for this factory call."
+        },
+        "stored_format": {
+          "$ref": "#/$defs/StoredFormat",
+          "description": "Optional serialized format classification overriding the enclosing type or model default."
+        },
+        "symbol": {
+          "description": "Fully-qualified method signature or wildcard stem.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "type_params": {
+          "description": "Generic type parameter bindings on this method or free function.",
+          "items": {
+            "$ref": "#/$defs/typeParamSpec"
+          },
+          "type": "array"
+        },
+        "when_arg": {
+          "description": "Argument-conditioned overrides evaluated first-match-wins.",
+          "items": {
+            "$ref": "#/$defs/whenArgRule"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "symbol"
+      ],
+      "type": "object"
+    },
+    "LibrarySelector": {
+      "additionalProperties": false,
+      "description": "Library metadata selector inside an [`ApiModel`].",
+      "properties": {
+        "ecosystem": {
+          "$ref": "#/$defs/ModelLanguage",
+          "description": "Language ecosystem (`java`, `python`, `go`, ...)."
+        },
+        "internal_packages": {
+          "default": [],
+          "description": "Package prefixes treated as internal implementation packages for this library.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "purl": {
+          "description": "Package URL prefix identifying the library (`pkg:generic/jdk`).",
+          "pattern": "^pkg:",
+          "type": "string"
+        },
+        "versions": {
+          "default": null,
+          "description": "Optional semver requirement string (`>=8`, `>=21`, ...).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ecosystem",
+        "purl"
+      ],
+      "type": "object"
+    },
+    "Maturity": {
+      "description": "Maturity level assigned to Knowledge Base entries.",
+      "enum": [
+        "experimental",
+        "beta",
+        "stable"
+      ]
+    },
+    "MergeReturnSpec": {
+      "additionalProperties": false,
+      "description": "Value-preserving return contract that merges positional object arguments left-to-right.",
+      "properties": {
+        "merge_of": {
+          "description": "Ordered zero-based positional argument indices merged into the return value.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "merge_of"
+      ],
+      "type": "object"
+    },
+    "MethodHints": {
+      "additionalProperties": false,
+      "description": "Optional analyzer hints on a modeled method, free function, or [`ModelEntry`].",
+      "properties": {
+        "call_inventory": {
+          "default": true,
+          "description": "Whether calls matching this entry are emitted in call-inventory views.\nDefaults to `true`.",
+          "type": "boolean"
+        },
+        "chainable_builder_step": {
+          "default": false,
+          "description": "Whether this method performs a fluent builder chaining step returning a builder instance.",
+          "type": "boolean"
+        },
+        "combiner": {
+          "$ref": "#/$defs/CombinerHints",
+          "description": "Optional grouped combiner or streaming accumulator hints."
+        },
+        "consolidate_first_arg_span": {
+          "default": false,
+          "description": "Whether consolidation anchors this call's span on its first argument.",
+          "type": "boolean"
+        },
+        "mutates_receiver": {
+          "description": "Whether calling this method mutates receiver cryptographic configuration state tracked\nacross setup epochs (`Some(false)` preserves those properties; `Some(true)` modifies them;\n`None` is unspecified).",
+          "type": "boolean"
+        },
+        "suppress_receiver_origin": {
+          "default": false,
+          "description": "Whether this call suppresses receiver-origin propagation for downstream operations.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "ModelId": {
+      "description": "Unique dotted API model identifier.",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "type": "string"
+    },
+    "ModelLanguage": {
+      "description": "Programming-language ecosystem named inside `api-model` library selectors.",
+      "enum": [
+        "java",
+        "kotlin",
+        "python",
+        "go",
+        "c",
+        "js",
+        "dotnet",
+        "csharp",
+        "rust"
+      ]
+    },
+    "ModelTestCase": {
+      "additionalProperties": false,
+      "description": "Pinned upstream source reference verifying an [`ApiModel`].",
+      "properties": {
+        "commit": {
+          "description": "Full 40-character lowercase hex commit SHA.",
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "expected_algorithm": {
+          "$ref": "#/$defs/implies",
+          "default": null,
+          "description": "Expected bare canonical algorithm implication."
+        },
+        "expected_operation": {
+          "$ref": "#/$defs/operation",
+          "description": "Expected operation kind."
+        },
+        "expected_params": {
+          "additionalProperties": {
+            "$ref": "#/$defs/YamlScalar"
+          },
+          "default": {},
+          "description": "Expected extracted parameter values.",
+          "type": "object"
+        },
+        "path": {
+          "description": "Path inside the repository.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "repo": {
+          "description": "Upstream GitHub repository URL.",
+          "pattern": "^https://github\\.com/[\\w.-]+/[\\w.-]+$",
+          "type": "string"
+        },
+        "source_sha256": {
+          "description": "SHA-256 digest of the pinned upstream source file (`sha256:<64 hex>`).",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "span": {
+          "description": "Inclusive 1-based line span (for example `L134-L134`).",
+          "pattern": "^L[1-9]\\d*-L[1-9]\\d*$",
+          "type": "string"
+        },
+        "symbol": {
+          "description": "Expected matching API symbol.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "commit",
+        "path",
+        "span",
+        "source_sha256",
+        "symbol",
+        "expected_operation"
+      ],
+      "type": "object"
+    },
+    "OperationFrom": {
+      "additionalProperties": false,
+      "description": "Dynamic operation and parameter assembly bindings for a modeled type.",
+      "properties": {
+        "algorithm_from": {
+          "$ref": "#/$defs/paramMeaning",
+          "description": "Parameter meaning providing the algorithm spelling (`transformation`, `algorithm`)."
+        },
+        "key_from": {
+          "$ref": "#/$defs/paramMeaning",
+          "description": "Parameter meaning providing the key binding."
+        },
+        "kind_from": {
+          "$ref": "#/$defs/operationKindSource",
+          "description": "Parameter meaning providing the operation kind, or `creator_operation` for a typed return value."
+        },
+        "params_from": {
+          "description": "Additional parameter meanings merged into usage parameters.",
+          "items": {
+            "$ref": "#/$defs/paramMeaning"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ParserSpec": {
+      "additionalProperties": false,
+      "description": "Parameter string parser definition.",
+      "properties": {
+        "fields": {
+          "description": "Ordered field roles extracted from split segments.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "ignore_values": {
+          "additionalProperties": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "default": {},
+          "description": "Per-field lowercase values omitted from parsed `Calg` parameters (`mode: [\"none\"]`).",
+          "type": "object"
+        },
+        "resolve_via": {
+          "description": "Alias table path used to resolve extracted fields (`aliases/jca.yaml`).",
+          "type": "string"
+        },
+        "segment_aliases": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "default": {},
+          "description": "Per-field lowercase spelling aliases (`padding`, `algorithm`, etc.).",
+          "type": "object"
+        },
+        "size_suffix_separator": {
+          "default": null,
+          "description": "Separator before a trailing numeric key-size suffix (`\"_\"`).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "split": {
+          "description": "Field delimiter (e.g. `\"/\"`).",
+          "type": "string"
+        },
+        "wildcard_token": {
+          "default": null,
+          "description": "Wildcard segment placeholder yielding partial `Pattern` results (`\"*\"`).",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "split",
+        "fields",
+        "resolve_via"
+      ],
+      "type": "object"
+    },
+    "ReturnBinding": {
+      "description": "Abstract return-value binding token (distinct from concrete language type names).",
+      "enum": [
+        "data_out",
+        "mac_tag",
+        "this",
+        "key",
+        "signature",
+        "mac",
+        "private_key",
+        "public_key",
+        "shared_secret",
+        "password_hash",
+        "reader",
+        "void",
+        "bool",
+        "int"
+      ]
+    },
+    "ReturnConsumer": {
+      "additionalProperties": false,
+      "description": "A public API that performs an operation when it consumes this function's return value.\nWith no argument index, the return value must be the method receiver.",
+      "properties": {
+        "argument": {
+          "description": "Index of the consumed argument for free functions.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/callLifecycle",
+          "description": "Optional explicit call lifecycle override (e.g., `update` for streaming writes)."
+        },
+        "minimum": {
+          "description": "Requested minimum read length, when supplied by the API.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "operation": {
+          "$ref": "#/$defs/operation",
+          "description": "Fixed terminal operation at the consuming call."
+        },
+        "output_buffer": {
+          "description": "Output buffer whose known zero length prevents a read.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation"
+      ],
+      "type": "object"
+    },
+    "StateSet": {
+      "anyOf": [
+        {
+          "description": "Single source state.",
+          "type": "string"
+        },
+        {
+          "description": "Set of allowed source states.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      ],
+      "description": "Typestate transition rule."
+    },
+    "StoredFormat": {
+      "description": "Whether a persisted cryptographic blob carries an algorithm identifier.",
+      "enum": [
+        "identified",
+        "implicit",
+        "unknown"
+      ]
+    },
+    "TypeHints": {
+      "additionalProperties": false,
+      "description": "Optional analyzer hints on a modeled API type.",
+      "properties": {
+        "single_op_consolidatable": {
+          "default": false,
+          "description": "Whether single-operation sites on this type are eligible for consolidation.",
+          "type": "boolean"
+        },
+        "typestate": {
+          "$ref": "#/$defs/TypestateSpec",
+          "description": "Typestate finite-state machine used for lifecycle transitions and ordering checks."
+        }
+      },
+      "type": "object"
+    },
+    "TypeModel": {
+      "additionalProperties": false,
+      "description": "Stateful API type model (`javax.crypto.Cipher`, `java.security.Signature`, ...).",
+      "properties": {
+        "config_consumer": {
+          "default": false,
+          "description": "Whether instances of this type consume a cryptographic configuration object.",
+          "type": "boolean"
+        },
+        "consolidate_kind": {
+          "$ref": "#/$defs/consolidateKind",
+          "description": "Optional usage consolidation classification for sites on this type."
+        },
+        "constants": {
+          "additionalProperties": {
+            "$ref": "#/$defs/YamlScalar"
+          },
+          "description": "Named static constant or enum member bindings to scalar values on this type (for example numeric bitmasks or canonical member identifiers).",
+          "type": "object"
+        },
+        "default_lifecycle": {
+          "$ref": "#/$defs/callLifecycle",
+          "description": "Default API call lifecycle inherited by constructors and members without explicit lifecycles."
+        },
+        "element_type": {
+          "description": "Element type yielded by enumerating or indexing a modeled collection type.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "extends": {
+          "description": "Base types or interfaces whose modeled methods this type inherits.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "factory": {
+          "default": [],
+          "description": "Factory calls producing instances of this type.",
+          "items": {
+            "$ref": "#/$defs/FactoryEntry"
+          },
+          "type": "array"
+        },
+        "fields": {
+          "additionalProperties": {
+            "$ref": "#/$defs/fieldSpec"
+          },
+          "default": {},
+          "description": "Struct, property, or option-object fields on this type.",
+          "type": "object"
+        },
+        "hints": {
+          "$ref": "#/$defs/TypeHints",
+          "description": "Optional analyzer hints scoped under `hints:`."
+        },
+        "implies": {
+          "$ref": "#/$defs/implies",
+          "default": null,
+          "description": "Implied bare canonical algorithm value when constructing or calling methods on this type."
+        },
+        "implies_any": {
+          "default": [],
+          "description": "Candidate bare canonical algorithm values implied when constructing or calling methods on this type.",
+          "items": {
+            "$ref": "#/$defs/implies"
+          },
+          "type": "array"
+        },
+        "key_object": {
+          "default": false,
+          "description": "Whether instances of this type represent cryptographic key objects.",
+          "type": "boolean"
+        },
+        "methods": {
+          "additionalProperties": {
+            "$ref": "#/$defs/methodSpec",
+            "not": {
+              "required": [
+                "return_consumers"
+              ]
+            }
+          },
+          "default": {},
+          "description": "Instance or static methods on this type.",
+          "type": "object"
+        },
+        "observations": {
+          "default": [],
+          "description": "Hygiene observation rules.",
+          "items": {
+            "$ref": "#/$defs/observationRule"
+          },
+          "type": "array"
+        },
+        "operation": {
+          "$ref": "#/$defs/operation",
+          "default": null,
+          "description": "Static operation emitted by this type."
+        },
+        "operation_from": {
+          "$ref": "#/$defs/OperationFrom",
+          "default": null,
+          "description": "Dynamic operation and parameter assembly bindings."
+        },
+        "stateful_engine": {
+          "description": "Whether instances of this type are stateful data-processing engines (such as ciphers, MACs, signatures, or message digests) rather than generators or key containers.",
+          "type": "boolean"
+        },
+        "stored_format": {
+          "$ref": "#/$defs/StoredFormat",
+          "description": "Optional serialized format classification overriding the enclosing model default for\nconstructors, factories, and methods declared on this type."
+        },
+        "type_params": {
+          "default": [],
+          "description": "Generic type parameter bindings.",
+          "items": {
+            "$ref": "#/$defs/typeParamSpec"
+          },
+          "type": "array"
+        },
+        "virtual_wrapper": {
+          "default": false,
+          "description": "Whether instances of this type act as virtual wrapper types delegating cryptographic work.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "TypeReturnSpec": {
+      "additionalProperties": false,
+      "description": "Structured concrete return type descriptor (`{ type: \"...\" }`).",
+      "properties": {
+        "type": {
+          "description": "Concrete language type identifier returned by the call.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "TypestateEffect": {
+      "description": "Side effect emitted when a typestate transition runs.",
+      "enum": [
+        "operation"
+      ]
+    },
+    "TypestateSpec": {
+      "additionalProperties": false,
+      "description": "Typestate finite automaton for a stateful crypto API object.",
+      "properties": {
+        "states": {
+          "description": "Valid typestate names.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "transitions": {
+          "description": "Allowed method call transitions.",
+          "items": {
+            "$ref": "#/$defs/TypestateTransition"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "states",
+        "transitions"
+      ],
+      "type": "object"
+    },
+    "TypestateTransition": {
+      "additionalProperties": false,
+      "description": "Single transition edge in a type's typestate automaton.",
+      "properties": {
+        "call": {
+          "description": "Method call name (`init`, `doFinal`, ...).",
+          "type": "string"
+        },
+        "emits": {
+          "$ref": "#/$defs/TypestateEffect",
+          "description": "Optional emission trigger."
+        },
+        "from": {
+          "$ref": "#/$defs/StateSet",
+          "description": "Allowed pre-transition state(s)."
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/callLifecycle",
+          "default": null,
+          "description": "Optional explicit API call lifecycle."
+        },
+        "to": {
+          "$ref": "#/$defs/typestateTarget",
+          "description": "Post-transition state."
+        }
+      },
+      "required": [
+        "from",
+        "call",
+        "to"
+      ],
+      "type": "object"
+    },
+    "ValueKind": {
+      "description": "Closed semantic value-kind classification for a modeled parameter or field.\n\nConcrete language type names belong on `type` (`param_type` / `type_name`), not `kind`.",
+      "enum": [
+        "descriptor_object",
+        "digest",
+        "hash_constructor",
+        "hash_instance",
+        "key",
+        "mac_tag",
+        "private_key",
+        "provider_object",
+        "subject_public_key"
+      ]
+    },
+    "WhenArgFieldEquals": {
+      "additionalProperties": false,
+      "description": "Predicate matching a named field on an options-object argument.",
+      "properties": {
+        "field": {
+          "description": "Property name on the options object bound by `fieldSpec`.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "match_scalar": {
+          "default": false,
+          "description": "When `true`, allows matching a bare scalar argument directly if no stored field exists.",
+          "type": "boolean"
+        },
+        "value": {
+          "$ref": "#/$defs/whenArgScalar",
+          "description": "Expected scalar or `null` literal."
+        }
+      },
+      "required": [
+        "field",
+        "value"
+      ],
+      "type": "object"
+    },
+    "WhenArgThen": {
+      "additionalProperties": false,
+      "description": "Overrides applied when a `when_arg` rule matches.",
+      "minProperties": 1,
+      "properties": {
+        "clear": {
+          "description": "Inherited fields explicitly cleared when this rule matches.",
+          "items": {
+            "$ref": "#/$defs/clearField"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "implies": {
+          "$ref": "#/$defs/implies",
+          "description": "Override implied bare canonical algorithm value."
+        },
+        "implies_any": {
+          "description": "Override candidate bare canonical algorithm values.",
+          "items": {
+            "$ref": "#/$defs/implies"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/callLifecycle",
+          "description": "Override canonical API call lifecycle."
+        },
+        "operation": {
+          "$ref": "#/$defs/operation",
+          "description": "Override fixed operation kind."
+        },
+        "params": {
+          "description": "Override parameter specifications when present.",
+          "items": {
+            "$ref": "#/$defs/paramSpec"
+          },
+          "type": "array"
+        },
+        "returns": {
+          "$ref": "#/$defs/returnSpec",
+          "description": "Override return specification."
+        }
+      },
+      "type": "object"
+    },
+    "YamlScalar": {
+      "anyOf": [
+        {
+          "description": "Boolean scalar.",
+          "type": "boolean"
+        },
+        {
+          "description": "Signed integer scalar.",
+          "type": "integer"
+        },
+        {
+          "description": "String scalar.",
+          "type": "string"
+        }
+      ],
+      "description": "Scalar configuration or default parameter value inside YAML KB entries."
+    },
+    "apiModel": {
+      "additionalProperties": false,
+      "description": "Complete API model definition loaded from `kb/models/**/*.yaml` or `models.files`.",
+      "properties": {
+        "exclude_unimported_short_aliases": {
+          "description": "Short alias identifiers excluded when seeding unimported short aliases for this model.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "functions": {
+          "additionalProperties": {
+            "$ref": "#/$defs/methodSpec",
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "returns_key_field"
+                  ]
+                },
+                {
+                  "required": [
+                    "emits_when"
+                  ]
+                }
+              ]
+            }
+          },
+          "default": {},
+          "description": "Free-function models keyed by logical name.",
+          "type": "object"
+        },
+        "implies": {
+          "additionalProperties": {
+            "$ref": "#/$defs/implies"
+          },
+          "default": {},
+          "description": "Direct symbol -> bare canonical algorithm implications.",
+          "type": "object"
+        },
+        "implies_any": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/implies"
+            },
+            "type": "array"
+          },
+          "default": {},
+          "description": "Direct symbol -> candidate bare canonical algorithm implications.",
+          "type": "object"
+        },
+        "library": {
+          "$ref": "#/$defs/LibrarySelector",
+          "description": "Target library and version constraint."
+        },
+        "maturity": {
+          "$ref": "#/$defs/Maturity",
+          "description": "Model maturity."
+        },
+        "model": {
+          "$ref": "#/$defs/ModelId",
+          "description": "Unique dotted model ID (`java.jca.cipher`)."
+        },
+        "module_aliases": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "description": "Flat module specifier alias map for this model's ecosystem.",
+          "type": "object"
+        },
+        "module_root": {
+          "description": "Optional default root module alias exported by a JavaScript/TypeScript model.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "observations": {
+          "default": [],
+          "description": "Model-wide hygiene observation rules.",
+          "items": {
+            "$ref": "#/$defs/observationRule"
+          },
+          "type": "array"
+        },
+        "parsers": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ParserSpec"
+          },
+          "default": {},
+          "description": "Reusable parameter string parsers.",
+          "type": "object"
+        },
+        "precedence": {
+          "default": 0,
+          "description": "Priority used to rank competing models declaring the same short package name (higher wins; defaults to 0).",
+          "type": "integer"
+        },
+        "refs": {
+          "default": [],
+          "description": "Authoritative citations.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "required_module": {
+          "description": "Python module whose imported binding must own a modeled free function.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "seed_unimported_shorts": {
+          "default": true,
+          "description": "Whether this model seeds unimported short type or module aliases during indexing.\nDefaults to `true`.",
+          "type": "boolean"
+        },
+        "stored_format": {
+          "$ref": "#/$defs/StoredFormat",
+          "description": "Default serialized format classification for operations emitted by this model (for example\n[`qlens_core::StoredFormat::Identified`] for self-describing token or message envelopes)."
+        },
+        "tests": {
+          "default": [],
+          "description": "Real open-source call-site test references.",
+          "items": {
+            "$ref": "#/$defs/ModelTestCase"
+          },
+          "type": "array"
+        },
+        "types": {
+          "additionalProperties": {
+            "$ref": "#/$defs/TypeModel"
+          },
+          "default": {},
+          "description": "Object-oriented type models keyed by fully-qualified class name.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "model",
+        "library",
+        "maturity"
+      ],
+      "type": "object"
+    },
+    "callLifecycle": {
+      "description": "Lifecycle classification of a modeled API call in KB definitions.\n\nConverts into [`ApiCallRole`] for QLG output without changing wire fields.",
+      "enum": [
+        "factory",
+        "parameter_descriptor",
+        "configure",
+        "update",
+        "terminal",
+        "one_shot",
+        "key_generation",
+        "key_load",
+        "unknown"
+      ]
+    },
+    "clearField": {
+      "description": "Inherited fields that a conditional `when_arg.then.clear` list may explicitly clear.",
+      "enum": [
+        "operation",
+        "implies"
+      ]
+    },
+    "companionOperationSpec": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "operation"
+          ]
+        },
+        {
+          "required": [
+            "when_arg"
+          ]
+        }
+      ],
+      "description": "Secondary cryptographic operation declared alongside a method or function's primary\noperation (for example `encapsulate` alongside `encrypt` on single-shot HPKE sealing).",
+      "properties": {
+        "implies": {
+          "$ref": "#/$defs/implies",
+          "description": "Optional implied bare canonical algorithm value."
+        },
+        "implies_any": {
+          "description": "Candidate bare canonical algorithm values implied when multiple algorithms are possible.",
+          "items": {
+            "$ref": "#/$defs/implies"
+          },
+          "type": "array"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/callLifecycle",
+          "description": "Optional explicit API call lifecycle."
+        },
+        "operation": {
+          "$ref": "#/$defs/operation",
+          "description": "Fixed operation kind implied by this companion operation."
+        },
+        "type_params": {
+          "description": "Generic type parameter bindings specific to this companion operation.",
+          "items": {
+            "$ref": "#/$defs/typeParamSpec"
+          },
+          "type": "array"
+        },
+        "when_arg": {
+          "description": "Argument-conditioned overrides evaluated first-match-wins.",
+          "items": {
+            "$ref": "#/$defs/whenArgRule"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "consolidateKind": {
+      "description": "Consolidation classification describing how a modeled type or call participates in usage grouping.",
+      "enum": [
+        "primary",
+        "subordinate",
+        "non_site",
+        "exclude",
+        "representative_override"
+      ]
+    },
+    "fieldSpec": {
+      "additionalProperties": false,
+      "description": "Struct, class, or option-object field meaning binding on a modeled type.",
+      "properties": {
+        "closed_enum": {
+          "default": false,
+          "description": "Whether `enum_map` enumerates the complete set of valid selector literals for this parameter\n(`KnownInvalidAttempt` when a known constant literal falls outside `enum_map`).",
+          "type": "boolean"
+        },
+        "constants": {
+          "additionalProperties": {
+            "$ref": "#/$defs/YamlScalar"
+          },
+          "default": {},
+          "description": "Constant symbol bindings to integer/scalar values.",
+          "type": "object"
+        },
+        "enum_map": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Enumeration mapping from integer/constant codes to operation/param strings.",
+          "type": "object"
+        },
+        "kind": {
+          "$ref": "#/$defs/ValueKind",
+          "description": "Optional semantic value kind hint (distinct from concrete language `type`)."
+        },
+        "meaning": {
+          "$ref": "#/$defs/paramMeaning",
+          "description": "Closed semantic parameter meaning."
+        },
+        "optional": {
+          "default": false,
+          "description": "Whether the field is optional.",
+          "type": "boolean"
+        },
+        "parse": {
+          "default": null,
+          "description": "Optional parser identifier.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Optional modeled type name for typed field-access propagation.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "meaning"
+      ],
+      "type": "object"
+    },
+    "implies": {
+      "allOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9-]*(@[A-Za-z0-9-]+)?(\\?[a-z_]+=[a-z0-9-]+(&[a-z_]+=[a-z0-9-]+)*)?$"
+        },
+        {
+          "not": {
+            "const": "none"
+          }
+        },
+        {
+          "not": {
+            "pattern": "^calg:"
+          }
+        }
+      ],
+      "description": "Canonical algorithm implication without the calg: URI prefix.",
+      "type": "string"
+    },
+    "methodSpec": {
+      "additionalProperties": false,
+      "description": "Method specification inside an API type model.",
+      "properties": {
+        "allowed_opmodes": {
+          "description": "Receiver initialization modes in which this terminal may run.",
+          "items": {
+            "$ref": "#/$defs/operation"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "anchor_kind": {
+          "$ref": "#/$defs/ConfigurationAnchorKind",
+          "description": "Anchoring mechanism."
+        },
+        "companion_operations": {
+          "description": "Secondary cryptographic operations emitted alongside the primary operation.",
+          "items": {
+            "$ref": "#/$defs/companionOperationSpec"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "config_consumer": {
+          "default": false,
+          "description": "Whether this call consumes a cryptographic configuration object.",
+          "type": "boolean"
+        },
+        "consolidate_kind": {
+          "$ref": "#/$defs/consolidateKind",
+          "description": "Optional usage consolidation classification overriding any enclosing type default."
+        },
+        "emits_when": {
+          "$ref": "#/$defs/EmissionPrerequisites",
+          "description": "Additional source-proven setup requirements for an operation-emitting transition."
+        },
+        "hints": {
+          "$ref": "#/$defs/MethodHints",
+          "description": "Optional analyzer hints scoped under `hints:`."
+        },
+        "implicit": {
+          "default": false,
+          "description": "Whether this entry emits a default-configured usage even when called with no explicit arguments.",
+          "type": "boolean"
+        },
+        "implies": {
+          "$ref": "#/$defs/implies",
+          "default": null,
+          "description": "Optional implied bare canonical algorithm value."
+        },
+        "implies_any": {
+          "default": [],
+          "description": "Candidate bare canonical algorithm values implied when multiple algorithms are possible.",
+          "items": {
+            "$ref": "#/$defs/implies"
+          },
+          "type": "array"
+        },
+        "inherit_factory_operation": {
+          "default": false,
+          "description": "Whether this method inherits an operation selected by its enclosing factory/constructor\n(for example via factory `when_arg` overrides) instead of using its static fallback.",
+          "type": "boolean"
+        },
+        "inherits_receiver_algorithm": {
+          "default": false,
+          "description": "Whether this call inherits the algorithm configured on its receiver instance.",
+          "type": "boolean"
+        },
+        "key_origin": {
+          "default": null,
+          "description": "Optional key origin implied by calling this method (`kms`, `hsm`, `negotiated`).",
+          "enum": [
+            "kms",
+            "hsm",
+            "negotiated"
+          ],
+          "type": "string"
+        },
+        "keyset_mutator": {
+          "default": false,
+          "description": "Whether this method mutates or derives entries in a keyset builder or handle.",
+          "type": "boolean"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/callLifecycle",
+          "default": null,
+          "description": "Optional explicit API call lifecycle."
+        },
+        "observations": {
+          "default": [],
+          "description": "Hygiene observation rules attached to this method or function entry.",
+          "items": {
+            "$ref": "#/$defs/observationRule"
+          },
+          "type": "array"
+        },
+        "operation": {
+          "$ref": "#/$defs/operation",
+          "default": null,
+          "description": "Optional fixed operation kind implied by calling this method."
+        },
+        "params": {
+          "default": [],
+          "description": "Positional parameter bindings.",
+          "items": {
+            "$ref": "#/$defs/paramSpec"
+          },
+          "type": "array"
+        },
+        "registration_callback": {
+          "default": false,
+          "description": "Whether this method registers callback or method-reference handlers in a registry.",
+          "type": "boolean"
+        },
+        "reinitializes": {
+          "default": false,
+          "description": "Starts a fresh cryptographic setup epoch, discarding prior configuration.\nCumulative setters leave this false even when their call role is configure.",
+          "type": "boolean"
+        },
+        "return_consumers": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ReturnConsumer"
+          },
+          "description": "Go public interface methods or free functions acting on this exact producer's return.",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^.+[.][A-Za-z_][A-Za-z_0-9]*$"
+          },
+          "type": "object"
+        },
+        "returns": {
+          "$ref": "#/$defs/returnSpec",
+          "default": null,
+          "description": "Optional return binding, modeled return type, or dynamic `{ from_arg, map, fallback }` contract."
+        },
+        "returns_key_field": {
+          "description": "Existing key field returned directly by this zero-argument method.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "returns_operation": {
+          "$ref": "#/$defs/operation",
+          "description": "Operation configured on the typed return value of a factory."
+        },
+        "selector": {
+          "$ref": "#/$defs/selectorSpec",
+          "description": "Optional algorithm-selection source declared for this factory call."
+        },
+        "spawns_child_handle": {
+          "default": false,
+          "description": "Whether this call spawns a child handle derived from the receiver state.",
+          "type": "boolean"
+        },
+        "stored_format": {
+          "$ref": "#/$defs/StoredFormat",
+          "description": "Optional serialized format classification overriding the enclosing model default."
+        },
+        "symbols": {
+          "description": "Matching fully-qualified signatures or wildcard stems (`pkg.Type.method(*)`).",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "type_params": {
+          "description": "Generic type parameter bindings on this method or free function.",
+          "items": {
+            "$ref": "#/$defs/typeParamSpec"
+          },
+          "type": "array"
+        },
+        "when_arg": {
+          "description": "Argument-conditioned overrides evaluated first-match-wins.",
+          "items": {
+            "$ref": "#/$defs/whenArgRule"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "symbols"
+      ],
+      "type": "object"
+    },
+    "observationRule": {
+      "additionalProperties": false,
+      "description": "Declarative observation predicate attached to a type model.",
+      "properties": {
+        "id": {
+          "description": "Canonical observation ID (`mode_defaulted`, `static_iv`, `nonce_reuse`, ...).",
+          "enum": [
+            "mode_defaulted",
+            "static_iv",
+            "nonce_reuse",
+            "hardcoded_key",
+            "hardcoded_password",
+            "constant_salt",
+            "iterations_stored_with_hash",
+            "non_csprng_source",
+            "verification_disabled",
+            "jwt_alg_not_pinned",
+            "typestate_violation",
+            "unauthenticated_encryption"
+          ],
+          "type": "string"
+        },
+        "when": {
+          "additionalProperties": false,
+          "description": "Structured predicate fields evaluated by the engine.",
+          "minProperties": 1,
+          "properties": {
+            "algorithm_mode": {
+              "description": "Required cipher mode of operation.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "always": {
+              "description": "Unconditionally matches the observation rule when true.",
+              "type": "boolean"
+            },
+            "authenticated": {
+              "description": "Whether the algorithm provides authenticated encryption.",
+              "type": "boolean"
+            },
+            "contains": {
+              "description": "Substring required in the observed value.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "data_out_reaches_sink": {
+              "description": "Whether output data reaches an external sink.",
+              "type": "boolean"
+            },
+            "defaulted": {
+              "description": "Whether the parameter relied on a library default value.",
+              "type": "boolean"
+            },
+            "equals": {
+              "description": "Scalar literal equality predicate.",
+              "type": [
+                "string",
+                "integer",
+                "number",
+                "boolean"
+              ]
+            },
+            "iv_origin_equal": {
+              "description": "Whether two IV/nonce arguments share the same origin.",
+              "type": "boolean"
+            },
+            "omitted": {
+              "description": "Whether the argument must be omitted.",
+              "type": "boolean"
+            },
+            "origin": {
+              "description": "Observed data origin required by the predicate.",
+              "enum": [
+                "const",
+                "non_csprng",
+                "random",
+                "external",
+                "token"
+              ],
+              "type": "string"
+            },
+            "output_format": {
+              "description": "Output encoding or format constraint.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "param": {
+              "description": "Parameter meaning inspected by the observation rule.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "same_key": {
+              "description": "Whether two operations share the same key binding.",
+              "type": "boolean"
+            },
+            "typestate_violated": {
+              "description": "Whether a typestate ordering violation occurred.",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "when"
+      ],
+      "type": "object"
+    },
+    "operation": {
+      "description": "Cryptographic operation performed at a usage site.",
+      "enum": [
+        "encrypt",
+        "decrypt",
+        "sign",
+        "verify",
+        "encapsulate",
+        "decapsulate",
+        "key_agreement",
+        "key_transport",
+        "key_wrap",
+        "key_unwrap",
+        "key_generation",
+        "key_derivation",
+        "password_hash",
+        "hash",
+        "mac",
+        "mac_verify",
+        "random",
+        "protocol_config",
+        "certificate_validation",
+        "key_load",
+        "unknown"
+      ]
+    },
+    "operationKindSource": {
+      "description": "Operation-kind source (`creator_operation` or a parameter meaning).",
+      "oneOf": [
+        {
+          "const": "creator_operation"
+        },
+        {
+          "$ref": "#/$defs/paramMeaning"
+        }
+      ]
+    },
+    "paramFieldBinding": {
+      "additionalProperties": false,
+      "description": "Option-object property path bound to a closed semantic meaning on a call parameter.",
+      "properties": {
+        "meaning": {
+          "$ref": "#/$defs/paramMeaning",
+          "description": "Closed semantic meaning extracted from the property at [`Self::path`]."
+        },
+        "path": {
+          "description": "Dotted property path inside the option object (for example `name` or `hash.name`).",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "meaning"
+      ],
+      "type": "object"
+    },
+    "paramMeaning": {
+      "description": "Closed KB vocabulary describing the meaning of a call parameter, type parameter, or struct field.\n\nConverts into [`ParamRole`] for `usage.params` keys. Scanner-computed keys that KB models do\nnot declare stay outside this enum and continue using [`ParamRole`] directly.",
+      "enum": [
+        "address",
+        "algorithm",
+        "algorithm_allowlist",
+        "algorithm_params",
+        "alpn_protocols",
+        "associated_data",
+        "authentication_tag",
+        "bcrypt_cost",
+        "block_size",
+        "ca_certificate",
+        "certificate",
+        "cipher_block",
+        "cipher_suites",
+        "ciphertext",
+        "client_auth",
+        "client_cas",
+        "curve",
+        "data_in",
+        "data_out",
+        "decryption_key",
+        "descriptor",
+        "encapsulated_key",
+        "encryption_key",
+        "extractable",
+        "format",
+        "hash",
+        "input_encoding",
+        "input_length",
+        "iterations",
+        "iv",
+        "key",
+        "key_exchange",
+        "key_format",
+        "key_out",
+        "key_size",
+        "key_usages",
+        "keystore",
+        "max_protocol_version",
+        "memory_cost",
+        "mgf_hash",
+        "min_protocol_version",
+        "mode",
+        "network",
+        "nonce",
+        "offset",
+        "operation_context",
+        "opmode",
+        "options",
+        "output_encoding",
+        "output_length",
+        "padding",
+        "parallelism",
+        "parameter_set",
+        "password",
+        "password_hash",
+        "plaintext",
+        "private_key",
+        "protocol_config",
+        "protocol_version",
+        "provider",
+        "public_exponent",
+        "public_key",
+        "receiver",
+        "remote_cert_validation",
+        "rng",
+        "root_cas",
+        "salt",
+        "scrypt_n",
+        "scrypt_r",
+        "seed",
+        "server_name",
+        "shared_secret",
+        "signature",
+        "signature_encoding",
+        "tag_length",
+        "tag_length_out",
+        "tls_insecure_skip_verify",
+        "transform",
+        "transformation",
+        "trust_store",
+        "used_for_security",
+        "value",
+        "verify_mode",
+        "version"
+      ]
+    },
+    "paramSpec": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "index",
+            "meaning"
+          ]
+        },
+        {
+          "required": [
+            "keyword",
+            "meaning"
+          ]
+        }
+      ],
+      "description": "Parameter meaning binding on a modeled API call.",
+      "properties": {
+        "closed_enum": {
+          "default": false,
+          "description": "Whether `enum_map` enumerates the complete set of valid selector literals for this parameter\n(`KnownInvalidAttempt` when a known constant literal falls outside `enum_map`).",
+          "type": "boolean"
+        },
+        "constants": {
+          "additionalProperties": {
+            "$ref": "#/$defs/YamlScalar"
+          },
+          "default": {},
+          "description": "Constant symbol bindings to integer/scalar values.",
+          "type": "object"
+        },
+        "enum_map": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Enumeration mapping from integer/constant codes to operation/param strings.",
+          "type": "object"
+        },
+        "fields": {
+          "description": "Property-path bindings inside an option-object argument.",
+          "items": {
+            "$ref": "#/$defs/paramFieldBinding"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "index": {
+          "default": null,
+          "description": "Zero-based positional argument index.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "keyword": {
+          "default": null,
+          "description": "Keyword argument name.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ValueKind",
+          "description": "Optional semantic value kind hint (distinct from concrete language `type`)."
+        },
+        "meaning": {
+          "$ref": "#/$defs/paramMeaning",
+          "description": "Closed semantic parameter meaning."
+        },
+        "optional": {
+          "default": false,
+          "description": "Whether the parameter is optional in overloads.",
+          "type": "boolean"
+        },
+        "parse": {
+          "default": null,
+          "description": "Optional parser identifier (e.g. `jca_transformation`).",
+          "type": "string"
+        },
+        "type": {
+          "description": "Optional declared concrete parameter type signature for target-typed lowering.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "meaning"
+      ],
+      "type": "object"
+    },
+    "returnSpec": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TypeReturnSpec",
+          "description": "Concrete language return type (`{ type: \"hash.Hash\" }`)."
+        },
+        {
+          "$ref": "#/$defs/BindingReturnSpec",
+          "description": "Abstract return binding (`{ binds: data_out }`)."
+        },
+        {
+          "$ref": "#/$defs/DynamicReturnSpec",
+          "description": "Argument-dependent dynamic return contract."
+        },
+        {
+          "$ref": "#/$defs/CopyReturnSpec",
+          "description": "Return value copies a single positional argument."
+        },
+        {
+          "$ref": "#/$defs/MergeReturnSpec",
+          "description": "Return value merges multiple positional object arguments left-to-right."
+        }
+      ],
+      "description": "Tagged/structured concrete type, abstract binding, argument-dependent, or value-preserving\nreturn specification."
+    },
+    "selectorSpec": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "argument"
+          ]
+        },
+        {
+          "required": [
+            "member_name"
+          ]
+        }
+      ],
+      "description": "Algorithm-selection source declared on a factory function, method, or type factory.",
+      "properties": {
+        "argument": {
+          "description": "Zero-based argument index supplying the algorithm selector for a dynamic factory.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "member_name": {
+          "description": "Whether the called member name itself selects the algorithm.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "typeParamSpec": {
+      "additionalProperties": false,
+      "description": "Generic type-parameter meaning binding on a modeled type.",
+      "properties": {
+        "enum_map": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Enumeration mapping from type names to canonical parameter values.",
+          "type": "object"
+        },
+        "meaning": {
+          "$ref": "#/$defs/paramMeaning",
+          "description": "Closed semantic parameter meaning (`hash`, `algorithm`, ...)."
+        },
+        "parse": {
+          "default": null,
+          "description": "Optional parser identifier.",
+          "type": "string"
+        },
+        "position": {
+          "description": "Zero-based generic parameter position.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "position",
+        "meaning"
+      ],
+      "type": "object"
+    },
+    "typestateTarget": {
+      "description": "Post-transition typestate target (`updated` or named state).",
+      "minLength": 1,
+      "type": "string"
+    },
+    "whenArgRule": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "equals"
+              ]
+            },
+            {
+              "required": [
+                "in"
+              ]
+            },
+            {
+              "required": [
+                "contains_any"
+              ]
+            },
+            {
+              "required": [
+                "starts_with_any"
+              ]
+            },
+            {
+              "required": [
+                "arg_type_in"
+              ]
+            },
+            {
+              "required": [
+                "omitted"
+              ]
+            },
+            {
+              "required": [
+                "field_equals"
+              ]
+            }
+          ]
+        }
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "index"
+          ]
+        },
+        {
+          "required": [
+            "keyword"
+          ]
+        }
+      ],
+      "description": "Ordered argument-condition override rule on a method, function, or factory.",
+      "properties": {
+        "arg_type_in": {
+          "description": "Argument type or KB producer `returns`/`role` tag membership predicate.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "contains_any": {
+          "description": "Case-insensitive substring membership predicate over resolved string/symbol arguments.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "equals": {
+          "$ref": "#/$defs/whenArgScalar",
+          "description": "Scalar equality predicate (including explicit `null`)."
+        },
+        "field_equals": {
+          "$ref": "#/$defs/WhenArgFieldEquals",
+          "description": "Options-object field equality predicate."
+        },
+        "in": {
+          "description": "Scalar set membership predicate.",
+          "items": {
+            "$ref": "#/$defs/whenArgScalar"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "index": {
+          "description": "Zero-based positional argument index.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "keyword": {
+          "description": "Keyword argument name.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "omitted": {
+          "description": "Argument omission predicate (`true` when absent/unpassed).",
+          "type": "boolean"
+        },
+        "starts_with_any": {
+          "description": "Case-insensitive prefix membership predicate over resolved string/symbol arguments.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "then": {
+          "$ref": "#/$defs/WhenArgThen",
+          "description": "Overrides applied when all predicates on this rule hold."
+        }
+      },
+      "required": [
+        "then"
+      ],
+      "type": "object"
+    },
+    "whenArgScalar": {
+      "type": [
+        "string",
+        "integer",
+        "number",
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "$id": "https://qlens.kaoticon.com/schema/kb/1/api-model.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/apiModel"
+    },
+    {
+      "items": {
+        "$ref": "#/$defs/apiModel"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  ],
+  "title": "QLens KB API Model"
+}

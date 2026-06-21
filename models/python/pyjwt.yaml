@@ -1,0 +1,420 @@
+# Breadcrumb: qlens-kb / models/python/pyjwt.yaml
+- model: python.pyjwt
+  library:
+    ecosystem: python
+    purl: pkg:pypi/pyjwt
+  maturity: stable
+  stored_format: identified
+  required_module: jwt
+  refs:
+  - https://pyjwt.readthedocs.io/en/stable/api.html#jwt.decode
+  - https://pyjwt.readthedocs.io/en/stable/api.html#jwt.encode
+  - https://pyjwt.readthedocs.io/en/stable/api.html#jwt.PyJWK
+  - https://pyjwt.readthedocs.io/en/stable/api.html#jwt.PyJWKClient
+  - https://pyjwt.readthedocs.io/en/stable/api.html#jwt.PyJWKSet
+  - https://pyjwt.readthedocs.io/en/stable/api.html#jwt.PyJWS
+  - https://pyjwt.readthedocs.io/en/stable/api.html#jwt.get_unverified_header
+  types:
+    jwt.PyJWK:
+      factory:
+      - operation: key_load
+        params:
+        - index: 0
+          keyword: jwk_data
+          meaning: key
+        - index: 1
+          keyword: algorithm
+          optional: true
+          meaning: algorithm
+        returns:
+          binds: this
+        lifecycle: key_load
+        symbol: jwt.PyJWK
+      - operation: key_load
+        params:
+        - index: 0
+          keyword: jwk_data
+          meaning: key
+        - index: 1
+          keyword: algorithm
+          optional: true
+          meaning: algorithm
+        returns:
+          binds: this
+        lifecycle: key_load
+        symbol: jwt.api_jwk.PyJWK
+      - operation: key_load
+        params:
+        - index: 0
+          keyword: obj
+          meaning: key
+        - index: 1
+          keyword: algorithm
+          optional: true
+          meaning: algorithm
+        returns:
+          binds: this
+        lifecycle: key_load
+        symbol: jwt.PyJWK.from_dict
+      - operation: key_load
+        params:
+        - index: 0
+          keyword: obj
+          meaning: key
+        - index: 1
+          keyword: algorithm
+          optional: true
+          meaning: algorithm
+        returns:
+          binds: this
+        lifecycle: key_load
+        symbol: jwt.api_jwk.PyJWK.from_dict
+      - operation: key_load
+        params:
+        - index: 0
+          keyword: data
+          meaning: key
+        - index: 1
+          keyword: algorithm
+          optional: true
+          meaning: algorithm
+        returns:
+          binds: this
+        lifecycle: key_load
+        symbol: jwt.PyJWK.from_json
+      - operation: key_load
+        params:
+        - index: 0
+          keyword: data
+          meaning: key
+        - index: 1
+          keyword: algorithm
+          optional: true
+          meaning: algorithm
+        returns:
+          binds: this
+        lifecycle: key_load
+        symbol: jwt.api_jwk.PyJWK.from_json
+      operation: key_load
+    jwt.PyJWKSet:
+      factory:
+      - operation: key_load
+        params:
+        - index: 0
+          keyword: keys
+          meaning: key
+        returns:
+          binds: this
+        lifecycle: key_load
+        symbol: jwt.PyJWKSet
+      - operation: key_load
+        params:
+        - index: 0
+          keyword: keys
+          meaning: key
+        returns:
+          binds: this
+        lifecycle: key_load
+        symbol: jwt.api_jwk.PyJWKSet
+      - operation: key_load
+        params:
+        - index: 0
+          keyword: obj
+          meaning: key
+        returns:
+          binds: this
+        lifecycle: key_load
+        symbol: jwt.PyJWKSet.from_dict
+      - operation: key_load
+        params:
+        - index: 0
+          keyword: obj
+          meaning: key
+        returns:
+          binds: this
+        lifecycle: key_load
+        symbol: jwt.api_jwk.PyJWKSet.from_dict
+      - operation: key_load
+        params:
+        - index: 0
+          keyword: data
+          meaning: key
+        returns:
+          binds: this
+        lifecycle: key_load
+        symbol: jwt.PyJWKSet.from_json
+      - operation: key_load
+        params:
+        - index: 0
+          keyword: data
+          meaning: key
+        returns:
+          binds: this
+        lifecycle: key_load
+        symbol: jwt.api_jwk.PyJWKSet.from_json
+      operation: key_load
+    jwt.PyJWKClient:
+      factory:
+      - params:
+        - index: 0
+          keyword: uri
+          meaning: address
+        - keyword: ssl_context
+          optional: true
+          meaning: protocol_config
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: jwt.PyJWKClient
+    jwt.PyJWS:
+      factory:
+      - params:
+        - index: 0
+          keyword: algorithms
+          optional: true
+          meaning: algorithm_allowlist
+        - index: 1
+          keyword: options
+          optional: true
+          meaning: options
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: jwt.PyJWS
+      methods:
+        decode:
+          operation: verify
+          params:
+          - index: 0
+            keyword: jwt
+            meaning: data_in
+          - index: 1
+            keyword: key
+            optional: true
+            meaning: key
+          - index: 2
+            keyword: algorithms
+            optional: true
+            meaning: algorithm_allowlist
+          - index: 3
+            keyword: options
+            optional: true
+            meaning: options
+          symbols:
+          - jwt.PyJWS.decode
+          - jwt.api_jws.PyJWS.decode
+        decode_complete:
+          operation: verify
+          params:
+          - index: 0
+            keyword: jwt
+            meaning: data_in
+          - index: 1
+            keyword: key
+            optional: true
+            meaning: key
+          - index: 2
+            keyword: algorithms
+            optional: true
+            meaning: algorithm_allowlist
+          - index: 3
+            keyword: options
+            optional: true
+            meaning: options
+          symbols:
+          - jwt.PyJWS.decode_complete
+          - jwt.api_jws.PyJWS.decode_complete
+        encode:
+          operation: sign
+          params:
+          - index: 0
+            keyword: payload
+            meaning: data_in
+          - index: 1
+            keyword: key
+            meaning: key
+          - index: 2
+            keyword: algorithm
+            optional: true
+            meaning: algorithm
+          symbols:
+          - jwt.PyJWS.encode
+          - jwt.api_jws.PyJWS.encode
+        get_unverified_header:
+          params:
+          - index: 0
+            keyword: jwt
+            meaning: data_in
+          lifecycle: unknown
+          symbols:
+          - jwt.PyJWS.get_unverified_header
+          - jwt.api_jws.PyJWS.get_unverified_header
+  functions:
+    jwt.algorithms.RSAAlgorithm.from_jwk:
+      implies: rsa
+      operation: key_load
+      params:
+      - index: 0
+        keyword: jwk
+        meaning: key
+      lifecycle: key_load
+      symbols:
+      - jwt.algorithms.RSAAlgorithm.from_jwk
+    jwt.decode:
+      operation: verify
+      params:
+      - index: 1
+        keyword: key
+        meaning: key
+      - index: 2
+        keyword: algorithms
+        optional: true
+        meaning: algorithm_allowlist
+      symbols:
+      - jwt.decode
+      - jwt.api_jwt.decode
+    jwt.encode:
+      operation: sign
+      params:
+      - index: 0
+        keyword: payload
+        meaning: data_in
+      - index: 1
+        keyword: key
+        meaning: key
+      - index: 2
+        keyword: algorithm
+        optional: true
+        meaning: algorithm
+      symbols:
+      - jwt.encode
+      - jwt.api_jwt.encode
+    jwt.get_unverified_header:
+      params:
+      - index: 0
+        keyword: jwt
+        meaning: data_in
+      lifecycle: unknown
+      symbols:
+      - jwt.get_unverified_header
+      - jwt.api_jws.get_unverified_header
+  tests:
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_advisory.py
+    span: L57-L61
+    symbol: jwt.decode
+    expected_operation: verify
+    source_sha256: sha256:c8e0e5ce3937e91107f526f8148f35ef3b04b19bab4626cae0166edefab3bcf7
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_jwt.py
+    span: L17-L17
+    symbol: jwt.decode
+    expected_operation: verify
+    expected_algorithm: hmac?hash=sha-256
+    source_sha256: sha256:75f478ca727646132028e7addb3ac1cc3e002fab37785bccaa5a50663d05e1ee
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_jwks_client.py
+    span: L204-L210
+    symbol: jwt.decode
+    expected_operation: verify
+    expected_algorithm: rsassa-pkcs1-v1-5
+    source_sha256: sha256:e06b7afeb8387c12f8b01456de81d30e181bf5754e013008da896bee41e9dc03
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_jwt.py
+    span: L16-L16
+    symbol: jwt.encode
+    expected_operation: sign
+    expected_algorithm: hmac?hash=sha-256
+    source_sha256: sha256:75f478ca727646132028e7addb3ac1cc3e002fab37785bccaa5a50663d05e1ee
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_jwks_client.py
+    span: L201-L201
+    symbol: jwt.PyJWKClient
+    expected_operation: unknown
+    source_sha256: sha256:e06b7afeb8387c12f8b01456de81d30e181bf5754e013008da896bee41e9dc03
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_api_jws.py
+    span: L70-L70
+    symbol: jwt.PyJWS
+    expected_operation: unknown
+    source_sha256: sha256:ec86ecde00c1bf50ac8aa62cebf1b99c8d055d7274c62e3f5eeee225a4be221f
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_api_jws.py
+    span: L92-L92
+    symbol: jwt.PyJWS.encode
+    expected_operation: sign
+    expected_algorithm: hmac?hash=sha-256
+    source_sha256: sha256:ec86ecde00c1bf50ac8aa62cebf1b99c8d055d7274c62e3f5eeee225a4be221f
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_api_jws.py
+    span: L93-L93
+    symbol: jwt.PyJWS.decode
+    expected_operation: verify
+    expected_algorithm: hmac?hash=sha-256
+    source_sha256: sha256:ec86ecde00c1bf50ac8aa62cebf1b99c8d055d7274c62e3f5eeee225a4be221f
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_api_jws.py
+    span: L551-L551
+    symbol: jwt.PyJWS.get_unverified_header
+    expected_operation: unknown
+    source_sha256: sha256:ec86ecde00c1bf50ac8aa62cebf1b99c8d055d7274c62e3f5eeee225a4be221f
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_api_jws.py
+    span: L243-L243
+    symbol: jwt.PyJWS.decode_complete
+    expected_operation: verify
+    expected_algorithm: hmac?hash=sha-256
+    source_sha256: sha256:ec86ecde00c1bf50ac8aa62cebf1b99c8d055d7274c62e3f5eeee225a4be221f
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_api_jws.py
+    span: L255-L258
+    symbol: jwt.PyJWK
+    expected_operation: key_load
+    source_sha256: sha256:ec86ecde00c1bf50ac8aa62cebf1b99c8d055d7274c62e3f5eeee225a4be221f
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_api_jwk.py
+    span: L36-L36
+    symbol: jwt.PyJWK.from_dict
+    expected_operation: key_load
+    source_sha256: sha256:6aa8303af81945f671b8f01e00056985367098e64db1393ea9c1da891d7213ae
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_api_jwk.py
+    span: L57-L57
+    symbol: jwt.PyJWK.from_json
+    expected_operation: key_load
+    source_sha256: sha256:6aa8303af81945f671b8f01e00056985367098e64db1393ea9c1da891d7213ae
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_api_jwk.py
+    span: L242-L242
+    symbol: jwt.PyJWKSet.from_dict
+    expected_operation: key_load
+    source_sha256: sha256:6aa8303af81945f671b8f01e00056985367098e64db1393ea9c1da891d7213ae
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/test_api_jwk.py
+    span: L264-L264
+    symbol: jwt.PyJWKSet.from_json
+    expected_operation: key_load
+    source_sha256: sha256:6aa8303af81945f671b8f01e00056985367098e64db1393ea9c1da891d7213ae
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: tests/keys/__init__.py
+    span: L32-L32
+    symbol: jwt.algorithms.RSAAlgorithm.from_jwk
+    expected_operation: key_load
+    expected_algorithm: rsa
+    source_sha256: sha256:1d0ba68b84d3ffd2d5889eb2670b53368d63550cdd449168825631272935945b

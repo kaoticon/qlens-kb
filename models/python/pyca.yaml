@@ -1,0 +1,3529 @@
+# Breadcrumb: qlens-kb / models/python/pyca.yaml
+- model: python.pyca.ciphers
+  library:
+    ecosystem: python
+    internal_packages:
+    - cryptography
+    purl: pkg:pypi/cryptography
+  maturity: stable
+  module_aliases:
+    Ed25519PrivateKey: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey
+    Ed448PrivateKey: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey
+    X25519PrivateKey: cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey
+    X448PrivateKey: cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey
+    aead: cryptography.hazmat.primitives.ciphers.aead
+    algorithms: cryptography.hazmat.primitives.ciphers.algorithms
+    ciphers: cryptography.hazmat.primitives.ciphers
+    dh: cryptography.hazmat.primitives.asymmetric.dh
+    dsa: cryptography.hazmat.primitives.asymmetric.dsa
+    ec: cryptography.hazmat.primitives.asymmetric.ec
+    ed25519: cryptography.hazmat.primitives.asymmetric.ed25519
+    ed448: cryptography.hazmat.primitives.asymmetric.ed448
+    hashes: cryptography.hazmat.primitives.hashes
+    modes: cryptography.hazmat.primitives.ciphers.modes
+    rsa: cryptography.hazmat.primitives.asymmetric.rsa
+    rust_openssl: cryptography.hazmat.bindings._rust.openssl
+    serialization: cryptography.hazmat.primitives.serialization
+    x25519: cryptography.hazmat.primitives.asymmetric.x25519
+    x448: cryptography.hazmat.primitives.asymmetric.x448
+    x509: cryptography.x509
+  refs:
+  - https://cryptography.io/en/latest/hazmat/primitives/symmetric-encryption/
+  types:
+    cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.asymmetric.types.PrivateKeyTypes:
+      fields:
+        key:
+          meaning: private_key
+    cryptography.hazmat.primitives.asymmetric.types.PublicKeyTypes:
+      fields:
+        key:
+          meaning: public_key
+    cryptography.hazmat.primitives.ciphers.Cipher:
+      factory:
+      - params:
+        - index: 0
+          keyword: algorithm
+          kind: descriptor_object
+          meaning: algorithm
+        - index: 1
+          keyword: mode
+          kind: descriptor_object
+          optional: true
+          meaning: mode
+        - index: 2
+          keyword: backend
+          kind: provider_object
+          optional: true
+          meaning: provider
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: cryptography.hazmat.primitives.ciphers.Cipher
+      - params:
+        - index: 0
+          keyword: algorithm
+          kind: descriptor_object
+          meaning: algorithm
+        - index: 1
+          keyword: mode
+          kind: descriptor_object
+          optional: true
+          meaning: mode
+        - index: 2
+          keyword: backend
+          kind: provider_object
+          optional: true
+          meaning: provider
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: Cipher
+      methods:
+        decryptor:
+          operation: decrypt
+          reinitializes: true
+          returns:
+            binds: this
+          lifecycle: configure
+          symbols:
+          - cryptography.hazmat.primitives.ciphers.Cipher.decryptor
+        encryptor:
+          operation: encrypt
+          reinitializes: true
+          returns:
+            binds: this
+          lifecycle: configure
+          symbols:
+          - cryptography.hazmat.primitives.ciphers.Cipher.encryptor
+        finalize:
+          operation: encrypt
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - cryptography.hazmat.primitives.ciphers.Cipher.finalize
+          - cryptography.hazmat.primitives.ciphers.CipherContext.finalize
+          - cryptography.hazmat.primitives.ciphers.AEADDecryptionContext.finalize
+          - cryptography.hazmat.primitives.ciphers.AEADEncryptionContext.finalize
+        finalize_with_tag:
+          operation: encrypt
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - cryptography.hazmat.primitives.ciphers.Cipher.finalize_with_tag
+          - cryptography.hazmat.primitives.ciphers.CipherContext.finalize_with_tag
+          - cryptography.hazmat.primitives.ciphers.AEADDecryptionContext.finalize_with_tag
+          - cryptography.hazmat.primitives.ciphers.AEADEncryptionContext.finalize_with_tag
+        update:
+          operation: encrypt
+          params:
+          - index: 0
+            meaning: data_in
+          returns:
+            binds: data_out
+          lifecycle: update
+          symbols:
+          - cryptography.hazmat.primitives.ciphers.Cipher.update
+          - cryptography.hazmat.primitives.ciphers.CipherContext.update
+          - cryptography.hazmat.primitives.ciphers.AEADDecryptionContext.update
+          - cryptography.hazmat.primitives.ciphers.AEADEncryptionContext.update
+        update_into:
+          operation: encrypt
+          params:
+          - index: 0
+            meaning: data_in
+          returns:
+            binds: data_out
+          lifecycle: update
+          symbols:
+          - cryptography.hazmat.primitives.ciphers.Cipher.update_into
+          - cryptography.hazmat.primitives.ciphers.CipherContext.update_into
+          - cryptography.hazmat.primitives.ciphers.AEADDecryptionContext.update_into
+          - cryptography.hazmat.primitives.ciphers.AEADEncryptionContext.update_into
+      operation: encrypt
+      operation_from:
+        algorithm_from: algorithm
+    cryptography.hazmat.primitives.ciphers.CipherOptions:
+      fields:
+        algorithm:
+          meaning: algorithm
+        iv:
+          meaning: iv
+        key:
+          meaning: key
+        key_size:
+          meaning: key_size
+    cryptography.hazmat.primitives.ciphers.algorithms.AES:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.algorithms.AES128:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.algorithms.AES256:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.algorithms.ARC4:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.algorithms.Blowfish:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.algorithms.CAST5:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.algorithms.Camellia:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.algorithms.ChaCha20:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.algorithms.IDEA:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.algorithms.SEED:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.algorithms.SM4:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.algorithms.TripleDES:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.modes.CBC:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.modes.CFB:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.modes.CFB8:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.modes.CTR:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.modes.ECB:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.modes.GCM:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.modes.OFB:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.ciphers.modes.XTS:
+      default_lifecycle: parameter_descriptor
+    cryptography.hazmat.primitives.hashes.Hash:
+      factory:
+      - params:
+        - index: 0
+          keyword: algorithm
+          meaning: algorithm
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: cryptography.hazmat.primitives.hashes.Hash
+      methods:
+        finalize:
+          operation: hash
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - cryptography.hazmat.primitives.hashes.Hash.finalize
+        update:
+          operation: hash
+          params:
+          - index: 0
+            keyword: data
+            meaning: data_in
+          lifecycle: update
+          symbols:
+          - cryptography.hazmat.primitives.hashes.Hash.update
+      operation: hash
+      operation_from:
+        algorithm_from: algorithm
+    cryptography.hazmat.primitives.padding.PKCS7:
+      methods:
+        padder:
+          returns:
+            type: cryptography.hazmat.primitives.padding.PaddingContext
+          lifecycle: factory
+          symbols:
+          - cryptography.hazmat.primitives.padding.PKCS7.padder
+        unpadder:
+          returns:
+            type: cryptography.hazmat.primitives.padding.PaddingContext
+          lifecycle: factory
+          symbols:
+          - cryptography.hazmat.primitives.padding.PKCS7.unpadder
+    cryptography.hazmat.primitives.padding.PaddingContext:
+      methods:
+        update:
+          params:
+          - index: 0
+            keyword: data
+            meaning: data_in
+          lifecycle: update
+          symbols:
+          - cryptography.hazmat.primitives.padding.PaddingContext.update
+  functions:
+    ARC4:
+      implies: rc4
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.algorithms.ARC4
+    AesGcm:
+      implies: aes?mode=gcm
+      operation: encrypt
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.aead.AESGCM
+    ChaCha20:
+      implies: chacha20
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: nonce
+        meaning: nonce
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.algorithms.ChaCha20
+    ChaCha20Poly1305:
+      implies: chacha20-poly1305
+      operation: encrypt
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.aead.ChaCha20Poly1305
+    DhGenerateParameters:
+      implies: dh
+      operation: key_generation
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.dh.generate_parameters
+    DsaGenerateKey:
+      implies: dsa
+      operation: key_generation
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.dsa.generate_private_key
+    DsaSign:
+      implies: dsa
+      operation: sign
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.dsa.DSAPrivateKey.sign
+    DsaVerify:
+      implies: dsa
+      operation: verify
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.dsa.DSAPublicKey.verify
+    EcDerivePrivateKey:
+      implies: ec
+      operation: key_load
+      params:
+      - index: 1
+        keyword: curve
+        kind: descriptor_object
+        meaning: curve
+      - index: 2
+        keyword: backend
+        kind: provider_object
+        optional: true
+        meaning: provider
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.derive_private_key
+    EcDhDescriptor:
+      implies: ecdh
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ec.ECDH
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.ECDH
+    EcDsaDescriptor:
+      params:
+      - index: 0
+        keyword: algorithm
+        kind: descriptor_object
+        meaning: hash
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ec.ECDSA
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.ECDSA
+    EcGenerateKey:
+      implies: ec
+      operation: key_generation
+      params:
+      - index: 0
+        keyword: curve
+        kind: descriptor_object
+        meaning: curve
+      - index: 1
+        keyword: backend
+        kind: provider_object
+        optional: true
+        meaning: provider
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.generate_private_key
+    EcKeyAgreement:
+      implies: ecdh
+      operation: key_agreement
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.exchange
+      when_arg:
+      - arg_type_in:
+        - cryptography.hazmat.primitives.asymmetric.ec.ECDH
+        index: 0
+        keyword: algorithm
+        then:
+          operation: key_agreement
+    EcPrivateNumbersDescriptor:
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateNumbers
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateNumbers
+    EcPrivateNumbersKeyLoad:
+      implies: ec
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateNumbers.private_key
+    EcPublicKeyFromEncodedPoint:
+      implies: ec
+      operation: key_load
+      params:
+      - index: 0
+        keyword: curve
+        kind: descriptor_object
+        meaning: curve
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey.from_encoded_point
+    EcPublicKeyFromPrivate:
+      implies: ec
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.public_key
+    EcPublicNumbersDescriptor:
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicNumbers
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicNumbers
+    EcPublicNumbersKeyLoad:
+      implies: ec
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicNumbers.public_key
+    EcSign:
+      implies: ecdsa
+      operation: sign
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.sign
+      when_arg:
+      - arg_type_in:
+        - cryptography.hazmat.primitives.asymmetric.ec.ECDSA
+        index: 1
+        keyword: signature_algorithm
+        then:
+          operation: sign
+    EcVerify:
+      implies: ecdsa
+      operation: verify
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey.verify
+      when_arg:
+      - arg_type_in:
+        - cryptography.hazmat.primitives.asymmetric.ec.ECDSA
+        index: 2
+        keyword: signature_algorithm
+        then:
+          operation: verify
+    Ed25519GenerateKey:
+      implies: ed25519
+      operation: key_generation
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.generate
+    Ed25519PrivateKeyLoad:
+      implies: ed25519
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.from_private_bytes
+    Ed25519PublicKeyFromPrivate:
+      implies: ed25519
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.public_key
+    Ed25519PublicKeyLoad:
+      implies: ed25519
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey.from_public_bytes
+    Ed25519Sign:
+      implies: ed25519
+      operation: sign
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.sign
+    Ed25519Verify:
+      implies: ed25519
+      operation: verify
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey.verify
+    Ed448GenerateKey:
+      implies: ed448
+      operation: key_generation
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.generate
+    Ed448PrivateKeyLoad:
+      implies: ed448
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.from_private_bytes
+    Ed448PublicKeyFromPrivate:
+      implies: ed448
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.public_key
+    Ed448PublicKeyLoad:
+      implies: ed448
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey.from_public_bytes
+    Ed448Sign:
+      implies: ed448
+      operation: sign
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.sign
+    Ed448Verify:
+      implies: ed448
+      operation: verify
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey.verify
+    EdDsaUnionSign:
+      implies_any:
+      - ed25519
+      - ed448
+      operation: sign
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey|cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.sign
+    EdDsaUnionVerify:
+      implies_any:
+      - ed25519
+      - ed448
+      operation: verify
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey|cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey.verify
+    Encrypt:
+      implies: aes
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.algorithms.AES
+      - cryptography.fernet.Fernet
+    KeyLoad:
+      returns:
+        type: cryptography.x509.Certificate
+      lifecycle: unknown
+      symbols:
+      - cryptography.x509.load_pem_x509_certificate
+      - cryptography.x509.load_der_x509_certificate
+      - cryptography.x509.load_pem_x509_certificates
+      - cryptography.x509.load_der_x509_certificates
+    KeyLoadPrivate:
+      operation: key_load
+      params:
+      - index: 2
+        keyword: backend
+        kind: provider_object
+        optional: true
+        meaning: provider
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.types.PrivateKeyTypes
+      symbols:
+      - cryptography.hazmat.primitives.serialization.load_pem_private_key
+      - cryptography.hazmat.primitives.serialization.load_der_private_key
+      - cryptography.hazmat.primitives.serialization.load_ssh_private_key
+      - serialization.load_pem_private_key
+      - serialization.load_der_private_key
+      - serialization.load_ssh_private_key
+      - load_pem_private_key
+      - load_der_private_key
+      - load_ssh_private_key
+    KeyLoadPublic:
+      operation: key_load
+      params:
+      - index: 1
+        keyword: backend
+        kind: provider_object
+        optional: true
+        meaning: provider
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.types.PublicKeyTypes
+      symbols:
+      - cryptography.hazmat.primitives.serialization.load_pem_public_key
+      - cryptography.hazmat.primitives.serialization.load_der_public_key
+      - cryptography.hazmat.primitives.serialization.load_ssh_public_key
+      - cryptography.hazmat.primitives.serialization.load_ssh_public_identity
+      - serialization.load_pem_public_key
+      - serialization.load_der_public_key
+      - serialization.load_ssh_public_key
+      - serialization.load_ssh_public_identity
+      - load_pem_public_key
+      - load_der_public_key
+      - load_ssh_public_key
+      - load_ssh_public_identity
+    KeyUnwrap:
+      implies: aes
+      operation: key_unwrap
+      params:
+      - index: 0
+        meaning: decryption_key
+      - index: 1
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - cryptography.hazmat.primitives.keywrap.aes_key_unwrap
+      - cryptography.hazmat.primitives.keywrap.aes_key_unwrap_with_padding
+    KeyWrap:
+      implies: aes
+      operation: key_wrap
+      params:
+      - index: 0
+        meaning: encryption_key
+      - index: 1
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - cryptography.hazmat.primitives.keywrap.aes_key_wrap
+      - cryptography.hazmat.primitives.keywrap.aes_key_wrap_with_padding
+    MLKEM1024Decapsulate:
+      implies: ml-kem@ML-KEM-1024
+      operation: decapsulate
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PrivateKey.decapsulate
+    MLKEM1024Encapsulate:
+      implies: ml-kem@ML-KEM-1024
+      operation: encapsulate
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PublicKey.encapsulate
+    MLKEM1024Generate:
+      implies: ml-kem@ML-KEM-1024
+      operation: key_generation
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PrivateKey.generate
+    MLKEM1024PrivateKeyLoad:
+      implies: ml-kem@ML-KEM-1024
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PrivateKey.from_seed_bytes
+    MLKEM1024PublicKeyFromPrivate:
+      implies: ml-kem@ML-KEM-1024
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PrivateKey.public_key
+    MLKEM1024PublicKeyLoad:
+      implies: ml-kem@ML-KEM-1024
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PublicKey.from_public_bytes
+    MLKEM768Decapsulate:
+      implies: ml-kem@ML-KEM-768
+      operation: decapsulate
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey.decapsulate
+    MLKEM768Encapsulate:
+      implies: ml-kem@ML-KEM-768
+      operation: encapsulate
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PublicKey.encapsulate
+    MLKEM768Generate:
+      implies: ml-kem@ML-KEM-768
+      operation: key_generation
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey.generate
+    MLKEM768PrivateKeyLoad:
+      implies: ml-kem@ML-KEM-768
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey.from_seed_bytes
+    MLKEM768PublicKeyFromPrivate:
+      implies: ml-kem@ML-KEM-768
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey.public_key
+    MLKEM768PublicKeyLoad:
+      implies: ml-kem@ML-KEM-768
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PublicKey.from_public_bytes
+    PrivateKeyTypesPublicKey:
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.types.PublicKeyTypes
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.types.PrivateKeyTypes.public_key
+    PycaBestAvailableEncryption:
+      params:
+      - index: 0
+        keyword: password
+        optional: true
+        meaning: password
+      returns:
+        type: cryptography.hazmat.primitives.serialization.BestAvailableEncryption
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.serialization.BestAvailableEncryption
+    PycaCertFingerprint:
+      operation: hash
+      params:
+      - index: 0
+        keyword: algorithm
+        meaning: algorithm
+      symbols:
+      - cryptography.x509.Certificate.fingerprint
+    PycaConcatKdf:
+      implies: hkdf
+      operation: key_derivation
+      symbols:
+      - cryptography.hazmat.primitives.kdf.concatkdf.ConcatKDFHash
+      - cryptography.hazmat.primitives.kdf.concatkdf.ConcatKDFHMAC
+    PycaConstantTimeBytesEq:
+      lifecycle: unknown
+      symbols:
+      - cryptography.hazmat.primitives.constant_time.bytes_eq
+    PycaCsrBuilderChain:
+      returns:
+        type: cryptography.x509.CertificateSigningRequestBuilder
+      lifecycle: unknown
+      symbols:
+      - cryptography.x509.CertificateSigningRequestBuilder.subject_name
+      - cryptography.x509.CertificateSigningRequestBuilder.add_extension
+      - cryptography.x509.CertificateSigningRequestBuilder.add_attribute
+    PycaCsrBuilderCtor:
+      returns:
+        type: cryptography.x509.CertificateSigningRequestBuilder
+      lifecycle: unknown
+      symbols:
+      - cryptography.x509.CertificateSigningRequestBuilder
+    PycaCurveSecp224r1:
+      implies: ec?curve=secp224r1
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.SECP224R1
+    PycaCurveSecp256r1:
+      implies: ec?curve=secp256r1
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.SECP256R1
+    PycaCurveSecp384r1:
+      implies: ec?curve=secp384r1
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.SECP384R1
+    PycaCurveSecp521r1:
+      implies: ec?curve=secp521r1
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.SECP521R1
+    PycaDefaultBackend:
+      lifecycle: unknown
+      symbols:
+      - cryptography.hazmat.backends.default_backend
+    PycaDssSignatureEncoding:
+      lifecycle: unknown
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.utils.decode_dss_signature
+      - cryptography.hazmat.primitives.asymmetric.utils.encode_dss_signature
+    PycaEcPrivateNumbers:
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateNumbers
+      lifecycle: unknown
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.private_numbers
+    PycaEcPublicNumbers:
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicNumbers
+      lifecycle: unknown
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey.public_numbers
+      - cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.public_numbers
+    PycaHkdf:
+      implies: hkdf
+      operation: key_derivation
+      symbols:
+      - cryptography.hazmat.primitives.kdf.hkdf.HKDF
+      - cryptography.hazmat.primitives.kdf.hkdf.HKDFExpand
+    PycaHmac:
+      implies: hmac
+      operation: mac
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: algorithm
+        meaning: hash
+      symbols:
+      - cryptography.hazmat.primitives.hmac.HMAC
+    PycaHmacDigest:
+      implies: hmac
+      operation: mac
+      lifecycle: terminal
+      symbols:
+      - cryptography.hazmat.primitives.hmac.HMAC.digest
+      - cryptography.hazmat.primitives.hmac.HMAC.finalize
+      hints:
+        combiner:
+          phase: finalize
+    PycaHmacUpdate:
+      params:
+      - index: 0
+        keyword: data
+        meaning: data_in
+      lifecycle: update
+      symbols:
+      - cryptography.hazmat.primitives.hmac.HMAC.update
+    PycaHmacVerify:
+      implies: hmac
+      operation: mac_verify
+      lifecycle: terminal
+      symbols:
+      - cryptography.hazmat.primitives.hmac.HMAC.verify
+    PycaKbkdfCmac:
+      implies: kbkdf
+      operation: key_derivation
+      params:
+      - index: 0
+        keyword: algorithm
+        meaning: algorithm_params
+      - index: 1
+        keyword: mode
+        meaning: mode
+      - index: 2
+        keyword: length
+        meaning: output_length
+      symbols:
+      - cryptography.hazmat.primitives.kdf.kbkdf.KBKDFCMAC
+    PycaMd5:
+      implies: md5
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.hashes.MD5
+    PycaModeCbc:
+      returns:
+        type: cryptography.hazmat.primitives.ciphers.modes.CBC
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.modes.CBC
+    PycaModeCfb:
+      returns:
+        type: cryptography.hazmat.primitives.ciphers.modes.CFB
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.modes.CFB
+    PycaModeCfb8:
+      returns:
+        type: cryptography.hazmat.primitives.ciphers.modes.CFB8
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.modes.CFB8
+    PycaModeCtr:
+      returns:
+        type: cryptography.hazmat.primitives.ciphers.modes.CTR
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.modes.CTR
+    PycaModeEcb:
+      returns:
+        type: cryptography.hazmat.primitives.ciphers.modes.ECB
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.modes.ECB
+    PycaModeGcm:
+      returns:
+        type: cryptography.hazmat.primitives.ciphers.modes.GCM
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.modes.GCM
+    PycaModeOfb:
+      returns:
+        type: cryptography.hazmat.primitives.ciphers.modes.OFB
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.modes.OFB
+    PycaModeXts:
+      returns:
+        type: cryptography.hazmat.primitives.ciphers.modes.XTS
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.modes.XTS
+    PycaNoEncryption:
+      returns:
+        type: cryptography.hazmat.primitives.serialization.NoEncryption
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.serialization.NoEncryption
+    PycaPaddingContextFinalize:
+      lifecycle: unknown
+      symbols:
+      - cryptography.hazmat.primitives.padding.PaddingContext.finalize
+    PycaPaddingPKCS7:
+      params:
+      - index: 0
+        keyword: block_size
+        meaning: block_size
+      returns:
+        type: cryptography.hazmat.primitives.padding.PKCS7
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.padding.PKCS7
+    PycaPbkdf2:
+      implies: pbkdf2
+      operation: key_derivation
+      symbols:
+      - cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC
+    PycaPoly1305:
+      implies: poly1305
+      operation: mac
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      symbols:
+      - cryptography.hazmat.primitives.poly1305.Poly1305
+    PycaPoly1305Finalize:
+      implies: poly1305
+      operation: mac
+      lifecycle: terminal
+      symbols:
+      - cryptography.hazmat.primitives.poly1305.Poly1305.finalize
+    PycaPoly1305GenerateTag:
+      implies: poly1305
+      operation: mac
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: data
+        meaning: data_in
+      lifecycle: one_shot
+      symbols:
+      - cryptography.hazmat.primitives.poly1305.Poly1305.generate_tag
+    PycaPoly1305Update:
+      params:
+      - index: 0
+        keyword: data
+        meaning: data_in
+      lifecycle: update
+      symbols:
+      - cryptography.hazmat.primitives.poly1305.Poly1305.update
+    PycaPoly1305Verify:
+      implies: poly1305
+      operation: mac_verify
+      lifecycle: terminal
+      symbols:
+      - cryptography.hazmat.primitives.poly1305.Poly1305.verify
+    PycaPoly1305VerifyTag:
+      implies: poly1305
+      operation: mac_verify
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: data
+        meaning: data_in
+      - index: 2
+        keyword: tag
+        meaning: signature
+      lifecycle: one_shot
+      symbols:
+      - cryptography.hazmat.primitives.poly1305.Poly1305.verify_tag
+    PycaPrivateBytes:
+      params:
+      - index: 2
+        keyword: encryption_algorithm
+        kind: descriptor_object
+        optional: true
+        meaning: algorithm_params
+      lifecycle: unknown
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.types.PrivateKeyTypes.private_bytes
+      - cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.private_bytes
+      - cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.private_bytes
+      - cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.private_bytes
+      - cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.private_bytes
+      - cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.private_bytes
+      - cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.private_bytes
+      - cryptography.hazmat.primitives.asymmetric.dsa.DSAPrivateKey.private_bytes
+    PycaPublicBytes:
+      lifecycle: unknown
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey.public_bytes
+      - cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey.public_bytes
+      - cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey.public_bytes
+      - cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey.public_bytes
+      - cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey.public_bytes
+      - cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey.public_bytes
+      - cryptography.hazmat.primitives.asymmetric.dh.DHPublicKey.public_bytes
+      - cryptography.hazmat.primitives.asymmetric.dsa.DSAPublicKey.public_bytes
+    PycaPublicBytesRaw:
+      lifecycle: unknown
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey.public_bytes_raw
+      - cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey.public_bytes_raw
+      - cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey.public_bytes_raw
+      - cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey.public_bytes_raw
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PublicKey.public_bytes_raw
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PublicKey.public_bytes_raw
+    PycaRsaPrivateNumbers:
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateNumbers
+      lifecycle: unknown
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.private_numbers
+    PycaRsaPublicNumbers:
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicNumbers
+      lifecycle: unknown
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey.public_numbers
+      - cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.public_numbers
+    PycaScrypt:
+      implies: scrypt
+      operation: key_derivation
+      symbols:
+      - cryptography.hazmat.primitives.kdf.scrypt.Scrypt
+    PycaSha1:
+      implies: sha-1
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.hashes.SHA1
+    PycaSha224:
+      implies: sha-224
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.hashes.SHA224
+    PycaSha256:
+      implies: sha-256
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.hashes.SHA256
+    PycaSha384:
+      implies: sha-384
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.hashes.SHA384
+    PycaSha512:
+      implies: sha-512
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.hashes.SHA512
+    PycaX509Sign:
+      operation: sign
+      params:
+      - index: 0
+        keyword: private_key
+        meaning: key
+      - index: 1
+        keyword: algorithm
+        meaning: hash
+      symbols:
+      - cryptography.x509.CertificateSigningRequestBuilder.sign
+    RsaDecrypt:
+      operation: decrypt
+      params:
+      - index: 0
+        keyword: ciphertext
+        meaning: data_in
+      - index: 1
+        keyword: padding
+        meaning: padding
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.decrypt
+      when_arg:
+      - arg_type_in:
+        - cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15
+        index: 1
+        keyword: padding
+        then:
+          implies: rsaes-pkcs1-v1-5?padding=pkcs1v15
+          operation: decrypt
+      - arg_type_in:
+        - cryptography.hazmat.primitives.asymmetric.padding.OAEP
+        index: 1
+        keyword: padding
+        then:
+          implies: rsaes-oaep?padding=oaep
+          operation: decrypt
+    RsaEncrypt:
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: plaintext
+        meaning: data_in
+      - index: 1
+        keyword: padding
+        meaning: padding
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey.encrypt
+      when_arg:
+      - arg_type_in:
+        - cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15
+        index: 1
+        keyword: padding
+        then:
+          implies: rsaes-pkcs1-v1-5?padding=pkcs1v15
+          operation: encrypt
+      - arg_type_in:
+        - cryptography.hazmat.primitives.asymmetric.padding.OAEP
+        index: 1
+        keyword: padding
+        then:
+          implies: rsaes-oaep?padding=oaep
+          operation: encrypt
+    RsaGenerateKey:
+      implies: rsa
+      operation: key_generation
+      params:
+      - index: 0
+        keyword: public_exponent
+        meaning: public_exponent
+      - index: 1
+        keyword: key_size
+        meaning: key_size
+      - index: 2
+        keyword: backend
+        kind: provider_object
+        optional: true
+        meaning: provider
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key
+      - rust_openssl.rsa.generate_private_key
+      - cryptography.hazmat.bindings._rust.openssl.rsa.generate_private_key
+    RsaPaddingOaep:
+      implies: rsaes-oaep?padding=oaep
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.padding.OAEP
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.padding.OAEP
+    RsaPaddingPkcs1v15:
+      implies: rsa?padding=pkcs1v15
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15
+    RsaPaddingPss:
+      implies: rsassa-pss?padding=pss
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.padding.PSS
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.padding.PSS
+    RsaPrivateNumbersDescriptor:
+      params:
+      - index: 6
+        keyword: public_numbers
+        kind: descriptor_object
+        optional: true
+        meaning: algorithm_params
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateNumbers
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateNumbers
+    RsaPrivateNumbersKeyLoad:
+      implies: rsa
+      operation: key_load
+      params:
+      - index: 0
+        keyword: backend
+        kind: provider_object
+        optional: true
+        meaning: provider
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateNumbers.private_key
+    RsaPublicKeyFromPrivate:
+      implies: rsa
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.public_key
+    RsaPublicNumbersDescriptor:
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicNumbers
+      lifecycle: parameter_descriptor
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicNumbers
+    RsaPublicNumbersKeyLoad:
+      implies: rsa
+      operation: key_load
+      params:
+      - index: 0
+        keyword: backend
+        kind: provider_object
+        optional: true
+        meaning: provider
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicNumbers.public_key
+    RsaSign:
+      operation: sign
+      params:
+      - index: 0
+        keyword: data
+        meaning: data_in
+      - index: 1
+        keyword: padding
+        meaning: padding
+      - index: 2
+        keyword: algorithm
+        meaning: hash
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.sign
+      when_arg:
+      - arg_type_in:
+        - cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15
+        index: 1
+        keyword: padding
+        then:
+          implies: rsassa-pkcs1-v1-5?padding=pkcs1v15
+          operation: sign
+      - arg_type_in:
+        - cryptography.hazmat.primitives.asymmetric.padding.PSS
+        index: 1
+        keyword: padding
+        then:
+          implies: rsassa-pss?padding=pss
+          operation: sign
+    RsaUntypedSign:
+      implies: rsa
+      operation: sign
+      params:
+      - index: 0
+        keyword: data
+        meaning: data_in
+      - index: 1
+        keyword: padding
+        meaning: padding
+      - index: 2
+        keyword: algorithm
+        meaning: hash
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.UntypedRsaKey.sign
+      when_arg:
+      - arg_type_in:
+        - cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15
+        index: 1
+        keyword: padding
+        then:
+          implies: rsassa-pkcs1-v1-5?padding=pkcs1v15
+          operation: sign
+    RsaUntypedVerify:
+      implies: rsa
+      operation: verify
+      params:
+      - index: 0
+        keyword: signature
+        meaning: signature
+      - index: 1
+        keyword: data
+        meaning: data_in
+      - index: 2
+        keyword: padding
+        meaning: padding
+      - index: 3
+        keyword: algorithm
+        meaning: hash
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.UntypedRsaKey.verify
+      when_arg:
+      - arg_type_in:
+        - cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15
+        index: 2
+        keyword: padding
+        then:
+          implies: rsassa-pkcs1-v1-5?padding=pkcs1v15
+          operation: verify
+    RsaVerify:
+      operation: verify
+      params:
+      - index: 0
+        keyword: signature
+        meaning: signature
+      - index: 1
+        keyword: data
+        meaning: data_in
+      - index: 2
+        keyword: padding
+        meaning: padding
+      - index: 3
+        keyword: algorithm
+        meaning: hash
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey.verify
+      when_arg:
+      - arg_type_in:
+        - cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15
+        index: 2
+        keyword: padding
+        then:
+          implies: rsassa-pkcs1-v1-5?padding=pkcs1v15
+          operation: verify
+      - arg_type_in:
+        - cryptography.hazmat.primitives.asymmetric.padding.PSS
+        index: 2
+        keyword: padding
+        then:
+          implies: rsassa-pss?padding=pss
+          operation: verify
+    StreamingCipherDecryptor:
+      operation: decrypt
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.StreamingCipherDecryptor.decrypt
+      - cryptography.hazmat.primitives.ciphers.StreamingCipherDecryptor.update
+      - cryptography.hazmat.primitives.ciphers.StreamingCipherDecryptor.update_into
+    StreamingCipherEncryptor:
+      operation: encrypt
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.StreamingCipherEncryptor.encrypt
+      - cryptography.hazmat.primitives.ciphers.StreamingCipherEncryptor.update
+      - cryptography.hazmat.primitives.ciphers.StreamingCipherEncryptor.update_into
+    TripleDES:
+      implies: 3des
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      symbols:
+      - cryptography.hazmat.primitives.ciphers.algorithms.TripleDES
+      - cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES
+    X25519GenerateKey:
+      implies: x25519
+      operation: key_generation
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.generate
+    X25519KeyAgreement:
+      implies: x25519
+      operation: key_agreement
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.exchange
+    X25519PrivateKeyLoad:
+      implies: x25519
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.from_private_bytes
+    X25519PublicKeyFromPrivate:
+      implies: x25519
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.public_key
+    X25519PublicKeyLoad:
+      implies: x25519
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey.from_public_bytes
+    X448GenerateKey:
+      implies: x448
+      operation: key_generation
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.generate
+    X448KeyAgreement:
+      implies: x448
+      operation: key_agreement
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.exchange
+    X448PrivateKeyLoad:
+      implies: x448
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.from_private_bytes
+    X448PublicKeyFromPrivate:
+      implies: x448
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.public_key
+    X448PublicKeyLoad:
+      implies: x448
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey.from_public_bytes
+    X509RandomSerialNumber:
+      implies: csprng
+      operation: random
+      symbols:
+      - cryptography.x509.random_serial_number
+  tests:
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_algs.py
+    span: L159-L159
+    symbol: cryptography.hazmat.primitives.ciphers.algorithms.AES
+    expected_operation: encrypt
+    expected_algorithm: aes
+    source_sha256: sha256:d51af8f2a134b13c5d1887e3ae18f9c2d1a9215c7951c364102db3cc13c1c079
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/bench/test_aead.py
+    span: L45-L45
+    symbol: cryptography.hazmat.primitives.ciphers.aead.AESGCM
+    expected_operation: encrypt
+    expected_algorithm: aes?mode=gcm
+    source_sha256: sha256:1bc4d30ecae4ee7bda39ff20ca5493fd7cb77f9c5d1fbdf37cd21dba86a6d30e
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/drafts/_jwe_enc_cryptography.py
+    span: L34-L34
+    symbol: cryptography.hazmat.primitives.ciphers.aead.ChaCha20Poly1305
+    expected_operation: encrypt
+    expected_algorithm: chacha20-poly1305
+    source_sha256: sha256:2a1b56ae3e61006135cdfe6fdaefdadd2e07b89f59e80c832a2904a82c228bc1
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_chacha20.py
+    span: L43-L43
+    symbol: cryptography.hazmat.primitives.ciphers.algorithms.ChaCha20
+    expected_operation: encrypt
+    expected_algorithm: chacha20
+    source_sha256: sha256:4cfe838030ea9fd21b91840c1771680a706a6d5432a58babfe234dbbbb91402a
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/decrepit/test_3des.py
+    span: L39-L41
+    symbol: cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES
+    expected_operation: encrypt
+    expected_algorithm: 3des
+    source_sha256: sha256:3cc704f81d588587a3787196be5d6e93e392eef5ff08416d5059284e06d16e68
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_algs.py
+    span: L106-L106
+    symbol: cryptography.hazmat.primitives.keywrap.aes_key_wrap
+    expected_operation: key_wrap
+    expected_algorithm: aes
+    source_sha256: sha256:d51af8f2a134b13c5d1887e3ae18f9c2d1a9215c7951c364102db3cc13c1c079
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_keywrap.py
+    span: L95-L97
+    symbol: cryptography.hazmat.primitives.keywrap.aes_key_wrap_with_padding
+    expected_operation: key_wrap
+    expected_algorithm: aes
+    source_sha256: sha256:e7a2d13a655d18b7f674880d7c3841f82c625e06e08a001298aedc7019f3ee1e
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_algs.py
+    span: L119-L119
+    symbol: cryptography.hazmat.primitives.keywrap.aes_key_unwrap
+    expected_operation: key_unwrap
+    expected_algorithm: aes
+    source_sha256: sha256:d51af8f2a134b13c5d1887e3ae18f9c2d1a9215c7951c364102db3cc13c1c079
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_keywrap.py
+    span: L125-L127
+    symbol: cryptography.hazmat.primitives.keywrap.aes_key_unwrap_with_padding
+    expected_operation: key_unwrap
+    expected_algorithm: aes
+    source_sha256: sha256:e7a2d13a655d18b7f674880d7c3841f82c625e06e08a001298aedc7019f3ee1e
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/rsa_key.py
+    span: L95-L99
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key
+    expected_operation: key_generation
+    expected_algorithm: rsa
+    source_sha256: sha256:3e65f6596777acb9b08a1a8684960f5ba0b9d1a12662085f6ec64a3ceff86d15
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/ec_key.py
+    span: L102-L105
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.generate_private_key
+    expected_operation: key_generation
+    expected_algorithm: ec
+    source_sha256: sha256:208a433bd84acc31a139df02c70c47d3c88effa8fbb11f3a709066eb0374485c
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: tests/jose/test_jwt.py
+    span: L61-L61
+    symbol: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.generate
+    expected_operation: key_generation
+    expected_algorithm: ed25519
+    source_sha256: sha256:4ea23724eae366a699897971acbf2ae66c9fb6338d33a69f94d42f55746bfa01
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ed448.py
+    span: L47-L47
+    symbol: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.generate
+    expected_operation: key_generation
+    expected_algorithm: ed448
+    source_sha256: sha256:bf4cee9b77ff6d364231137892da6ced8a95bc9b7d04ae7f003eec6f594eea66
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/kex_curve25519.py
+    span: L30-L30
+    symbol: cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.generate
+    expected_operation: key_generation
+    expected_algorithm: x25519
+    source_sha256: sha256:be81050ecff392011d58ea836a453ee432d83b7aa8b56717622a8e0943f8183a
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_serialization.py
+    span: L1726-L1726
+    symbol: cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.generate
+    expected_operation: key_generation
+    expected_algorithm: x448
+    source_sha256: sha256:e7e547de5f023ec17fb9553fe2aad1bdf5bd021a90f13b7132176767fa93b317
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_dsa.py
+    span: L113-L113
+    symbol: cryptography.hazmat.primitives.asymmetric.dsa.generate_private_key
+    expected_operation: key_generation
+    expected_algorithm: dsa
+    source_sha256: sha256:dc1cf6b39fa31a5fedb3dfe740618447d1df53bf05667a1165713e9fca184959
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_dh.py
+    span: L277-L277
+    symbol: cryptography.hazmat.primitives.asymmetric.dh.generate_parameters
+    expected_operation: key_generation
+    expected_algorithm: dh
+    source_sha256: sha256:c51a393e69bf626af1d75975c4d561e2df6185e3d6d64fa19af8ac946ae8121a
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/x509/test_x509_crlbuilder.py
+    span: L871-L871
+    symbol: cryptography.hazmat.primitives.hashes.MD5
+    expected_operation: unknown
+    expected_algorithm: md5
+    source_sha256: sha256:64c95def63414f33a40ce559dbe4f377f4c7d6a48429425e13d2ac048f92dda3
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_pbkdf2hmac.py
+    span: L20-L20
+    symbol: cryptography.hazmat.primitives.hashes.SHA1
+    expected_operation: unknown
+    expected_algorithm: sha-1
+    source_sha256: sha256:06ba79ee10c318ba385d8577fb322022b70c773984fcd13db052ee5c35373c22
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_dsa.py
+    span: L534-L534
+    symbol: cryptography.hazmat.primitives.hashes.SHA224
+    expected_operation: unknown
+    expected_algorithm: sha-224
+    source_sha256: sha256:dc1cf6b39fa31a5fedb3dfe740618447d1df53bf05667a1165713e9fca184959
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/drafts/_jwe_algorithms.py
+    span: L75-L75
+    symbol: cryptography.hazmat.primitives.hashes.SHA256
+    expected_operation: unknown
+    expected_algorithm: sha-256
+    source_sha256: sha256:0f921ab3a129f033c683c7fee946a111d7ae89b2194dff8fdd363b1ed56a026d
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_rsa.py
+    span: L1412-L1412
+    symbol: cryptography.hazmat.primitives.hashes.SHA384
+    expected_operation: unknown
+    expected_algorithm: sha-384
+    source_sha256: sha256:b776c23e1727f81ac2af5c33d8c909e6b380eeb620979c6e452d72a129f2a991
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_rsa.py
+    span: L813-L813
+    symbol: cryptography.hazmat.primitives.hashes.SHA512
+    expected_operation: unknown
+    expected_algorithm: sha-512
+    source_sha256: sha256:b776c23e1727f81ac2af5c33d8c909e6b380eeb620979c6e452d72a129f2a991
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: src/cryptography/hazmat/primitives/twofactor/hotp.py
+    span: L83-L83
+    symbol: cryptography.hazmat.primitives.hmac.HMAC
+    expected_operation: mac
+    expected_algorithm: hmac
+    source_sha256: sha256:8af668e41adc08658bb2aaa5e27655d175c28f218f8bf8877c3165b4694e2709
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: src/cryptography/hazmat/primitives/twofactor/hotp.py
+    span: L90-L90
+    symbol: cryptography.hazmat.primitives.hmac.HMAC.finalize
+    expected_operation: mac
+    expected_algorithm: hmac
+    source_sha256: sha256:8af668e41adc08658bb2aaa5e27655d175c28f218f8bf8877c3165b4694e2709
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: src/cryptography/hazmat/primitives/twofactor/hotp.py
+    span: L86-L86
+    symbol: cryptography.hazmat.primitives.hmac.HMAC.update
+    expected_operation: unknown
+    source_sha256: sha256:8af668e41adc08658bb2aaa5e27655d175c28f218f8bf8877c3165b4694e2709
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_hmac.py
+    span: L61-L61
+    symbol: cryptography.hazmat.primitives.hmac.HMAC.verify
+    expected_operation: mac_verify
+    expected_algorithm: hmac
+    source_sha256: sha256:032f81d42aced520f58fe24da84b97589dbc5784b1720e5926337f725aaf4787
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/fixtures_ec.py
+    span: L88-L88
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.SECP224R1
+    expected_operation: unknown
+    source_sha256: sha256:43e3e7869a69b054b723ec59280e56b120e4d3ca97b2bc1e20e5c610ea17ec6e
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: tests/jose/test_jwt.py
+    span: L84-L84
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.SECP256R1
+    expected_operation: unknown
+    source_sha256: sha256:4ea23724eae366a699897971acbf2ae66c9fb6338d33a69f94d42f55746bfa01
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/kex_ecdh_nist.py
+    span: L145-L145
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.SECP384R1
+    expected_operation: unknown
+    source_sha256: sha256:45b1cfc2ff06bb9891f4bc0c7fe374c948d711081128a04b6804f775a72fe384
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/kex_ecdh_nist.py
+    span: L151-L151
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.SECP521R1
+    expected_operation: unknown
+    source_sha256: sha256:45b1cfc2ff06bb9891f4bc0c7fe374c948d711081128a04b6804f775a72fe384
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jws_algs.py
+    span: L134-L134
+    symbol: cryptography.hazmat.primitives.asymmetric.utils.decode_dss_signature
+    expected_operation: unknown
+    source_sha256: sha256:036d4200891edb0bd002a4e5d2865d91963981bca10c75d31d16257c8deebbdb
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_encs.py
+    span: L60-L60
+    symbol: cryptography.hazmat.primitives.padding.PKCS7
+    expected_operation: unknown
+    source_sha256: sha256:e678385cdeb0518eac4f139bdc9a87d5001e0d2609a534073b90b3a6533225eb
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_encs.py
+    span: L61-L61
+    symbol: cryptography.hazmat.primitives.padding.PaddingContext.finalize
+    expected_operation: unknown
+    source_sha256: sha256:e678385cdeb0518eac4f139bdc9a87d5001e0d2609a534073b90b3a6533225eb
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/kex_curve25519.py
+    span: L38-L38
+    symbol: cryptography.hazmat.primitives.constant_time.bytes_eq
+    expected_operation: unknown
+    source_sha256: sha256:be81050ecff392011d58ea836a453ee432d83b7aa8b56717622a8e0943f8183a
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7517/asymmetric_key.py
+    span: L135-L135
+    symbol: cryptography.hazmat.primitives.serialization.NoEncryption
+    expected_operation: unknown
+    source_sha256: sha256:36808f066f2b8e85b52e89f2b7e2cfe38fd3667c1c791bfa0ca1e845be030d1c
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7517/asymmetric_key.py
+    span: L137-L137
+    symbol: cryptography.hazmat.primitives.serialization.BestAvailableEncryption
+    expected_operation: unknown
+    source_sha256: sha256:36808f066f2b8e85b52e89f2b7e2cfe38fd3667c1c791bfa0ca1e845be030d1c
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/drafts/_jwe_algorithms.py
+    span: L78-L78
+    symbol: cryptography.hazmat.backends.default_backend
+    expected_operation: unknown
+    source_sha256: sha256:0f921ab3a129f033c683c7fee946a111d7ae89b2194dff8fdd363b1ed56a026d
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_pbkdf2hmac.py
+    span: L20-L20
+    symbol: cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC
+    expected_operation: key_derivation
+    expected_algorithm: pbkdf2
+    source_sha256: sha256:06ba79ee10c318ba385d8577fb322022b70c773984fcd13db052ee5c35373c22
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/bench/test_hkdf.py
+    span: L11-L16
+    symbol: cryptography.hazmat.primitives.kdf.hkdf.HKDF
+    expected_operation: key_derivation
+    expected_algorithm: hkdf
+    source_sha256: sha256:e8713a417c03edb2d95c1d9aa79b328d43af7ba7373875a5ce80e16500ce5bbb
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_scrypt.py
+    span: L60-L60
+    symbol: cryptography.hazmat.primitives.kdf.scrypt.Scrypt
+    expected_operation: key_derivation
+    expected_algorithm: scrypt
+    source_sha256: sha256:75374241a95de44094254f0fffaf73c39ac466d5a22e2424298be42ed32f1ac1
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/drafts/_jwe_algorithms.py
+    span: L74-L79
+    symbol: cryptography.hazmat.primitives.kdf.concatkdf.ConcatKDFHash
+    expected_operation: key_derivation
+    source_sha256: sha256:0f921ab3a129f033c683c7fee946a111d7ae89b2194dff8fdd363b1ed56a026d
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7517/_cryptography_key.py
+    span: L20-L20
+    symbol: cryptography.hazmat.primitives.serialization.load_pem_private_key
+    expected_operation: key_load
+    source_sha256: sha256:6e9fb69222a9cca74e592bb331308c86cc9976f74452bbfd9d857234196aab2b
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/ecdsakey.py
+    span: L285-L287
+    symbol: cryptography.hazmat.primitives.serialization.load_der_private_key
+    expected_operation: key_load
+    source_sha256: sha256:f0b0dca3cf1db9b52cd89670c6ab1ed3811c35684aac9cde3864ec9bc1f465ba
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/pkey.py
+    span: L195-L197
+    symbol: cryptography.hazmat.primitives.serialization.load_ssh_private_key
+    expected_operation: key_load
+    source_sha256: sha256:e4fab624de858065ce25a8f85337c44cd84a8af3c2149775b11159eda7736df7
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7517/_cryptography_key.py
+    span: L17-L17
+    symbol: cryptography.hazmat.primitives.serialization.load_pem_public_key
+    expected_operation: key_load
+    source_sha256: sha256:6e9fb69222a9cca74e592bb331308c86cc9976f74452bbfd9d857234196aab2b
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: src/OpenSSL/crypto.py
+    span: L271-L271
+    symbol: cryptography.hazmat.primitives.serialization.load_der_public_key
+    expected_operation: key_load
+    source_sha256: sha256:b6ec2c6176e5d7acaa8907bad05552522211da9dd4b8b100cf092f3c3d626180
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7517/_cryptography_key.py
+    span: L14-L14
+    symbol: cryptography.hazmat.primitives.serialization.load_ssh_public_key
+    expected_operation: key_load
+    source_sha256: sha256:6e9fb69222a9cca74e592bb331308c86cc9976f74452bbfd9d857234196aab2b
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7517/_cryptography_key.py
+    span: L29-L29
+    symbol: cryptography.x509.load_pem_x509_certificate
+    expected_operation: unknown
+    source_sha256: sha256:6e9fb69222a9cca74e592bb331308c86cc9976f74452bbfd9d857234196aab2b
+  - repo: https://github.com/certbot/certbot
+    commit: a7b4a547468a83f7c928ae3ef1effc650bc74f54
+    path: certbot/src/certbot/crypto_util.py
+    span: L455-L455
+    symbol: cryptography.x509.load_der_x509_certificate
+    expected_operation: unknown
+    source_sha256: sha256:110fe5abc8439897832d2fefb075a034eb0028ebcecf98065c86ad271b7449d6
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: src/cryptography/hazmat/primitives/serialization/ssh.py
+    span: L548-L550
+    symbol: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey.from_public_bytes
+    expected_operation: key_load
+    expected_algorithm: ed25519
+    source_sha256: sha256:b01d1b8c833108619e39c1714eb178ad159d65a463f7d95c89dd36b8b5f9f9fd
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: src/cryptography/hazmat/primitives/serialization/ssh.py
+    span: L564-L564
+    symbol: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.from_private_bytes
+    expected_operation: key_load
+    expected_algorithm: ed25519
+    source_sha256: sha256:b01d1b8c833108619e39c1714eb178ad159d65a463f7d95c89dd36b8b5f9f9fd
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: jwt/algorithms.py
+    span: L854-L854
+    symbol: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey.from_public_bytes
+    expected_operation: key_load
+    expected_algorithm: ed448
+    source_sha256: sha256:e4c2d0d962211cf88dfbeebb69f2e4e325ce2ec61fc763a235e2d5391653dc6f
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: jwt/algorithms.py
+    span: L858-L858
+    symbol: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.from_private_bytes
+    expected_operation: key_load
+    expected_algorithm: ed448
+    source_sha256: sha256:e4c2d0d962211cf88dfbeebb69f2e4e325ce2ec61fc763a235e2d5391653dc6f
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/kex_curve25519.py
+    span: L71-L71
+    symbol: cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey.from_public_bytes
+    expected_operation: key_load
+    expected_algorithm: x25519
+    source_sha256: sha256:be81050ecff392011d58ea836a453ee432d83b7aa8b56717622a8e0943f8183a
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_hpke.py
+    span: L39-L39
+    symbol: cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.from_private_bytes
+    expected_operation: key_load
+    expected_algorithm: x25519
+    source_sha256: sha256:c13d02ea29184fd649ecb45caf7dfdc60d160f5fd558a06e01e8bdf7eed25314
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_x448.py
+    span: L61-L61
+    symbol: cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey.from_public_bytes
+    expected_operation: key_load
+    expected_algorithm: x448
+    source_sha256: sha256:687832dad5ee5dfef15560b672c867e57e3e207ebc46b326aa5ed75787983910
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_x448.py
+    span: L60-L60
+    symbol: cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.from_private_bytes
+    expected_operation: key_load
+    expected_algorithm: x448
+    source_sha256: sha256:687832dad5ee5dfef15560b672c867e57e3e207ebc46b326aa5ed75787983910
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/rsa_key.py
+    span: L54-L56
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicNumbers
+    expected_operation: unknown
+    source_sha256: sha256:3e65f6596777acb9b08a1a8684960f5ba0b9d1a12662085f6ec64a3ceff86d15
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/rsa_key.py
+    span: L59-L67
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateNumbers
+    expected_operation: unknown
+    source_sha256: sha256:3e65f6596777acb9b08a1a8684960f5ba0b9d1a12662085f6ec64a3ceff86d15
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/rsa_key.py
+    span: L87-L87
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicNumbers.public_key
+    expected_operation: key_load
+    expected_algorithm: rsa
+    source_sha256: sha256:3e65f6596777acb9b08a1a8684960f5ba0b9d1a12662085f6ec64a3ceff86d15
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/rsa_key.py
+    span: L81-L81
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateNumbers.private_key
+    expected_operation: key_load
+    expected_algorithm: rsa
+    source_sha256: sha256:3e65f6596777acb9b08a1a8684960f5ba0b9d1a12662085f6ec64a3ceff86d15
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/ec_key.py
+    span: L62-L66
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicNumbers
+    expected_operation: unknown
+    source_sha256: sha256:208a433bd84acc31a139df02c70c47d3c88effa8fbb11f3a709066eb0374485c
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/ec_key.py
+    span: L67-L69
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateNumbers
+    expected_operation: unknown
+    source_sha256: sha256:208a433bd84acc31a139df02c70c47d3c88effa8fbb11f3a709066eb0374485c
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/ecdsakey.py
+    span: L167-L169
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey.from_encoded_point
+    expected_operation: key_load
+    expected_algorithm: ec
+    source_sha256: sha256:f0b0dca3cf1db9b52cd89670c6ab1ed3811c35684aac9cde3864ec9bc1f465ba
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/ecdsakey.py
+    span: L305-L307
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.derive_private_key
+    expected_operation: key_load
+    expected_algorithm: ec
+    source_sha256: sha256:f0b0dca3cf1db9b52cd89670c6ab1ed3811c35684aac9cde3864ec9bc1f465ba
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/ec_key.py
+    span: L79-L79
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicNumbers.public_key
+    expected_operation: key_load
+    expected_algorithm: ec
+    source_sha256: sha256:208a433bd84acc31a139df02c70c47d3c88effa8fbb11f3a709066eb0374485c
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/ec_key.py
+    span: L70-L70
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateNumbers.private_key
+    expected_operation: key_load
+    expected_algorithm: ec
+    source_sha256: sha256:208a433bd84acc31a139df02c70c47d3c88effa8fbb11f3a709066eb0374485c
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/wycheproof/test_mlkem.py
+    span: L68-L68
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PublicKey.from_public_bytes
+    expected_operation: key_load
+    source_sha256: sha256:b48f27a77c6136d911487fb9b5c5f13548c12bda1e5a584f22956b72c3227bdb
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_hpke.py
+    span: L38-L38
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey.from_seed_bytes
+    expected_operation: key_load
+    source_sha256: sha256:c13d02ea29184fd649ecb45caf7dfdc60d160f5fd558a06e01e8bdf7eed25314
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_hpke.py
+    span: L178-L178
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey.generate
+    expected_operation: key_generation
+    source_sha256: sha256:c13d02ea29184fd649ecb45caf7dfdc60d160f5fd558a06e01e8bdf7eed25314
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/wycheproof/test_mlkem.py
+    span: L77-L77
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PublicKey.encapsulate
+    expected_operation: encapsulate
+    source_sha256: sha256:b48f27a77c6136d911487fb9b5c5f13548c12bda1e5a584f22956b72c3227bdb
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_mlkem.py
+    span: L228-L228
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey.decapsulate
+    expected_operation: decapsulate
+    source_sha256: sha256:e2ca7ad49bdbcdad846ae1bc7e85cab4a1e7b3d77fddca1cb8721dfca8398324
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/wycheproof/test_mlkem.py
+    span: L136-L136
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PublicKey.from_public_bytes
+    expected_operation: key_load
+    source_sha256: sha256:b48f27a77c6136d911487fb9b5c5f13548c12bda1e5a584f22956b72c3227bdb
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_hpke.py
+    span: L49-L49
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PrivateKey.from_seed_bytes
+    expected_operation: key_load
+    source_sha256: sha256:c13d02ea29184fd649ecb45caf7dfdc60d160f5fd558a06e01e8bdf7eed25314
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_hpke.py
+    span: L180-L180
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PrivateKey.generate
+    expected_operation: key_generation
+    source_sha256: sha256:c13d02ea29184fd649ecb45caf7dfdc60d160f5fd558a06e01e8bdf7eed25314
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/wycheproof/test_mlkem.py
+    span: L145-L145
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PublicKey.encapsulate
+    expected_operation: encapsulate
+    source_sha256: sha256:b48f27a77c6136d911487fb9b5c5f13548c12bda1e5a584f22956b72c3227bdb
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_mlkem.py
+    span: L258-L258
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PrivateKey.decapsulate
+    expected_operation: decapsulate
+    source_sha256: sha256:e2ca7ad49bdbcdad846ae1bc7e85cab4a1e7b3d77fddca1cb8721dfca8398324
+  - repo: https://github.com/certbot/certbot
+    commit: a7b4a547468a83f7c928ae3ef1effc650bc74f54
+    path: acme/src/acme/crypto_util.py
+    span: L263-L263
+    symbol: cryptography.x509.random_serial_number
+    expected_operation: random
+    expected_algorithm: csprng
+    source_sha256: sha256:bc58571975cfe662f72cfff426f3f0e44f51857a2a75906ff8fda33c4cfd3408
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: src/cryptography/hazmat/primitives/serialization/ssh.py
+    span: L565-L565
+    symbol: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.public_key
+    expected_operation: key_load
+    source_sha256: sha256:b01d1b8c833108619e39c1714eb178ad159d65a463f7d95c89dd36b8b5f9f9fd
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ed448.py
+    span: L73-L73
+    symbol: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.public_key
+    expected_operation: key_load
+    source_sha256: sha256:bf4cee9b77ff6d364231137892da6ced8a95bc9b7d04ae7f003eec6f594eea66
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_rsa.py
+    span: L188-L188
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.public_key
+    expected_operation: key_load
+    source_sha256: sha256:b776c23e1727f81ac2af5c33d8c909e6b380eeb620979c6e452d72a129f2a991
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/ec_key.py
+    span: L107-L107
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.public_key
+    expected_operation: key_load
+    source_sha256: sha256:208a433bd84acc31a139df02c70c47d3c88effa8fbb11f3a709066eb0374485c
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_x25519.py
+    span: L161-L161
+    symbol: cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.public_key
+    expected_operation: key_load
+    source_sha256: sha256:c8ead065de49c7baa7258d540d9326fa11298118fe4f419034efa33d2bd59a70
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_x448.py
+    span: L125-L125
+    symbol: cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.public_key
+    expected_operation: key_load
+    source_sha256: sha256:687832dad5ee5dfef15560b672c867e57e3e207ebc46b326aa5ed75787983910
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_hpke.py
+    span: L475-L475
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey.public_key
+    expected_operation: key_load
+    source_sha256: sha256:c13d02ea29184fd649ecb45caf7dfdc60d160f5fd558a06e01e8bdf7eed25314
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_hpke.py
+    span: L526-L526
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PrivateKey.public_key
+    expected_operation: key_load
+    source_sha256: sha256:c13d02ea29184fd649ecb45caf7dfdc60d160f5fd558a06e01e8bdf7eed25314
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_dsa.py
+    span: L401-L401
+    symbol: cryptography.hazmat.primitives.asymmetric.types.PrivateKeyTypes.public_key
+    expected_operation: key_load
+    source_sha256: sha256:dc1cf6b39fa31a5fedb3dfe740618447d1df53bf05667a1165713e9fca184959
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/ecdsakey.py
+    span: L269-L269
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.public_key
+    expected_operation: key_load
+    expected_algorithm: ec
+    source_sha256: sha256:f0b0dca3cf1db9b52cd89670c6ab1ed3811c35684aac9cde3864ec9bc1f465ba
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/kex_curve25519.py
+    span: L53-L53
+    symbol: cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.public_key
+    expected_operation: key_load
+    expected_algorithm: x25519
+    source_sha256: sha256:be81050ecff392011d58ea836a453ee432d83b7aa8b56717622a8e0943f8183a
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/kex_mlkem.py
+    span: L90-L90
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey.public_key
+    expected_operation: key_load
+    expected_algorithm: ml-kem
+    source_sha256: sha256:bcd7ecb7ed992074b0926c54cb51d96b0c7b8ab0ee40ea764ed4cb47a3390414
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/rsakey.py
+    span: L160-L160
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.public_key
+    expected_operation: key_load
+    expected_algorithm: rsa
+    source_sha256: sha256:08cda84e3d26a4219644fbdfbfbe1a81baad4747e51e93746b30b05fb6aa982b
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_x25519.py
+    span: L169-L171
+    symbol: cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey.public_bytes
+    expected_operation: unknown
+    source_sha256: sha256:c8ead065de49c7baa7258d540d9326fa11298118fe4f419034efa33d2bd59a70
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_x448.py
+    span: L133-L135
+    symbol: cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey.public_bytes
+    expected_operation: unknown
+    source_sha256: sha256:687832dad5ee5dfef15560b672c867e57e3e207ebc46b326aa5ed75787983910
+  - repo: https://github.com/Azure/azure-sdk-for-python
+    commit: 6cea2c95b7d7fddac85781f69ad73d05d4649699
+    path: sdk/keyvault/azure-keyvault-keys/tests/test_crypto_client.py
+    span: L1127-L1127
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey.public_bytes
+    expected_operation: unknown
+    source_sha256: sha256:4f4f28146ff1bff3efa46e18072fd992fb86017a6044dc598301055f861a12a8
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: src/cryptography/hazmat/primitives/serialization/ssh.py
+    span: L496-L498
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey.public_bytes
+    expected_operation: unknown
+    source_sha256: sha256:b01d1b8c833108619e39c1714eb178ad159d65a463f7d95c89dd36b8b5f9f9fd
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: src/cryptography/hazmat/primitives/serialization/ssh.py
+    span: L565-L567
+    symbol: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey.public_bytes
+    expected_operation: unknown
+    source_sha256: sha256:b01d1b8c833108619e39c1714eb178ad159d65a463f7d95c89dd36b8b5f9f9fd
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ed448.py
+    span: L75-L77
+    symbol: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey.public_bytes
+    expected_operation: unknown
+    source_sha256: sha256:bf4cee9b77ff6d364231137892da6ced8a95bc9b7d04ae7f003eec6f594eea66
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_x25519.py
+    span: L166-L166
+    symbol: cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey.public_bytes_raw
+    expected_operation: unknown
+    source_sha256: sha256:c8ead065de49c7baa7258d540d9326fa11298118fe4f419034efa33d2bd59a70
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_x448.py
+    span: L130-L130
+    symbol: cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey.public_bytes_raw
+    expected_operation: unknown
+    source_sha256: sha256:687832dad5ee5dfef15560b672c867e57e3e207ebc46b326aa5ed75787983910
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ed25519.py
+    span: L90-L90
+    symbol: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey.public_bytes_raw
+    expected_operation: unknown
+    source_sha256: sha256:d85a6f9838b89b0c69c67c5c505e14aca61670d973463448002b53916c444f3c
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ed448.py
+    span: L128-L128
+    symbol: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey.public_bytes_raw
+    expected_operation: unknown
+    source_sha256: sha256:bf4cee9b77ff6d364231137892da6ced8a95bc9b7d04ae7f003eec6f594eea66
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_mlkem.py
+    span: L223-L223
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PublicKey.public_bytes_raw
+    expected_operation: unknown
+    source_sha256: sha256:e2ca7ad49bdbcdad846ae1bc7e85cab4a1e7b3d77fddca1cb8721dfca8398324
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_mlkem.py
+    span: L253-L253
+    symbol: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PublicKey.public_bytes_raw
+    expected_operation: unknown
+    source_sha256: sha256:e2ca7ad49bdbcdad846ae1bc7e85cab4a1e7b3d77fddca1cb8721dfca8398324
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_rsa.py
+    span: L189-L189
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey.public_numbers
+    expected_operation: unknown
+    source_sha256: sha256:b776c23e1727f81ac2af5c33d8c909e6b380eeb620979c6e452d72a129f2a991
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_rsa.py
+    span: L187-L187
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.private_numbers
+    expected_operation: unknown
+    source_sha256: sha256:b776c23e1727f81ac2af5c33d8c909e6b380eeb620979c6e452d72a129f2a991
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ec.py
+    span: L1431-L1431
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey.public_numbers
+    expected_operation: unknown
+    source_sha256: sha256:8abafc381bea56d19ad78ef21c50bbf29fe517d0bbc79e3ed5e75473988b6d7b
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ec.py
+    span: L119-L119
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.private_numbers
+    expected_operation: unknown
+    source_sha256: sha256:8abafc381bea56d19ad78ef21c50bbf29fe517d0bbc79e3ed5e75473988b6d7b
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_x448.py
+    span: L116-L120
+    symbol: cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.private_bytes
+    expected_operation: unknown
+    source_sha256: sha256:687832dad5ee5dfef15560b672c867e57e3e207ebc46b326aa5ed75787983910
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ed25519.py
+    span: L249-L249
+    symbol: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.private_bytes
+    expected_operation: unknown
+    source_sha256: sha256:d85a6f9838b89b0c69c67c5c505e14aca61670d973463448002b53916c444f3c
+  - repo: https://github.com/urllib3/urllib3
+    commit: d9f9b0ad5b99247e06aa9a50b7a5747aa5c2e35d
+    path: dummyserver/socketserver.py
+    span: L185-L189
+    symbol: cryptography.hazmat.primitives.asymmetric.types.PrivateKeyTypes.private_bytes
+    expected_operation: unknown
+    source_sha256: sha256:8cfadfa59ea898bcca9f8891683392edaaa6661ec9defa78a62612c58cb30d0b
+  - repo: https://github.com/certbot/certbot
+    commit: a7b4a547468a83f7c928ae3ef1effc650bc74f54
+    path: acme/examples/http01_example.py
+    span: L73-L75
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.private_bytes
+    expected_operation: unknown
+    source_sha256: sha256:2665ee2df868dfcc15a1b637304e7350bea21d7512f5728566811c6d2e757750
+  - repo: https://github.com/certbot/certbot
+    commit: a7b4a547468a83f7c928ae3ef1effc650bc74f54
+    path: certbot/src/certbot/crypto_util.py
+    span: L286-L290
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.private_bytes
+    expected_operation: unknown
+    source_sha256: sha256:110fe5abc8439897832d2fefb075a034eb0028ebcecf98065c86ad271b7449d6
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ed448.py
+    span: L114-L118
+    symbol: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.private_bytes
+    expected_operation: unknown
+    source_sha256: sha256:bf4cee9b77ff6d364231137892da6ced8a95bc9b7d04ae7f003eec6f594eea66
+  - repo: https://github.com/certbot/certbot
+    commit: a7b4a547468a83f7c928ae3ef1effc650bc74f54
+    path: acme/src/acme/_internal/tests/crypto_util_test.py
+    span: L265-L269
+    symbol: cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.private_bytes
+    expected_operation: unknown
+    source_sha256: sha256:3487f68c561f1ca60c2a1731c481cb46d1e0ffb5c2d57a1f4199e77cf1fb8909
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_algs.py
+    span: L325-L325
+    symbol: cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15
+    expected_operation: unknown
+    source_sha256: sha256:d51af8f2a134b13c5d1887e3ae18f9c2d1a9215c7951c364102db3cc13c1c079
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jws_algs.py
+    span: L182-L184
+    symbol: cryptography.hazmat.primitives.asymmetric.padding.PSS
+    expected_operation: unknown
+    source_sha256: sha256:036d4200891edb0bd002a4e5d2865d91963981bca10c75d31d16257c8deebbdb
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_algs.py
+    span: L329-L329
+    symbol: cryptography.hazmat.primitives.asymmetric.padding.OAEP
+    expected_operation: unknown
+    source_sha256: sha256:d51af8f2a134b13c5d1887e3ae18f9c2d1a9215c7951c364102db3cc13c1c079
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jws_algs.py
+    span: L133-L133
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.ECDSA
+    expected_operation: unknown
+    source_sha256: sha256:036d4200891edb0bd002a4e5d2865d91963981bca10c75d31d16257c8deebbdb
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_encs.py
+    span: L63-L63
+    symbol: cryptography.hazmat.primitives.ciphers.modes.CBC
+    expected_operation: unknown
+    source_sha256: sha256:e678385cdeb0518eac4f139bdc9a87d5001e0d2609a534073b90b3a6533225eb
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_aes.py
+    span: L251-L251
+    symbol: cryptography.hazmat.primitives.ciphers.modes.CTR
+    expected_operation: unknown
+    source_sha256: sha256:19a826fa4761f71fb72009b751d5a3a998c6d21748912cf33c06fcd92abce067
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/decrepit/test_3des.py
+    span: L178-L178
+    symbol: cryptography.hazmat.primitives.ciphers.modes.ECB
+    expected_operation: unknown
+    source_sha256: sha256:3cc704f81d588587a3787196be5d6e93e392eef5ff08416d5059284e06d16e68
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_algs.py
+    span: L159-L159
+    symbol: cryptography.hazmat.primitives.ciphers.modes.GCM
+    expected_operation: unknown
+    source_sha256: sha256:d51af8f2a134b13c5d1887e3ae18f9c2d1a9215c7951c364102db3cc13c1c079
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_aes.py
+    span: L43-L43
+    symbol: cryptography.hazmat.primitives.ciphers.modes.XTS
+    expected_operation: unknown
+    source_sha256: sha256:19a826fa4761f71fb72009b751d5a3a998c6d21748912cf33c06fcd92abce067
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/ec_key.py
+    span: L50-L50
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.ECDH
+    expected_operation: unknown
+    expected_algorithm: ecdh
+    source_sha256: sha256:208a433bd84acc31a139df02c70c47d3c88effa8fbb11f3a709066eb0374485c
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ed25519.py
+    span: L76-L76
+    symbol: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey.verify
+    expected_operation: verify
+    expected_algorithm: ed25519
+    source_sha256: sha256:d85a6f9838b89b0c69c67c5c505e14aca61670d973463448002b53916c444f3c
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ed448.py
+    span: L80-L80
+    symbol: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey.verify
+    expected_operation: verify
+    expected_algorithm: ed448
+    source_sha256: sha256:bf4cee9b77ff6d364231137892da6ced8a95bc9b7d04ae7f003eec6f594eea66
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ed25519.py
+    span: L66-L66
+    symbol: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.sign
+    expected_operation: sign
+    expected_algorithm: ed25519
+    source_sha256: sha256:d85a6f9838b89b0c69c67c5c505e14aca61670d973463448002b53916c444f3c
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ed448.py
+    span: L71-L71
+    symbol: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.sign
+    expected_operation: sign
+    expected_algorithm: ed448
+    source_sha256: sha256:bf4cee9b77ff6d364231137892da6ced8a95bc9b7d04ae7f003eec6f594eea66
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_rsa.py
+    span: L396-L400
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.sign
+    expected_operation: sign
+    source_sha256: sha256:b776c23e1727f81ac2af5c33d8c909e6b380eeb620979c6e452d72a129f2a991
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_rsa.py
+    span: L496-L504
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey.verify
+    expected_operation: verify
+    source_sha256: sha256:b776c23e1727f81ac2af5c33d8c909e6b380eeb620979c6e452d72a129f2a991
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_rsa.py
+    span: L1770-L1770
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.decrypt
+    expected_operation: decrypt
+    source_sha256: sha256:b776c23e1727f81ac2af5c33d8c909e6b380eeb620979c6e452d72a129f2a991
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_rsa.py
+    span: L325-L332
+    symbol: cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey.encrypt
+    expected_operation: encrypt
+    source_sha256: sha256:b776c23e1727f81ac2af5c33d8c909e6b380eeb620979c6e452d72a129f2a991
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ec.py
+    span: L308-L310
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.sign
+    expected_operation: sign
+    expected_algorithm: ecdsa
+    source_sha256: sha256:8abafc381bea56d19ad78ef21c50bbf29fe517d0bbc79e3ed5e75473988b6d7b
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ec.py
+    span: L312-L314
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey.verify
+    expected_operation: verify
+    expected_algorithm: ecdsa
+    source_sha256: sha256:8abafc381bea56d19ad78ef21c50bbf29fe517d0bbc79e3ed5e75473988b6d7b
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_dsa.py
+    span: L512-L512
+    symbol: cryptography.hazmat.primitives.asymmetric.dsa.DSAPrivateKey.sign
+    expected_operation: sign
+    expected_algorithm: dsa
+    source_sha256: sha256:dc1cf6b39fa31a5fedb3dfe740618447d1df53bf05667a1165713e9fca184959
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_dsa.py
+    span: L514-L514
+    symbol: cryptography.hazmat.primitives.asymmetric.dsa.DSAPublicKey.verify
+    expected_operation: verify
+    expected_algorithm: dsa
+    source_sha256: sha256:dc1cf6b39fa31a5fedb3dfe740618447d1df53bf05667a1165713e9fca184959
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_x25519.py
+    span: L63-L63
+    symbol: cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.exchange
+    expected_operation: key_agreement
+    expected_algorithm: x25519
+    source_sha256: sha256:c8ead065de49c7baa7258d540d9326fa11298118fe4f419034efa33d2bd59a70
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_x448.py
+    span: L62-L62
+    symbol: cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.exchange
+    expected_operation: key_agreement
+    expected_algorithm: x448
+    source_sha256: sha256:687832dad5ee5dfef15560b672c867e57e3e207ebc46b326aa5ed75787983910
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ec.py
+    span: L1582-L1582
+    symbol: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.exchange
+    expected_operation: key_agreement
+    expected_algorithm: ecdh
+    source_sha256: sha256:8abafc381bea56d19ad78ef21c50bbf29fe517d0bbc79e3ed5e75473988b6d7b
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/x509/test_x509.py
+    span: L1667-L1667
+    symbol: cryptography.x509.Certificate.fingerprint
+    expected_operation: hash
+    source_sha256: sha256:84d6e906512cd3390a8b1c5701284daa16387e08726763d3a1cba9c391fa022d
+  - repo: https://github.com/certbot/certbot
+    commit: a7b4a547468a83f7c928ae3ef1effc650bc74f54
+    path: acme/src/acme/crypto_util.py
+    span: L122-L122
+    symbol: cryptography.x509.CertificateSigningRequestBuilder
+    expected_operation: unknown
+    source_sha256: sha256:bc58571975cfe662f72cfff426f3f0e44f51857a2a75906ff8fda33c4cfd3408
+  - repo: https://github.com/certbot/certbot
+    commit: a7b4a547468a83f7c928ae3ef1effc650bc74f54
+    path: acme/src/acme/crypto_util.py
+    span: L122-L123
+    symbol: cryptography.x509.CertificateSigningRequestBuilder.subject_name
+    expected_operation: unknown
+    source_sha256: sha256:bc58571975cfe662f72cfff426f3f0e44f51857a2a75906ff8fda33c4cfd3408
+  - repo: https://github.com/certbot/certbot
+    commit: a7b4a547468a83f7c928ae3ef1effc650bc74f54
+    path: acme/src/acme/crypto_util.py
+    span: L140-L140
+    symbol: cryptography.x509.CertificateSigningRequestBuilder.sign
+    expected_operation: sign
+    source_sha256: sha256:bc58571975cfe662f72cfff426f3f0e44f51857a2a75906ff8fda33c4cfd3408
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: src/cryptography/hazmat/primitives/asymmetric/rsa.py
+    span: L170-L170
+    symbol: cryptography.hazmat.bindings._rust.openssl.rsa.generate_private_key
+    expected_operation: key_generation
+    expected_algorithm: rsa
+    source_sha256: sha256:94813b9467b8e3d5b95112d3282a6f1467ab213a2e2a8655f46c2e4f349cb12a
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jws_algs.py
+    span: L147-L147
+    symbol: cryptography.hazmat.primitives.asymmetric.utils.encode_dss_signature
+    expected_operation: unknown
+    source_sha256: sha256:036d4200891edb0bd002a4e5d2865d91963981bca10c75d31d16257c8deebbdb
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_hkdf.py
+    span: L173-L173
+    symbol: cryptography.hazmat.primitives.kdf.hkdf.HKDFExpand
+    expected_operation: key_derivation
+    expected_algorithm: hkdf
+    source_sha256: sha256:1ae123170b2242eccfab4dcc2e0fd3ea496382f3cdd49b152d2baea7542bf23c
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_concatkdf.py
+    span: L171-L171
+    symbol: cryptography.hazmat.primitives.kdf.concatkdf.ConcatKDFHMAC
+    expected_operation: key_derivation
+    source_sha256: sha256:01d9e93af4fd5f66a97b37ae3a354368c31c7d215e050387b027e165570b7290
+  - repo: https://github.com/certbot/certbot
+    commit: a7b4a547468a83f7c928ae3ef1effc650bc74f54
+    path: acme/src/acme/crypto_util.py
+    span: L122-L130
+    symbol: cryptography.x509.CertificateSigningRequestBuilder.add_extension
+    expected_operation: unknown
+    source_sha256: sha256:bc58571975cfe662f72cfff426f3f0e44f51857a2a75906ff8fda33c4cfd3408
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/x509/test_x509.py
+    span: L5609-L5611
+    symbol: cryptography.x509.CertificateSigningRequestBuilder.add_attribute
+    expected_operation: unknown
+    source_sha256: sha256:84d6e906512cd3390a8b1c5701284daa16387e08726763d3a1cba9c391fa022d
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/bench/test_fernet.py
+    span: L9-L9
+    symbol: cryptography.fernet.Fernet
+    expected_operation: encrypt
+    expected_algorithm: aes
+    source_sha256: sha256:fcf10c07607db68a306fd8814cbfa5c551f1122ac96c5a4e6c812fcf62dbd747
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_ssh.py
+    span: L1482-L1486
+    symbol: cryptography.hazmat.primitives.serialization.load_ssh_public_identity
+    expected_operation: key_load
+    source_sha256: sha256:0ddffd4112ccacc4e2c523e0a37065d69b31e3a24bba5b818d5b42dc664310c9
+  - repo: https://github.com/mitmproxy/mitmproxy
+    commit: c491986978a6280c29977482cb18698d6523a662
+    path: mitmproxy/addons/tlsconfig.py
+    span: L524-L524
+    symbol: cryptography.x509.load_pem_x509_certificates
+    expected_operation: unknown
+    source_sha256: sha256:d386b618131e42834a0bf4a16eba2d820b165d982bfd843600869b649300a609
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: jwt/algorithms.py
+    span: L161-L161
+    symbol: cryptography.hazmat.primitives.hashes.Hash.update
+    expected_operation: hash
+    source_sha256: sha256:e4c2d0d962211cf88dfbeebb69f2e4e325ce2ec61fc763a235e2d5391653dc6f
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: jwt/algorithms.py
+    span: L162-L162
+    symbol: cryptography.hazmat.primitives.hashes.Hash.finalize
+    expected_operation: hash
+    source_sha256: sha256:e4c2d0d962211cf88dfbeebb69f2e4e325ce2ec61fc763a235e2d5391653dc6f
+  - repo: https://github.com/jpadilla/pyjwt
+    commit: 868cf4ab2ca5a0a39da40e5a14dd740b203662b2
+    path: jwt/algorithms.py
+    span: L160-L160
+    symbol: cryptography.hazmat.primitives.hashes.Hash
+    expected_operation: unknown
+    source_sha256: sha256:e4c2d0d962211cf88dfbeebb69f2e4e325ce2ec61fc763a235e2d5391653dc6f
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_algs.py
+    span: L160-L160
+    symbol: cryptography.hazmat.primitives.ciphers.Cipher.encryptor
+    expected_operation: encrypt
+    source_sha256: sha256:d51af8f2a134b13c5d1887e3ae18f9c2d1a9215c7951c364102db3cc13c1c079
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_algs.py
+    span: L185-L185
+    symbol: cryptography.hazmat.primitives.ciphers.Cipher.decryptor
+    expected_operation: decrypt
+    source_sha256: sha256:d51af8f2a134b13c5d1887e3ae18f9c2d1a9215c7951c364102db3cc13c1c079
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_algs.py
+    span: L161-L161
+    symbol: cryptography.hazmat.primitives.ciphers.Cipher.update
+    expected_operation: encrypt
+    source_sha256: sha256:d51af8f2a134b13c5d1887e3ae18f9c2d1a9215c7951c364102db3cc13c1c079
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_block.py
+    span: L80-L80
+    symbol: cryptography.hazmat.primitives.ciphers.Cipher.update_into
+    expected_operation: encrypt
+    source_sha256: sha256:9389f2fd9423d20c77cae3bc7ef628d57e9e2a6051a7793bd856fc54579e55a5
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_algs.py
+    span: L161-L161
+    symbol: cryptography.hazmat.primitives.ciphers.Cipher.finalize
+    expected_operation: encrypt
+    source_sha256: sha256:d51af8f2a134b13c5d1887e3ae18f9c2d1a9215c7951c364102db3cc13c1c079
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_algs.py
+    span: L159-L159
+    symbol: cryptography.hazmat.primitives.ciphers.Cipher
+    expected_operation: unknown
+    source_sha256: sha256:d51af8f2a134b13c5d1887e3ae18f9c2d1a9215c7951c364102db3cc13c1c079
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_encs.py
+    span: L60-L60
+    symbol: cryptography.hazmat.primitives.padding.PKCS7.padder
+    expected_operation: unknown
+    source_sha256: sha256:e678385cdeb0518eac4f139bdc9a87d5001e0d2609a534073b90b3a6533225eb
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_encs.py
+    span: L90-L90
+    symbol: cryptography.hazmat.primitives.padding.PKCS7.unpadder
+    expected_operation: unknown
+    source_sha256: sha256:e678385cdeb0518eac4f139bdc9a87d5001e0d2609a534073b90b3a6533225eb
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_encs.py
+    span: L61-L61
+    symbol: cryptography.hazmat.primitives.padding.PaddingContext.update
+    expected_operation: unknown
+    source_sha256: sha256:e678385cdeb0518eac4f139bdc9a87d5001e0d2609a534073b90b3a6533225eb
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_kbkdf.py
+    span: L522-L532
+    symbol: cryptography.hazmat.primitives.kdf.kbkdf.KBKDFCMAC
+    expected_operation: key_derivation
+    expected_algorithm: kbkdf
+    source_sha256: sha256:d4e1f417cc3e3aa95513e65be33124dfdca197bac1cd69bef9e29628606d1084
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_poly1305.py
+    span: L50-L50
+    symbol: cryptography.hazmat.primitives.poly1305.Poly1305
+    expected_operation: mac
+    expected_algorithm: poly1305
+    source_sha256: sha256:e59da2cc5012553cc211dd6c789f423404d60cfce36627b074912eb082e3d4e3
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_poly1305.py
+    span: L51-L51
+    symbol: cryptography.hazmat.primitives.poly1305.Poly1305.update
+    expected_operation: unknown
+    source_sha256: sha256:e59da2cc5012553cc211dd6c789f423404d60cfce36627b074912eb082e3d4e3
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_poly1305.py
+    span: L52-L52
+    symbol: cryptography.hazmat.primitives.poly1305.Poly1305.finalize
+    expected_operation: mac
+    expected_algorithm: poly1305
+    source_sha256: sha256:e59da2cc5012553cc211dd6c789f423404d60cfce36627b074912eb082e3d4e3
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_poly1305.py
+    span: L54-L54
+    symbol: cryptography.hazmat.primitives.poly1305.Poly1305.generate_tag
+    expected_operation: mac
+    expected_algorithm: poly1305
+    source_sha256: sha256:e59da2cc5012553cc211dd6c789f423404d60cfce36627b074912eb082e3d4e3
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: tests/hazmat/primitives/test_poly1305.py
+    span: L55-L55
+    symbol: cryptography.hazmat.primitives.poly1305.Poly1305.verify_tag
+    expected_operation: mac_verify
+    expected_algorithm: poly1305
+    source_sha256: sha256:e59da2cc5012553cc211dd6c789f423404d60cfce36627b074912eb082e3d4e3
+- model: python.pyca.aessiv
+  library:
+    ecosystem: python
+    internal_packages:
+    - cryptography
+    purl: pkg:pypi/cryptography
+    versions: '>=37.0.0'
+  maturity: stable
+  refs:
+  - https://cryptography.io/en/latest/hazmat/primitives/aead/
+  types:
+    cryptography.hazmat.primitives.ciphers.aead.AESSIV:
+      factory:
+      - implies: aes?mode=siv
+        operation: encrypt
+        params:
+        - index: 0
+          keyword: key
+          meaning: key
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: cryptography.hazmat.primitives.ciphers.aead.AESSIV
+      methods:
+        decrypt:
+          implies: aes?mode=siv
+          operation: decrypt
+          params:
+          - index: 0
+            keyword: data
+            meaning: data_in
+          returns:
+            binds: data_out
+          lifecycle: one_shot
+          symbols:
+          - cryptography.hazmat.primitives.ciphers.aead.AESSIV.decrypt
+        encrypt:
+          implies: aes?mode=siv
+          operation: encrypt
+          params:
+          - index: 0
+            keyword: data
+            meaning: data_in
+          returns:
+            binds: data_out
+          lifecycle: one_shot
+          symbols:
+          - cryptography.hazmat.primitives.ciphers.aead.AESSIV.encrypt
+        generate_key:
+          implies: aes?mode=siv
+          operation: key_generation
+          params:
+          - index: 0
+            keyword: bit_length
+            meaning: key_size
+          symbols:
+          - cryptography.hazmat.primitives.ciphers.aead.AESSIV.generate_key
+  tests:
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_aead.py
+    span: L1106-L1106
+    symbol: cryptography.hazmat.primitives.ciphers.aead.AESSIV.generate_key
+    expected_operation: key_generation
+    expected_algorithm: aes?mode=siv
+    source_sha256: sha256:a63fcddb9fea9c6feb140170739f1b59a31023f45f110a36d4dd0f288f8aee7d
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_aead.py
+    span: L1107-L1107
+    symbol: cryptography.hazmat.primitives.ciphers.aead.AESSIV
+    expected_operation: encrypt
+    expected_algorithm: aes?mode=siv
+    source_sha256: sha256:a63fcddb9fea9c6feb140170739f1b59a31023f45f110a36d4dd0f288f8aee7d
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_aead.py
+    span: L1112-L1112
+    symbol: cryptography.hazmat.primitives.ciphers.aead.AESSIV.encrypt
+    expected_operation: encrypt
+    expected_algorithm: aes?mode=siv
+    source_sha256: sha256:a63fcddb9fea9c6feb140170739f1b59a31023f45f110a36d4dd0f288f8aee7d
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_aead.py
+    span: L1118-L1118
+    symbol: cryptography.hazmat.primitives.ciphers.aead.AESSIV.decrypt
+    expected_operation: decrypt
+    expected_algorithm: aes?mode=siv
+    source_sha256: sha256:a63fcddb9fea9c6feb140170739f1b59a31023f45f110a36d4dd0f288f8aee7d
+- model: python.pyca.aesgcmsiv
+  library:
+    ecosystem: python
+    internal_packages:
+    - cryptography
+    purl: pkg:pypi/cryptography
+    versions: '>=42.0.0'
+  maturity: stable
+  refs:
+  - https://cryptography.io/en/latest/hazmat/primitives/aead/
+  types:
+    cryptography.hazmat.primitives.ciphers.aead.AESGCMSIV:
+      factory:
+      - implies: aes?mode=gcm-siv
+        operation: encrypt
+        params:
+        - index: 0
+          keyword: key
+          meaning: key
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: cryptography.hazmat.primitives.ciphers.aead.AESGCMSIV
+      methods:
+        decrypt:
+          implies: aes?mode=gcm-siv
+          operation: decrypt
+          params:
+          - index: 0
+            keyword: nonce
+            meaning: nonce
+          - index: 1
+            keyword: data
+            meaning: data_in
+          returns:
+            binds: data_out
+          lifecycle: one_shot
+          symbols:
+          - cryptography.hazmat.primitives.ciphers.aead.AESGCMSIV.decrypt
+        encrypt:
+          implies: aes?mode=gcm-siv
+          operation: encrypt
+          params:
+          - index: 0
+            keyword: nonce
+            meaning: nonce
+          - index: 1
+            keyword: data
+            meaning: data_in
+          returns:
+            binds: data_out
+          lifecycle: one_shot
+          symbols:
+          - cryptography.hazmat.primitives.ciphers.aead.AESGCMSIV.encrypt
+        generate_key:
+          implies: aes?mode=gcm-siv
+          operation: key_generation
+          params:
+          - index: 0
+            keyword: bit_length
+            meaning: key_size
+          symbols:
+          - cryptography.hazmat.primitives.ciphers.aead.AESGCMSIV.generate_key
+  tests:
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_aead.py
+    span: L1351-L1351
+    symbol: cryptography.hazmat.primitives.ciphers.aead.AESGCMSIV.generate_key
+    expected_operation: key_generation
+    expected_algorithm: aes?mode=gcm-siv
+    source_sha256: sha256:a63fcddb9fea9c6feb140170739f1b59a31023f45f110a36d4dd0f288f8aee7d
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_aead.py
+    span: L1353-L1353
+    symbol: cryptography.hazmat.primitives.ciphers.aead.AESGCMSIV
+    expected_operation: encrypt
+    expected_algorithm: aes?mode=gcm-siv
+    source_sha256: sha256:a63fcddb9fea9c6feb140170739f1b59a31023f45f110a36d4dd0f288f8aee7d
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_aead.py
+    span: L1358-L1358
+    symbol: cryptography.hazmat.primitives.ciphers.aead.AESGCMSIV.encrypt
+    expected_operation: encrypt
+    expected_algorithm: aes?mode=gcm-siv
+    source_sha256: sha256:a63fcddb9fea9c6feb140170739f1b59a31023f45f110a36d4dd0f288f8aee7d
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_aead.py
+    span: L1364-L1364
+    symbol: cryptography.hazmat.primitives.ciphers.aead.AESGCMSIV.decrypt
+    expected_operation: decrypt
+    expected_algorithm: aes?mode=gcm-siv
+    source_sha256: sha256:a63fcddb9fea9c6feb140170739f1b59a31023f45f110a36d4dd0f288f8aee7d
+- model: python.pyca.argon2id
+  library:
+    ecosystem: python
+    internal_packages:
+    - cryptography
+    purl: pkg:pypi/cryptography
+    versions: '>=44.0.0'
+  maturity: stable
+  refs:
+  - https://cryptography.io/en/latest/hazmat/primitives/key-derivation-functions/#argon2id
+  types:
+    cryptography.hazmat.primitives.kdf.argon2.Argon2id:
+      factory:
+      - implies: argon2@argon2id
+        operation: key_derivation
+        params:
+        - keyword: salt
+          meaning: salt
+        - keyword: length
+          meaning: output_length
+        - keyword: iterations
+          meaning: iterations
+        - keyword: lanes
+          meaning: parallelism
+        - keyword: memory_cost
+          meaning: memory_cost
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2id
+      methods:
+        derive:
+          implies: argon2@argon2id
+          operation: key_derivation
+          params:
+          - index: 0
+            keyword: key_material
+            meaning: password
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - cryptography.hazmat.primitives.kdf.argon2.Argon2id.derive
+        verify:
+          implies: argon2@argon2id
+          operation: key_derivation
+          params:
+          - index: 0
+            keyword: key_material
+            meaning: password
+          - index: 1
+            keyword: expected_key
+            meaning: password_hash
+          lifecycle: terminal
+          symbols:
+          - cryptography.hazmat.primitives.kdf.argon2.Argon2id.verify
+  tests:
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L273-L279
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2id
+    expected_operation: key_derivation
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L87-L87
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2id.derive
+    expected_operation: key_derivation
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L208-L208
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2id.verify
+    expected_operation: key_derivation
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+- model: python.pyca.argon2_phc
+  library:
+    ecosystem: python
+    internal_packages:
+    - cryptography
+    purl: pkg:pypi/cryptography
+    versions: '>=45.0.0'
+  maturity: stable
+  refs:
+  - https://cryptography.io/en/latest/hazmat/primitives/key-derivation-functions/#argon2id
+  functions:
+    Argon2idDerivePhcEncoded:
+      implies: argon2@argon2id
+      operation: password_hash
+      params:
+      - index: 0
+        keyword: key_material
+        meaning: password
+      lifecycle: terminal
+      symbols:
+      - cryptography.hazmat.primitives.kdf.argon2.Argon2id.derive_phc_encoded
+    Argon2idVerifyPhcEncoded:
+      implies: argon2@argon2id
+      operation: password_hash
+      params:
+      - index: 0
+        keyword: key_material
+        meaning: password
+      - index: 1
+        keyword: phc_encoded
+        meaning: password_hash
+      lifecycle: one_shot
+      symbols:
+      - cryptography.hazmat.primitives.kdf.argon2.Argon2id.verify_phc_encoded
+  tests:
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L280-L280
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2id.derive_phc_encoded
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L314-L318
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2id.verify_phc_encoded
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+- model: python.pyca.argon2_variants
+  library:
+    ecosystem: python
+    internal_packages:
+    - cryptography
+    purl: pkg:pypi/cryptography
+    versions: '>=47.0.0'
+  maturity: stable
+  refs:
+  - https://cryptography.io/en/latest/hazmat/primitives/key-derivation-functions/
+  types:
+    cryptography.hazmat.primitives.kdf.argon2.Argon2d:
+      factory:
+      - implies: argon2@argon2d
+        operation: key_derivation
+        params:
+        - keyword: salt
+          meaning: salt
+        - keyword: length
+          meaning: output_length
+        - keyword: iterations
+          meaning: iterations
+        - keyword: lanes
+          meaning: parallelism
+        - keyword: memory_cost
+          meaning: memory_cost
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2d
+      methods:
+        derive:
+          implies: argon2@argon2d
+          operation: key_derivation
+          params:
+          - index: 0
+            keyword: key_material
+            meaning: password
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - cryptography.hazmat.primitives.kdf.argon2.Argon2d.derive
+        derive_phc_encoded:
+          implies: argon2@argon2d
+          operation: password_hash
+          params:
+          - index: 0
+            keyword: key_material
+            meaning: password
+          lifecycle: terminal
+          symbols:
+          - cryptography.hazmat.primitives.kdf.argon2.Argon2d.derive_phc_encoded
+        verify:
+          implies: argon2@argon2d
+          operation: key_derivation
+          params:
+          - index: 0
+            keyword: key_material
+            meaning: password
+          - index: 1
+            keyword: expected_key
+            meaning: password_hash
+          lifecycle: terminal
+          symbols:
+          - cryptography.hazmat.primitives.kdf.argon2.Argon2d.verify
+        verify_phc_encoded:
+          implies: argon2@argon2d
+          operation: password_hash
+          params:
+          - index: 0
+            keyword: key_material
+            meaning: password
+          - index: 1
+            keyword: phc_encoded
+            meaning: password_hash
+          lifecycle: one_shot
+          symbols:
+          - cryptography.hazmat.primitives.kdf.argon2.Argon2d.verify_phc_encoded
+    cryptography.hazmat.primitives.kdf.argon2.Argon2i:
+      factory:
+      - implies: argon2@argon2i
+        operation: key_derivation
+        params:
+        - keyword: salt
+          meaning: salt
+        - keyword: length
+          meaning: output_length
+        - keyword: iterations
+          meaning: iterations
+        - keyword: lanes
+          meaning: parallelism
+        - keyword: memory_cost
+          meaning: memory_cost
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2i
+      methods:
+        derive:
+          implies: argon2@argon2i
+          operation: key_derivation
+          params:
+          - index: 0
+            keyword: key_material
+            meaning: password
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - cryptography.hazmat.primitives.kdf.argon2.Argon2i.derive
+        derive_phc_encoded:
+          implies: argon2@argon2i
+          operation: password_hash
+          params:
+          - index: 0
+            keyword: key_material
+            meaning: password
+          lifecycle: terminal
+          symbols:
+          - cryptography.hazmat.primitives.kdf.argon2.Argon2i.derive_phc_encoded
+        verify:
+          implies: argon2@argon2i
+          operation: key_derivation
+          params:
+          - index: 0
+            keyword: key_material
+            meaning: password
+          - index: 1
+            keyword: expected_key
+            meaning: password_hash
+          lifecycle: terminal
+          symbols:
+          - cryptography.hazmat.primitives.kdf.argon2.Argon2i.verify
+        verify_phc_encoded:
+          implies: argon2@argon2i
+          operation: password_hash
+          params:
+          - index: 0
+            keyword: key_material
+            meaning: password
+          - index: 1
+            keyword: phc_encoded
+            meaning: password_hash
+          lifecycle: one_shot
+          symbols:
+          - cryptography.hazmat.primitives.kdf.argon2.Argon2i.verify_phc_encoded
+  tests:
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L15-L15
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2d
+    expected_operation: key_derivation
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L16-L16
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2i
+    expected_operation: key_derivation
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L87-L87
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2d.derive
+    expected_operation: key_derivation
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L87-L87
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2i.derive
+    expected_operation: key_derivation
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L298-L298
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2d.derive_phc_encoded
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L298-L298
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2i.derive_phc_encoded
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L300-L300
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2d.verify_phc_encoded
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L300-L300
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2i.verify_phc_encoded
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L307-L307
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2d.verify
+    expected_operation: key_derivation
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_argon2.py
+    span: L307-L307
+    symbol: cryptography.hazmat.primitives.kdf.argon2.Argon2i.verify
+    expected_operation: key_derivation
+    expected_algorithm: argon2
+    source_sha256: sha256:98c6e94592b6b660d2609bc394a104ff79ea9ff29ccb914f7f7e00fb2b26166e
+- model: python.pyca.mldsa
+  library:
+    ecosystem: python
+    internal_packages:
+    - cryptography
+    purl: pkg:pypi/cryptography
+    versions: '>=47.0.0'
+  maturity: stable
+  refs:
+  - https://cryptography.io/en/latest/hazmat/primitives/asymmetric/mldsa/
+  functions:
+    MLDSA44Generate:
+      implies: ml-dsa@ML-DSA-44
+      operation: key_generation
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PrivateKey.generate
+    MLDSA44PrivateKeyLoad:
+      implies: ml-dsa@ML-DSA-44
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PrivateKey.from_seed_bytes
+    MLDSA44PublicKeyFromPrivate:
+      implies: ml-dsa@ML-DSA-44
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PrivateKey.public_key
+    MLDSA44PublicKeyLoad:
+      implies: ml-dsa@ML-DSA-44
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PublicKey.from_public_bytes
+    MLDSA44Sign:
+      implies: ml-dsa@ML-DSA-44
+      operation: sign
+      params:
+      - index: 0
+        keyword: data
+        meaning: data_in
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PrivateKey.sign
+    MLDSA44Verify:
+      implies: ml-dsa@ML-DSA-44
+      operation: verify
+      params:
+      - index: 0
+        keyword: signature
+        meaning: signature
+      - index: 1
+        keyword: data
+        meaning: data_in
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PublicKey.verify
+    MLDSA65Generate:
+      implies: ml-dsa@ML-DSA-65
+      operation: key_generation
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PrivateKey.generate
+    MLDSA65PrivateKeyLoad:
+      implies: ml-dsa@ML-DSA-65
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PrivateKey.from_seed_bytes
+    MLDSA65PublicKeyFromPrivate:
+      implies: ml-dsa@ML-DSA-65
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PrivateKey.public_key
+    MLDSA65PublicKeyLoad:
+      implies: ml-dsa@ML-DSA-65
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PublicKey.from_public_bytes
+    MLDSA65Sign:
+      implies: ml-dsa@ML-DSA-65
+      operation: sign
+      params:
+      - index: 0
+        keyword: data
+        meaning: data_in
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PrivateKey.sign
+    MLDSA65Verify:
+      implies: ml-dsa@ML-DSA-65
+      operation: verify
+      params:
+      - index: 0
+        keyword: signature
+        meaning: signature
+      - index: 1
+        keyword: data
+        meaning: data_in
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PublicKey.verify
+    MLDSA87Generate:
+      implies: ml-dsa@ML-DSA-87
+      operation: key_generation
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PrivateKey.generate
+    MLDSA87PrivateKeyLoad:
+      implies: ml-dsa@ML-DSA-87
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PrivateKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PrivateKey.from_seed_bytes
+    MLDSA87PublicKeyFromPrivate:
+      implies: ml-dsa@ML-DSA-87
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PrivateKey.public_key
+    MLDSA87PublicKeyLoad:
+      implies: ml-dsa@ML-DSA-87
+      operation: key_load
+      returns:
+        type: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PublicKey
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PublicKey.from_public_bytes
+    MLDSA87Sign:
+      implies: ml-dsa@ML-DSA-87
+      operation: sign
+      params:
+      - index: 0
+        keyword: data
+        meaning: data_in
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PrivateKey.sign
+    MLDSA87Verify:
+      implies: ml-dsa@ML-DSA-87
+      operation: verify
+      params:
+      - index: 0
+        keyword: signature
+        meaning: signature
+      - index: 1
+        keyword: data
+        meaning: data_in
+      symbols:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PublicKey.verify
+  tests:
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L107-L107
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PrivateKey.generate
+    expected_operation: key_generation
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L102-L102
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PrivateKey.from_seed_bytes
+    expected_operation: key_load
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L97-L97
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PublicKey.from_public_bytes
+    expected_operation: key_load
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L262-L262
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PublicKey.verify
+    expected_operation: verify
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L151-L151
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PrivateKey.sign
+    expected_operation: sign
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L152-L152
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PrivateKey.public_key
+    expected_operation: key_load
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L122-L122
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PrivateKey.generate
+    expected_operation: key_generation
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L117-L117
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PrivateKey.from_seed_bytes
+    expected_operation: key_load
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L112-L112
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PublicKey.from_public_bytes
+    expected_operation: key_load
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L283-L283
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PublicKey.verify
+    expected_operation: verify
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L151-L151
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PrivateKey.sign
+    expected_operation: sign
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L152-L152
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PrivateKey.public_key
+    expected_operation: key_load
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L137-L137
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PrivateKey.generate
+    expected_operation: key_generation
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L132-L132
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PrivateKey.from_seed_bytes
+    expected_operation: key_load
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L127-L127
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PublicKey.from_public_bytes
+    expected_operation: key_load
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L304-L304
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PublicKey.verify
+    expected_operation: verify
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L151-L151
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PrivateKey.sign
+    expected_operation: sign
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3
+  - repo: https://github.com/pyca/cryptography
+    commit: a2f420de1d8a0e056d2bee070f724c261f608b26
+    path: tests/hazmat/primitives/test_mldsa.py
+    span: L152-L152
+    symbol: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PrivateKey.public_key
+    expected_operation: key_load
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:4c2c519bb6ad6241e37ddf6500246f4e7d5985aa5a25a8966249a6c1214e7ef3

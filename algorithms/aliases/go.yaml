@@ -1,0 +1,662 @@
+# Breadcrumb: qlens-kb / algorithms/aliases/go.yaml
+ecosystem: go
+entries:
+- match:
+    literal: AES
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+- match:
+    literal: SHA256
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-256
+- match:
+    literal: SHA384
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-384
+- match:
+    literal: SHA512
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-512
+- match:
+    literal: SHA224
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-224
+- match:
+    literal: SHA1
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-1
+- match:
+    literal: MD5
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: md5
+- match:
+    literal: aes-128-gcm
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: gcm
+- match:
+    literal: id-aes128-gcm
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: gcm
+- match:
+    literal: aes-192-gcm
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      key_size: 192
+      mode: gcm
+- match:
+    literal: id-aes192-gcm
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      key_size: 192
+      mode: gcm
+- match:
+    literal: aes-256-gcm
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: gcm
+- match:
+    literal: id-aes256-gcm
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: gcm
+- match:
+    literal: aes-gcm
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      mode: gcm
+- match:
+    literal: aes-128-cbc
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: cbc
+- match:
+    literal: aes-192-cbc
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      key_size: 192
+      mode: cbc
+- match:
+    literal: aes-256-cbc
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: cbc
+- match:
+    literal: aes-cbc
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      mode: cbc
+- match:
+    literal: aes-128-ctr
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: ctr
+- match:
+    literal: aes-256-ctr
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: ctr
+- match:
+    literal: aes-ctr
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      mode: ctr
+- match:
+    literal: aes-128-ecb
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: ecb
+- match:
+    literal: aes-256-ecb
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: ecb
+- match:
+    literal: aes-kw
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+- match:
+    literal: a128kw
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+- match:
+    literal: a256kw
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: aes
+- match:
+    literal: chacha20-poly1305
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: chacha20-poly1305
+- match:
+    literal: xchacha20-poly1305
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: xchacha20-poly1305
+- match:
+    literal: rs256
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: rsassa-pkcs1-v1-5
+    params:
+      hash: sha-256
+- match:
+    literal: rs384
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: rsassa-pkcs1-v1-5
+    params:
+      hash: sha-384
+- match:
+    literal: rs512
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: rsassa-pkcs1-v1-5
+    params:
+      hash: sha-512
+- match:
+    literal: ps256
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: rsassa-pss
+    params:
+      hash: sha-256
+- match:
+    literal: rsa-pss
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: rsassa-pss
+    params:
+      hash: sha-256
+- match:
+    literal: ps384
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: rsassa-pss
+    params:
+      hash: sha-384
+- match:
+    literal: ps512
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: rsassa-pss
+    params:
+      hash: sha-512
+- match:
+    literal: es256
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: ecdsa
+    params:
+      curve: secp256r1
+      hash: sha-256
+- match:
+    literal: ecdsa-p256-sha256
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: ecdsa
+    params:
+      curve: secp256r1
+      hash: sha-256
+- match:
+    literal: es384
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: ecdsa
+    params:
+      curve: secp384r1
+      hash: sha-384
+- match:
+    literal: ecdsa-p384-sha384
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: ecdsa
+    params:
+      curve: secp384r1
+      hash: sha-384
+- match:
+    literal: es512
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: ecdsa
+    params:
+      curve: secp521r1
+      hash: sha-512
+- match:
+    literal: hs256
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-256
+- match:
+    literal: hmac-sha256
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-256
+- match:
+    literal: hs384
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-384
+- match:
+    literal: hmac-sha384
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-384
+- match:
+    literal: hs512
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-512
+- match:
+    literal: hmac-sha512
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-512
+- match:
+    literal: sha256
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-256
+- match:
+    literal: sha-256
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-256
+- match:
+    literal: sha384
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-384
+- match:
+    literal: sha-384
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-384
+- match:
+    literal: sha512
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-512
+- match:
+    literal: sha-512
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-512
+- match:
+    literal: sha224
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-224
+- match:
+    literal: sha-224
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-224
+- match:
+    literal: sha1
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-1
+- match:
+    literal: sha-1
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha-1
+- match:
+    literal: md5
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: md5
+- match:
+    literal: sha3-256
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha3-256
+- match:
+    literal: sha3_256
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha3-256
+- match:
+    literal: sha3-384
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha3-384
+- match:
+    literal: sha3_384
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha3-384
+- match:
+    literal: sha3-512
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha3-512
+- match:
+    literal: sha3_512
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: sha3-512
+- match:
+    literal: pbkdf2-hmac-sha256
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: pbkdf2
+    params:
+      hash: sha-256
+- match:
+    literal: pbkdf2-hmac-sha1
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: pbkdf2
+    params:
+      hash: sha-1
+- match:
+    literal: pbkdf2-hmac-sha384
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: pbkdf2
+    params:
+      hash: sha-384
+- match:
+    literal: pbkdf2-hmac-sha512
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: pbkdf2
+    params:
+      hash: sha-512
+- match:
+    literal: ecdh-p256
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: ecdh
+    params:
+      curve: secp256r1
+- match:
+    literal: ecdh-p384
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: ecdh
+    params:
+      curve: secp384r1
+- match:
+    literal: x25519mlkem768
+  refs:
+  - https://pkg.go.dev/crypto
+  to:
+    algorithm: x25519mlkem768
+- match:
+    literal: secp256r1mlkem768
+  refs:
+  - https://pkg.go.dev/crypto/tls
+  to:
+    algorithm: secp256r1mlkem768
+- match:
+    literal: SecP256r1MLKEM768
+  refs:
+  - https://pkg.go.dev/crypto/tls
+  to:
+    algorithm: secp256r1mlkem768
+- match:
+    literal: secp384r1mlkem1024
+  refs:
+  - https://pkg.go.dev/crypto/tls
+  to:
+    algorithm: secp384r1mlkem1024
+- match:
+    literal: SecP384r1MLKEM1024
+  refs:
+  - https://pkg.go.dev/crypto/tls
+  to:
+    algorithm: secp384r1mlkem1024
+- match:
+    literal: mlkem768x25519-sha256
+  refs:
+  - https://pkg.go.dev/golang.org/x/crypto/ssh
+  to:
+    algorithm: mlkem768x25519-sha256
+- match:
+    literal: 3des
+  refs:
+  - https://pkg.go.dev/crypto/des
+  to:
+    algorithm: 3des
+- match:
+    literal: aes-gcm-siv
+  refs:
+  - https://www.rfc-editor.org/rfc/rfc8452
+  to:
+    algorithm: aes
+    params:
+      mode: gcm-siv
+- match:
+    literal: aes-128-gcm-siv
+  refs:
+  - https://www.rfc-editor.org/rfc/rfc8452
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: gcm-siv
+- match:
+    literal: aes-256-gcm-siv
+  refs:
+  - https://www.rfc-editor.org/rfc/rfc8452
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: gcm-siv
+- match:
+    literal: turboshake128
+  refs:
+  - https://www.rfc-editor.org/rfc/rfc9861
+  to:
+    algorithm: turboshake128
+- match:
+    literal: turboshake256
+  refs:
+  - https://www.rfc-editor.org/rfc/rfc9861
+  to:
+    algorithm: turboshake256
+- match:
+    literal: ascon-aead128
+  refs:
+  - https://csrc.nist.gov/pubs/sp/800/232/final
+  to:
+    algorithm: ascon-aead128
+- match:
+    literal: ascon-hash256
+  refs:
+  - https://csrc.nist.gov/pubs/sp/800/232/final
+  to:
+    algorithm: ascon-hash256
+- match:
+    literal: ascon-xof128
+  refs:
+  - https://csrc.nist.gov/pubs/sp/800/232/final
+  to:
+    algorithm: ascon-xof128
+- match:
+    literal: ascon-cxof128
+  refs:
+  - https://csrc.nist.gov/pubs/sp/800/232/final
+  to:
+    algorithm: ascon-cxof128
+- match:
+    literal: ML-DSA-44
+  refs:
+  - https://csrc.nist.gov/pubs/fips/204/final
+  to:
+    algorithm: ml-dsa
+    parameter_set: ML-DSA-44
+- match:
+    literal: ML-DSA-65
+  refs:
+  - https://csrc.nist.gov/pubs/fips/204/final
+  to:
+    algorithm: ml-dsa
+    parameter_set: ML-DSA-65
+- match:
+    literal: ML-DSA-87
+  refs:
+  - https://csrc.nist.gov/pubs/fips/204/final
+  to:
+    algorithm: ml-dsa
+    parameter_set: ML-DSA-87
+- match:
+    literal: ML-KEM-512
+  refs:
+  - https://csrc.nist.gov/pubs/fips/203/final
+  to:
+    algorithm: ml-kem
+    parameter_set: ML-KEM-512
+- match:
+    literal: ML-KEM-768
+  refs:
+  - https://csrc.nist.gov/pubs/fips/203/final
+  to:
+    algorithm: ml-kem
+    parameter_set: ML-KEM-768
+- match:
+    literal: ML-KEM-1024
+  refs:
+  - https://csrc.nist.gov/pubs/fips/203/final
+  to:
+    algorithm: ml-kem
+    parameter_set: ML-KEM-1024
+maturity: stable

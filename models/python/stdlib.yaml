@@ -1,0 +1,869 @@
+# Breadcrumb: qlens-kb / models/python/stdlib.yaml
+- model: python.stdlib.hashlib
+  library:
+    ecosystem: python
+    purl: pkg:generic/cpython
+  maturity: stable
+  required_module: hashlib
+  module_aliases:
+    hashlib: hashlib
+  refs:
+  - https://docs.python.org/3/library/hashlib.html
+  types:
+    hashlib._Hash:
+      methods:
+        digest:
+          operation: hash
+          lifecycle: terminal
+          symbols:
+          - hashlib._Hash.digest
+          - hashlib._Hash.hexdigest
+          hints:
+            combiner:
+              phase: finalize
+        update:
+          params:
+          - index: 0
+            keyword: data
+            meaning: data_in
+          lifecycle: update
+          symbols:
+          - hashlib._Hash.update
+  functions:
+    hashlib.blake2b:
+      implies: blake2b
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      - keyword: usedforsecurity
+        optional: true
+        meaning: used_for_security
+      returns:
+        type: hashlib._Hash
+      selector:
+        member_name: true
+      lifecycle: factory
+      symbols:
+      - hashlib.blake2b
+    hashlib.blake2s:
+      implies: blake2s
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      - keyword: usedforsecurity
+        optional: true
+        meaning: used_for_security
+      returns:
+        type: hashlib._Hash
+      selector:
+        member_name: true
+      lifecycle: factory
+      symbols:
+      - hashlib.blake2s
+    hashlib.md5:
+      implies: md5
+      operation: hash
+      params:
+      - index: 0
+        keyword: string
+        optional: true
+        meaning: data_in
+      - keyword: usedforsecurity
+        optional: true
+        meaning: used_for_security
+      returns:
+        type: hashlib._Hash
+      selector:
+        member_name: true
+      lifecycle: factory
+      symbols:
+      - hashlib.md5
+    hashlib.new:
+      operation: hash
+      params:
+      - index: 0
+        keyword: name
+        meaning: algorithm
+      - index: 1
+        keyword: data
+        optional: true
+        meaning: data_in
+      - keyword: usedforsecurity
+        optional: true
+        meaning: used_for_security
+      returns:
+        type: hashlib._Hash
+      selector:
+        argument: 0
+      lifecycle: factory
+      symbols:
+      - hashlib.new
+    hashlib.pbkdf2_hmac:
+      implies: pbkdf2
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: hash
+      symbols:
+      - hashlib.pbkdf2_hmac
+    hashlib.scrypt:
+      implies: scrypt
+      operation: key_derivation
+      symbols:
+      - hashlib.scrypt
+    hashlib.sha1:
+      implies: sha-1
+      operation: hash
+      params:
+      - index: 0
+        keyword: string
+        optional: true
+        meaning: data_in
+      - keyword: usedforsecurity
+        optional: true
+        meaning: used_for_security
+      returns:
+        type: hashlib._Hash
+      selector:
+        member_name: true
+      lifecycle: factory
+      symbols:
+      - hashlib.sha1
+    hashlib.sha224:
+      implies: sha-224
+      operation: hash
+      params:
+      - index: 0
+        keyword: string
+        optional: true
+        meaning: data_in
+      returns:
+        type: hashlib._Hash
+      selector:
+        member_name: true
+      lifecycle: factory
+      symbols:
+      - hashlib.sha224
+    hashlib.sha256:
+      implies: sha-256
+      operation: hash
+      params:
+      - index: 0
+        keyword: string
+        optional: true
+        meaning: data_in
+      - keyword: usedforsecurity
+        optional: true
+        meaning: used_for_security
+      returns:
+        type: hashlib._Hash
+      selector:
+        member_name: true
+      lifecycle: factory
+      symbols:
+      - hashlib.sha256
+    hashlib.sha384:
+      implies: sha-384
+      operation: hash
+      params:
+      - index: 0
+        keyword: string
+        optional: true
+        meaning: data_in
+      returns:
+        type: hashlib._Hash
+      selector:
+        member_name: true
+      lifecycle: factory
+      symbols:
+      - hashlib.sha384
+    hashlib.sha3_256:
+      implies: sha3-256
+      operation: hash
+      params:
+      - index: 0
+        keyword: string
+        optional: true
+        meaning: data_in
+      returns:
+        type: hashlib._Hash
+      selector:
+        member_name: true
+      lifecycle: factory
+      symbols:
+      - hashlib.sha3_256
+    hashlib.sha3_384:
+      implies: sha3-384
+      operation: hash
+      params:
+      - index: 0
+        keyword: string
+        optional: true
+        meaning: data_in
+      returns:
+        type: hashlib._Hash
+      selector:
+        member_name: true
+      lifecycle: factory
+      symbols:
+      - hashlib.sha3_384
+    hashlib.sha3_512:
+      implies: sha3-512
+      operation: hash
+      params:
+      - index: 0
+        keyword: string
+        optional: true
+        meaning: data_in
+      returns:
+        type: hashlib._Hash
+      selector:
+        member_name: true
+      lifecycle: factory
+      symbols:
+      - hashlib.sha3_512
+    hashlib.sha512:
+      implies: sha-512
+      operation: hash
+      params:
+      - index: 0
+        keyword: string
+        optional: true
+        meaning: data_in
+      - keyword: usedforsecurity
+        optional: true
+        meaning: used_for_security
+      returns:
+        type: hashlib._Hash
+      selector:
+        member_name: true
+      lifecycle: factory
+      symbols:
+      - hashlib.sha512
+    hashlib.shake_128:
+      implies: shake128
+      operation: hash
+      params:
+      - index: 0
+        keyword: string
+        optional: true
+        meaning: data_in
+      - keyword: usedforsecurity
+        optional: true
+        meaning: used_for_security
+      returns:
+        type: hashlib._Hash
+      selector:
+        member_name: true
+      lifecycle: factory
+      symbols:
+      - hashlib.shake_128
+    hashlib.shake_256:
+      implies: shake256
+      operation: hash
+      params:
+      - index: 0
+        keyword: string
+        optional: true
+        meaning: data_in
+      - keyword: usedforsecurity
+        optional: true
+        meaning: used_for_security
+      returns:
+        type: hashlib._Hash
+      selector:
+        member_name: true
+      lifecycle: factory
+      symbols:
+      - hashlib.shake_256
+  tests:
+  - commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    expected_algorithm: sha-1
+    expected_operation: hash
+    source_sha256: sha256:b5e3ff6a0b2b73fb040ca00ab581a92ef18d0ac8d55fb9f5c67e7da0b95cc722
+    path: authlib/oauth1/rfc5849/client_auth.py
+    repo: https://github.com/lepture/authlib
+    span: L148-L148
+    symbol: hashlib.sha1
+  - commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    expected_algorithm: sha-256
+    expected_operation: hash
+    source_sha256: sha256:50258cbd09637ced9827b7e4715c031764d20927a01ccfc0235e0a66cc4474af
+    path: authlib/jose/rfc7517/base_key.py
+    repo: https://github.com/lepture/authlib
+    span: L109-L109
+    symbol: hashlib.sha256
+  - commit: 0e322af87745eff34caffe4df68456ebc20d9068
+    expected_algorithm: sha-512
+    expected_operation: hash
+    source_sha256: sha256:905ef9b6a9cb72d67d31ffe19bd4d9223e1c4169cde6ec51cfca16b31e70991d
+    path: src/requests/auth.py
+    repo: https://github.com/psf/requests
+    span: L172-L172
+    symbol: hashlib.sha512
+  - commit: a7b4a547468a83f7c928ae3ef1effc650bc74f54
+    expected_algorithm: md5
+    expected_operation: hash
+    source_sha256: sha256:f5f062c4c029eaeb12578ae767878433b7f5063da1b0e540667dd5cc1da58879
+    path: certbot/src/certbot/_internal/account.py
+    repo: https://github.com/certbot/certbot
+    span: L70-L70
+    symbol: hashlib.md5
+  - commit: a7b4a547468a83f7c928ae3ef1effc650bc74f54
+    expected_algorithm: md5
+    expected_operation: hash
+    source_sha256: sha256:f5f062c4c029eaeb12578ae767878433b7f5063da1b0e540667dd5cc1da58879
+    path: certbot/src/certbot/_internal/account.py
+    repo: https://github.com/certbot/certbot
+    span: L75-L75
+    symbol: hashlib.new
+  - commit: b287c58f1dc2764e98c7c48583c2726ded52e6c7
+    expected_algorithm: sha-384
+    expected_operation: hash
+    source_sha256: sha256:0cbb0d9132740c549f0c41b34fe5e70698d5dcddd5c6f0723d6978d5c93f1674
+    path: src/rsa/convert_nist_rsa_test_vectors.py
+    repo: https://github.com/briansmith/ring
+    span: L147-L147
+    symbol: hashlib.sha384
+  - commit: 69c08b4919d02b7ecc9dc7805b420ecb6c46639d
+    expected_algorithm: sha-224
+    expected_operation: hash
+    source_sha256: sha256:7a239e145702137504667bc89f1606a07b9549226e24ab45fcbaed46bce3d338
+    path: String_Hash_generator_V1.5.py
+    repo: https://github.com/clanec15/string_hash_generator
+    span: L59-L59
+    symbol: hashlib.sha224
+  - commit: 096a7a6a5d7683234934428ed877ef5c360c3fa1
+    expected_algorithm: md5
+    expected_operation: hash
+    source_sha256: sha256:345560bc37486f30e605c5ab19985724cbd9b009f483e1900cc3e178e2b04d75
+    path: Lib/test/test_hashlib.py
+    repo: https://github.com/python/cpython
+    span: L244-L244
+    symbol: hashlib.md5
+  - commit: 096a7a6a5d7683234934428ed877ef5c360c3fa1
+    expected_algorithm: sha3-256
+    expected_operation: hash
+    source_sha256: sha256:345560bc37486f30e605c5ab19985724cbd9b009f483e1900cc3e178e2b04d75
+    path: Lib/test/test_hashlib.py
+    repo: https://github.com/python/cpython
+    span: L365-L365
+    symbol: hashlib.sha3_256
+  - commit: 69c08b4919d02b7ecc9dc7805b420ecb6c46639d
+    expected_algorithm: sha3-384
+    expected_operation: hash
+    source_sha256: sha256:7a239e145702137504667bc89f1606a07b9549226e24ab45fcbaed46bce3d338
+    path: String_Hash_generator_V1.5.py
+    repo: https://github.com/clanec15/string_hash_generator
+    span: L73-L73
+    symbol: hashlib.sha3_384
+  - commit: 69c08b4919d02b7ecc9dc7805b420ecb6c46639d
+    expected_algorithm: sha3-512
+    expected_operation: hash
+    source_sha256: sha256:7a239e145702137504667bc89f1606a07b9549226e24ab45fcbaed46bce3d338
+    path: String_Hash_generator_V1.5.py
+    repo: https://github.com/clanec15/string_hash_generator
+    span: L75-L75
+    symbol: hashlib.sha3_512
+  - commit: 69c08b4919d02b7ecc9dc7805b420ecb6c46639d
+    expected_algorithm: blake2b
+    expected_operation: hash
+    source_sha256: sha256:7a239e145702137504667bc89f1606a07b9549226e24ab45fcbaed46bce3d338
+    path: String_Hash_generator_V1.5.py
+    repo: https://github.com/clanec15/string_hash_generator
+    span: L65-L65
+    symbol: hashlib.blake2b
+  - commit: 69c08b4919d02b7ecc9dc7805b420ecb6c46639d
+    expected_algorithm: blake2s
+    expected_operation: hash
+    source_sha256: sha256:7a239e145702137504667bc89f1606a07b9549226e24ab45fcbaed46bce3d338
+    path: String_Hash_generator_V1.5.py
+    repo: https://github.com/clanec15/string_hash_generator
+    span: L67-L67
+    symbol: hashlib.blake2s
+  - commit: 096a7a6a5d7683234934428ed877ef5c360c3fa1
+    expected_algorithm: md5
+    expected_operation: hash
+    source_sha256: sha256:345560bc37486f30e605c5ab19985724cbd9b009f483e1900cc3e178e2b04d75
+    path: Lib/test/test_hashlib.py
+    repo: https://github.com/python/cpython
+    span: L243-L243
+    symbol: hashlib.new
+  - commit: 096a7a6a5d7683234934428ed877ef5c360c3fa1
+    expected_algorithm: sha-256
+    expected_operation: hash
+    source_sha256: sha256:345560bc37486f30e605c5ab19985724cbd9b009f483e1900cc3e178e2b04d75
+    path: Lib/test/test_hashlib.py
+    repo: https://github.com/python/cpython
+    span: L226-L226
+    symbol: hashlib.new
+  - commit: c67d872765e05ebd009fadf7de8d834b01bae9e4
+    expected_algorithm: pbkdf2
+    expected_operation: key_derivation
+    source_sha256: sha256:597bfcee135f44d82ffe40f801facb8c6fa5609cbea972d7c836b2b0fd56ac67
+    path: django/utils/crypto.py
+    repo: https://github.com/django/django
+    span: L93-L93
+    symbol: hashlib.pbkdf2_hmac
+  - commit: c67d872765e05ebd009fadf7de8d834b01bae9e4
+    expected_algorithm: scrypt
+    expected_operation: key_derivation
+    source_sha256: sha256:383f05a125b68ac62ebdc46e01b9c28c460c6b22cae722fb8be90006f8848c7a
+    path: django/contrib/auth/hashers.py
+    repo: https://github.com/django/django
+    span: L594-L602
+    symbol: hashlib.scrypt
+  - commit: a7b4a547468a83f7c928ae3ef1effc650bc74f54
+    expected_operation: unknown
+    source_sha256: sha256:f5f062c4c029eaeb12578ae767878433b7f5063da1b0e540667dd5cc1da58879
+    path: certbot/src/certbot/_internal/account.py
+    repo: https://github.com/certbot/certbot
+    span: L77-L80
+    symbol: hashlib._Hash.update
+  - commit: a7b4a547468a83f7c928ae3ef1effc650bc74f54
+    expected_algorithm: md5
+    expected_operation: hash
+    source_sha256: sha256:f5f062c4c029eaeb12578ae767878433b7f5063da1b0e540667dd5cc1da58879
+    path: certbot/src/certbot/_internal/account.py
+    repo: https://github.com/certbot/certbot
+    span: L82-L82
+    symbol: hashlib._Hash.hexdigest
+  - commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    expected_algorithm: sha-256
+    expected_operation: hash
+    source_sha256: sha256:50258cbd09637ced9827b7e4715c031764d20927a01ccfc0235e0a66cc4474af
+    path: authlib/jose/rfc7517/base_key.py
+    repo: https://github.com/lepture/authlib
+    span: L109-L109
+    symbol: hashlib._Hash.digest
+  - commit: c44e96cbec11ff3a47d83aeed9e6eae988be6e53
+    expected_algorithm: shake128
+    expected_operation: hash
+    source_sha256: sha256:84cb932e2abf8a98dede03301db3a17c0ad29965e7d02465c2bf0c4160acfb9a
+    path: src/kyber_py/kyber/kyber.py
+    repo: https://github.com/GiacomoPope/kyber-py
+    span: L73-L73
+    symbol: hashlib.shake_128
+  - commit: c44e96cbec11ff3a47d83aeed9e6eae988be6e53
+    expected_algorithm: shake256
+    expected_operation: hash
+    source_sha256: sha256:84cb932e2abf8a98dede03301db3a17c0ad29965e7d02465c2bf0c4160acfb9a
+    path: src/kyber_py/kyber/kyber.py
+    repo: https://github.com/GiacomoPope/kyber-py
+    span: L100-L100
+    symbol: hashlib.shake_256
+- model: python.stdlib.hashlib_file_digest
+  library:
+    ecosystem: python
+    purl: pkg:generic/cpython
+    versions: '>=3.11.0'
+  maturity: stable
+  required_module: hashlib
+  module_aliases:
+    hashlib: hashlib
+  refs:
+  - https://docs.python.org/3/library/hashlib.html#hashlib.file_digest
+  functions:
+    hashlib.file_digest:
+      operation: hash
+      params:
+      - index: 0
+        meaning: data_in
+      - index: 1
+        meaning: hash
+      returns:
+        type: hashlib._Hash
+      lifecycle: one_shot
+      symbols:
+      - hashlib.file_digest
+  tests:
+  - commit: 096a7a6a5d7683234934428ed877ef5c360c3fa1
+    expected_operation: hash
+    source_sha256: sha256:345560bc37486f30e605c5ab19985724cbd9b009f483e1900cc3e178e2b04d75
+    path: Lib/test/test_hashlib.py
+    repo: https://github.com/python/cpython
+    span: L414-L414
+    symbol: hashlib.file_digest
+  - commit: 096a7a6a5d7683234934428ed877ef5c360c3fa1
+    expected_algorithm: sha-256
+    expected_operation: hash
+    source_sha256: sha256:345560bc37486f30e605c5ab19985724cbd9b009f483e1900cc3e178e2b04d75
+    path: Lib/test/test_hashlib.py
+    repo: https://github.com/python/cpython
+    span: L1171-L1171
+    symbol: hashlib.file_digest
+- model: python.stdlib.hashlib_protocol
+  library:
+    ecosystem: python
+    purl: pkg:generic/cpython
+  maturity: stable
+  refs:
+  - https://docs.python.org/3/library/hashlib.html
+  types:
+    hashlib.Hash:
+      methods:
+        digest:
+          operation: hash
+          lifecycle: terminal
+          symbols:
+          - hashlib.Hash.digest
+          - hashlib.Hash.hexdigest
+          hints:
+            combiner:
+              phase: finalize
+        update:
+          params:
+          - index: 0
+            keyword: data
+            meaning: data_in
+          lifecycle: update
+          symbols:
+          - hashlib.Hash.update
+- model: python.stdlib.hmac
+  library:
+    ecosystem: python
+    purl: pkg:generic/cpython
+  maturity: stable
+  required_module: hmac
+  module_aliases:
+    hmac: hmac
+  refs:
+  - https://docs.python.org/3/library/hmac.html
+  types:
+    hmac.HMAC:
+      factory:
+      - params:
+        - index: 0
+          keyword: key
+          meaning: key
+        - index: 1
+          keyword: msg
+          meaning: data_in
+        - index: 2
+          keyword: digestmod
+          meaning: hash
+        returns:
+          type: hmac.HMAC
+        lifecycle: factory
+        symbol: hmac.HMAC
+      implies: hmac
+      methods:
+        digest:
+          implies: hmac
+          operation: mac
+          returns:
+            binds: mac_tag
+          lifecycle: terminal
+          symbols:
+          - hmac.HMAC.digest
+          - hmac.HMAC.hexdigest
+          hints:
+            combiner:
+              phase: finalize
+        update:
+          params:
+          - index: 0
+            keyword: msg
+            meaning: data_in
+          lifecycle: update
+          symbols:
+          - hmac.HMAC.update
+      operation: mac
+      operation_from:
+        key_from: key
+  functions:
+    hmac.compare_digest:
+      operation: mac_verify
+      params:
+      - index: 0
+        meaning: data_in
+      - index: 1
+        meaning: data_in
+      symbols:
+      - hmac.compare_digest
+    hmac.digest:
+      implies: hmac
+      operation: mac
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: msg
+        meaning: data_in
+      - index: 2
+        keyword: digest
+        meaning: hash
+      returns:
+        binds: mac_tag
+      symbols:
+      - hmac.digest
+    hmac.new:
+      implies: hmac
+      operation: mac
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: msg
+        optional: true
+        meaning: data_in
+      - index: 2
+        keyword: digestmod
+        meaning: hash
+      returns:
+        type: hmac.HMAC
+      lifecycle: factory
+      symbols:
+      - hmac.new
+  tests:
+  - commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    expected_algorithm: hmac
+    expected_operation: mac
+    source_sha256: sha256:82e01b756d15b0f8d9e55d77cff10498b9e225cb9d4f4eb1c73f677290ba37bd
+    path: authlib/oauth1/rfc5849/signature.py
+    repo: https://github.com/lepture/authlib
+    span: L279-L279
+    symbol: hmac.new
+  - commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    expected_algorithm: hmac
+    expected_operation: mac
+    source_sha256: sha256:e678385cdeb0518eac4f139bdc9a87d5001e0d2609a534073b90b3a6533225eb
+    path: authlib/jose/rfc7518/jwe_encs.py
+    repo: https://github.com/lepture/authlib
+    span: L44-L44
+    symbol: hmac.new
+  - commit: 096a7a6a5d7683234934428ed877ef5c360c3fa1
+    expected_algorithm: hmac
+    expected_operation: mac
+    source_sha256: sha256:ee538e9c5f644b86b56642acb0aafd23646b5c766078d2680e18ee8e9085c0ac
+    path: Lib/test/test_hmac.py
+    repo: https://github.com/python/cpython
+    span: L79-L79
+    symbol: hmac.new
+  - commit: c67d872765e05ebd009fadf7de8d834b01bae9e4
+    expected_algorithm: hmac
+    expected_operation: mac
+    source_sha256: sha256:597bfcee135f44d82ffe40f801facb8c6fa5609cbea972d7c836b2b0fd56ac67
+    path: django/utils/crypto.py
+    repo: https://github.com/django/django
+    span: L61-L61
+    symbol: hmac.new
+  - commit: 096a7a6a5d7683234934428ed877ef5c360c3fa1
+    expected_algorithm: hmac
+    expected_operation: mac
+    source_sha256: sha256:ee538e9c5f644b86b56642acb0aafd23646b5c766078d2680e18ee8e9085c0ac
+    path: Lib/test/test_hmac.py
+    repo: https://github.com/python/cpython
+    span: L87-L87
+    symbol: hmac.digest
+  - commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    expected_operation: mac_verify
+    source_sha256: sha256:82e01b756d15b0f8d9e55d77cff10498b9e225cb9d4f4eb1c73f677290ba37bd
+    path: authlib/oauth1/rfc5849/signature.py
+    repo: https://github.com/lepture/authlib
+    span: L362-L362
+    symbol: hmac.compare_digest
+  - commit: 096a7a6a5d7683234934428ed877ef5c360c3fa1
+    expected_operation: unknown
+    source_sha256: sha256:ee538e9c5f644b86b56642acb0aafd23646b5c766078d2680e18ee8e9085c0ac
+    path: Lib/test/test_hmac.py
+    repo: https://github.com/python/cpython
+    span: L80-L80
+    symbol: hmac.HMAC.update
+  - commit: 096a7a6a5d7683234934428ed877ef5c360c3fa1
+    expected_operation: unknown
+    source_sha256: sha256:ee538e9c5f644b86b56642acb0aafd23646b5c766078d2680e18ee8e9085c0ac
+    path: Lib/test/test_hmac.py
+    repo: https://github.com/python/cpython
+    span: L474-L474
+    symbol: hmac.HMAC.update
+  - commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    expected_algorithm: hmac
+    expected_operation: mac
+    source_sha256: sha256:82e01b756d15b0f8d9e55d77cff10498b9e225cb9d4f4eb1c73f677290ba37bd
+    path: authlib/oauth1/rfc5849/signature.py
+    repo: https://github.com/lepture/authlib
+    span: L286-L286
+    symbol: hmac.HMAC.digest
+  - commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    expected_algorithm: hmac
+    expected_operation: mac
+    source_sha256: sha256:e678385cdeb0518eac4f139bdc9a87d5001e0d2609a534073b90b3a6533225eb
+    path: authlib/jose/rfc7518/jwe_encs.py
+    repo: https://github.com/lepture/authlib
+    span: L44-L44
+    symbol: hmac.HMAC.digest
+  - commit: 096a7a6a5d7683234934428ed877ef5c360c3fa1
+    expected_algorithm: hmac
+    expected_operation: mac
+    source_sha256: sha256:ee538e9c5f644b86b56642acb0aafd23646b5c766078d2680e18ee8e9085c0ac
+    path: Lib/test/test_hmac.py
+    repo: https://github.com/python/cpython
+    span: L81-L81
+    symbol: hmac.HMAC.hexdigest
+- model: python.stdlib.secrets_comparison
+  library:
+    ecosystem: python
+    purl: pkg:generic/cpython
+  maturity: experimental
+  required_module: secrets
+  refs:
+  - https://docs.python.org/3/library/secrets.html#secrets.compare_digest
+  functions:
+    secrets.compare_digest:
+      operation: mac_verify
+      params:
+      - index: 0
+        meaning: data_in
+      - index: 1
+        meaning: data_in
+      symbols:
+      - secrets.compare_digest
+  tests:
+  - commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    expected_operation: mac_verify
+    source_sha256: sha256:dd77c08500aaeb4cd9cccc8ace87cbc90763b00658273c9c7439786ca5fea161
+    path: authlib/oauth1/rfc5849/models.py
+    repo: https://github.com/lepture/authlib
+    span: L121-L121
+    symbol: secrets.compare_digest
+- model: python.stdlib.ssl
+  library:
+    ecosystem: python
+    purl: pkg:generic/cpython
+  maturity: stable
+  required_module: ssl
+  module_aliases:
+    ssl: ssl
+  refs:
+  - https://docs.python.org/3/library/ssl.html
+  types:
+    ssl.SSLContext:
+      factory:
+      - symbol: ssl.SSLContext
+      implies: tls
+      methods:
+        wrap_socket:
+          implies: tls
+          operation: protocol_config
+          symbols:
+          - ssl.SSLContext.wrap_socket
+      operation: protocol_config
+  functions:
+    ssl.SSLSocket.export_keying_material:
+      implies: tls-prf
+      operation: key_derivation
+      symbols:
+      - ssl.SSLSocket.export_keying_material
+    ssl.cert_reqs:
+      implies: tls
+      operation: certificate_validation
+      symbols:
+      - ssl.cert_reqs
+    ssl.create_default_context:
+      implies: tls
+      operation: protocol_config
+      returns:
+        type: ssl.SSLContext
+      symbols:
+      - ssl.create_default_context
+      - ssl.wrap_socket
+      - ssl.SSLContext
+- model: python.stdlib.secrets
+  library:
+    ecosystem: python
+    purl: pkg:generic/cpython
+  maturity: stable
+  required_module: secrets
+  module_aliases:
+    secrets: secrets
+  functions:
+    secrets.token_bytes:
+      implies: csprng
+      operation: random
+      symbols:
+      - secrets.token_bytes
+      - secrets.token_hex
+      - secrets.token_urlsafe
+      - secrets.randbits
+      - secrets.choice
+  tests:
+  - commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    expected_algorithm: csprng
+    expected_operation: random
+    source_sha256: sha256:d51af8f2a134b13c5d1887e3ae18f9c2d1a9215c7951c364102db3cc13c1c079
+    path: authlib/jose/rfc7518/jwe_algs.py
+    repo: https://github.com/lepture/authlib
+    span: L44-L44
+    symbol: secrets.token_bytes
+  - commit: c491986978a6280c29977482cb18698d6523a662
+    expected_algorithm: csprng
+    expected_operation: random
+    source_sha256: sha256:0f94a0a7d6021a80f0431273ad15a90198b381e02320caa95ac1f5afbcca0c9f
+    path: mitmproxy/tools/web/webaddons.py
+    repo: https://github.com/mitmproxy/mitmproxy
+    span: L27-L27
+    symbol: secrets.token_hex
+  - commit: 096a7a6a5d7683234934428ed877ef5c360c3fa1
+    expected_algorithm: csprng
+    expected_operation: random
+    source_sha256: sha256:600692c863b60bafaceaa5656b68cb0e2b123455c6612572f9e4a4cb065dc0f1
+    path: Lib/test/test_secrets.py
+    repo: https://github.com/python/cpython
+    span: L118-L118
+    symbol: secrets.token_urlsafe
+  - commit: 096a7a6a5d7683234934428ed877ef5c360c3fa1
+    expected_algorithm: csprng
+    expected_operation: random
+    source_sha256: sha256:600692c863b60bafaceaa5656b68cb0e2b123455c6612572f9e4a4cb065dc0f1
+    path: Lib/test/test_secrets.py
+    repo: https://github.com/python/cpython
+    span: L59-L59
+    symbol: secrets.randbits
+  - commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    expected_algorithm: csprng
+    expected_operation: random
+    source_sha256: sha256:3bfe04f312093875bb4f60e912d9ad3072865387842288dfe4d7aa40f348202a
+    path: authlib/jose/rfc7519/jwt.py
+    repo: https://github.com/lepture/authlib
+    span: L144-L144
+    symbol: secrets.choice
+- model: python.stdlib.os
+  library:
+    ecosystem: python
+    purl: pkg:generic/cpython
+  maturity: stable
+  module_aliases:
+    os: os
+    random: random
+  refs:
+  - https://docs.python.org/3/library/os.html#os.urandom
+  functions:
+    os.urandom:
+      implies: csprng
+      operation: random
+      params:
+      - index: 0
+        meaning: output_length
+      lifecycle: one_shot
+      symbols:
+      - os.urandom
+  tests:
+  - commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    expected_algorithm: csprng
+    expected_operation: random
+    expected_params:
+      output_bytes: 16
+    source_sha256: sha256:b01d1b8c833108619e39c1714eb178ad159d65a463f7d95c89dd36b8b5f9f9fd
+    path: src/cryptography/hazmat/primitives/serialization/ssh.py
+    repo: https://github.com/pyca/cryptography
+    span: L1008-L1008
+    symbol: os.urandom

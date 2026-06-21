@@ -1,0 +1,39 @@
+# Breadcrumb: qlens-kb / sinks/stdlib-python.yaml
+- id: source.config_read.python.config
+  kind: config_read
+  maturity: stable
+  symbols:
+    - "os.environ.get"
+  purpose: unknown
+  refs:
+    - "https://docs.python.org/3/library/os.html#os.environ"
+  tests:
+    - repo: https://github.com/lepture/authlib
+      commit: 549bda30e72d605673f065f4c44b2cead53c6621
+      path: docs/conftest.py
+      span: L435-L435
+      source_sha256: sha256:21b43150ad716e612452b8f8305f55d5f471d0ef06ec9fdbe68f7fa5e766c1f7
+      symbol: os.environ.get
+
+- id: source.env_read.python.getenv
+  kind: env_read
+  maturity: stable
+  symbols:
+    - "os.getenv"
+    - "os.environ.__getitem__"
+  purpose: unknown
+  refs:
+    - "https://docs.python.org/3/library/os.html#os.getenv"
+  tests:
+    - repo: https://github.com/lepture/authlib
+      commit: 549bda30e72d605673f065f4c44b2cead53c6621
+      path: authlib/common/security.py
+      span: L22-L22
+      source_sha256: sha256:7c99375c589e2988a408defc54fd78a0af0f80fa30bf113dee424fe4958f4c2d
+      symbol: os.getenv
+    - repo: https://github.com/paramiko/paramiko
+      commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+      path: paramiko/agent.py
+      span: L229-L229
+      source_sha256: sha256:561e9dbb3f596598f8529853c358ff32c50ebebc6f28293fe0d672ad5a3afbdf
+      symbol: os.environ.__getitem__

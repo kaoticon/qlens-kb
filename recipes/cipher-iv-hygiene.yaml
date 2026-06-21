@@ -1,0 +1,47 @@
+# Breadcrumb: qlens-kb / recipes/cipher-iv-hygiene.yaml
+- recipe: cipher-use-random-iv
+  title: Replace constant or reused initialization vector with CSPRNG random IV
+  maturity: stable
+  applies_to:
+    operation:
+    - encrypt
+    observation:
+    - static_iv
+    - nonce_reuse
+  strategies:
+  - id: js-csprng-iv
+    when:
+      language:
+      - javascript
+      - typescript
+    safety: data_migration
+    steps:
+    - Generate a fresh 12-byte nonce with crypto.randomBytes(12) or crypto.getRandomValues(new Uint8Array(12)) per encryption
+      (16 bytes for AES-CBC) instead of reusing a constant or derived IV.
+    - Serialize the per-message IV and authentication tag alongside the ciphertext and verify both legacy and newly
+      encrypted payloads decrypt cleanly.
+  - id: aes-cbc-iv
+    when:
+      algorithm: aes
+      params:
+        mode: cbc
+    safety: data_migration
+    steps:
+    - Generate an unpredictable 16-byte IV for each AES-CBC encryption. Identify how the decryptor obtains the IV and
+      how integrity is authenticated.
+    - Version the envelope if needed, pass the IV alongside its ciphertext, and test decryption of both new and existing
+      records.
+  - id: aes-gcm-nonce
+    when:
+      algorithm: aes
+      params:
+        mode: gcm
+    safety: data_migration
+    steps:
+    - Confirm the provider's nonce contract. For the standard 96-bit AES-GCM nonce, allocate a fresh 12-byte nonce that
+      is unique under this key and enforce the provider's per-key limits.
+    - Identify how the decryptor obtains each nonce and authentication tag. Test decryption of new and existing ciphertext
+      before changing the format.
+  refs:
+  - NIST SP 800-38A
+  - NIST SP 800-38D

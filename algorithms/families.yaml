@@ -1,0 +1,4767 @@
+# Breadcrumb: qlens-kb / algorithms/families.yaml
+- accepts_bit_width: true
+  block_bits: 128
+  classical_security:
+    by_key_size:
+      '128': 128
+      '192': 192
+      '256': 256
+  cyclonedx:
+    algorithmFamily: AES
+    primitive: block-cipher
+  family: AES
+  id: aes
+  maturity: stable
+  mode_properties:
+    cbc:
+      authenticated: false
+      padded_block: true
+      requires_block_iv: true
+    ccm:
+      authenticated: true
+      padded_block: false
+      requires_block_iv: false
+    cfb:
+      authenticated: false
+      padded_block: false
+      requires_block_iv: true
+    cfb8:
+      authenticated: false
+      padded_block: false
+      requires_block_iv: true
+    ctr:
+      authenticated: false
+      padded_block: false
+      requires_block_iv: true
+    cts:
+      authenticated: false
+      padded_block: false
+      requires_block_iv: true
+    eax:
+      authenticated: true
+      padded_block: false
+      requires_block_iv: false
+    ecb:
+      authenticated: false
+      padded_block: true
+      requires_block_iv: false
+    gcm:
+      authenticated: true
+      padded_block: false
+      requires_block_iv: false
+    gcm-siv:
+      authenticated: true
+      padded_block: false
+      requires_block_iv: false
+    ige:
+      authenticated: false
+      padded_block: true
+      requires_block_iv: false
+    kw:
+      authenticated: false
+      padded_block: false
+      requires_block_iv: false
+    kwp:
+      authenticated: false
+      padded_block: false
+      requires_block_iv: false
+    ocb:
+      authenticated: true
+      padded_block: false
+      requires_block_iv: false
+    ofb:
+      authenticated: false
+      padded_block: false
+      requires_block_iv: true
+    siv:
+      authenticated: true
+      padded_block: false
+      requires_block_iv: false
+    xts:
+      authenticated: false
+      padded_block: false
+      requires_block_iv: false
+  oid_by_params:
+  - oid: 2.16.840.1.101.3.4.1.2
+    when:
+      key_size: 128
+      mode: cbc
+  - oid: 2.16.840.1.101.3.4.1.22
+    when:
+      key_size: 192
+      mode: cbc
+  - oid: 2.16.840.1.101.3.4.1.42
+    when:
+      key_size: 256
+      mode: cbc
+  - oid: 2.16.840.1.101.3.4.1.6
+    when:
+      key_size: 128
+      mode: gcm
+  - oid: 2.16.840.1.101.3.4.1.26
+    when:
+      key_size: 192
+      mode: gcm
+  - oid: 2.16.840.1.101.3.4.1.46
+    when:
+      key_size: 256
+      mode: gcm
+  - oid: 2.16.840.1.101.3.4.1.7
+    when:
+      key_size: 128
+      mode: ccm
+  - oid: 2.16.840.1.101.3.4.1.27
+    when:
+      key_size: 192
+      mode: ccm
+  - oid: 2.16.840.1.101.3.4.1.47
+    when:
+      key_size: 256
+      mode: ccm
+  oids:
+  - 2.16.840.1.101.3.4.1.1
+  - 2.16.840.1.101.3.4.1.2
+  - 2.16.840.1.101.3.4.1.3
+  - 2.16.840.1.101.3.4.1.4
+  - 2.16.840.1.101.3.4.1.5
+  - 2.16.840.1.101.3.4.1.8
+  - 2.16.840.1.101.3.4.1.21
+  - 2.16.840.1.101.3.4.1.22
+  - 2.16.840.1.101.3.4.1.23
+  - 2.16.840.1.101.3.4.1.24
+  - 2.16.840.1.101.3.4.1.25
+  - 2.16.840.1.101.3.4.1.28
+  - 2.16.840.1.101.3.4.1.41
+  - 2.16.840.1.101.3.4.1.42
+  - 2.16.840.1.101.3.4.1.43
+  - 2.16.840.1.101.3.4.1.44
+  - 2.16.840.1.101.3.4.1.45
+  - 2.16.840.1.101.3.4.1.48
+  - 2.16.840.1.101.3.4.1.6
+  - 2.16.840.1.101.3.4.1.26
+  - 2.16.840.1.101.3.4.1.46
+  - 2.16.840.1.101.3.4.1.7
+  - 2.16.840.1.101.3.4.1.27
+  - 2.16.840.1.101.3.4.1.47
+  operations:
+  - encrypt
+  - decrypt
+  - key_wrap
+  - key_unwrap
+  - mac
+  params:
+    component_key_size:
+      enum:
+      - 128
+      - 192
+      - 256
+      type: int
+    iv_size:
+      type: int
+    key_size:
+      enum:
+      - 128
+      - 192
+      - 256
+      - 384
+      - 512
+      required: true
+      type: int
+    mode:
+      enum:
+      - ecb
+      - cbc
+      - ctr
+      - cfb
+      - ofb
+      - gcm
+      - ccm
+      - ocb
+      - kw
+      - kwp
+      - xts
+      - siv
+      - gcm-siv
+      - ige
+      - eax
+      - cfb8
+      - cts
+      type: mode_ref
+    padding:
+      enum:
+      - pkcs1v15
+      - oaep
+      - pss
+      - pkcs7
+      - zero
+      - ansix923
+      - iso10126
+      - none
+      type: string
+    tag_length:
+      type: int
+  primitive: block-cipher
+  quantum:
+    effective_bits:
+      by_key_size:
+        '128': 64
+        '192': 96
+        '256': 128
+    status: grover_reduced
+  refs:
+  - FIPS 197
+  - NIST SP 800-38A
+  - NIST SP 800-38B
+  - NIST SP 800-38C
+  - NIST SP 800-38D
+  - NIST SP 800-38E
+  - NIST SP 800-38F
+  - RFC 3610
+  - RFC 5084
+  - Bellare, Rogaway, Wagner, The EAX Mode of Operation (FSE 2004)
+  - RFC 7253
+  - RFC 5297 sections 2.6 and 7
+  - RFC 8452
+  security_status: acceptable
+- accepts_bit_width: true
+  block_bits: 64
+  classical_security:
+    by_key_size:
+      '112': 80
+      '168': 112
+    fixed: 112
+  cyclonedx:
+    algorithmFamily: 3DES
+    primitive: block-cipher
+  family: TDES
+  id: 3des
+  maturity: stable
+  oids:
+  - 1.2.840.113549.3.7
+  - 1.2.840.113549.1.9.16.3.6
+  - 1.3.14.3.2.17
+  operations:
+  - encrypt
+  - decrypt
+  - key_wrap
+  - key_unwrap
+  params:
+    key_size:
+      default: 168
+      enum:
+      - 112
+      - 168
+      type: int
+    mode:
+      type: mode_ref
+    padding:
+      enum:
+      - pkcs1v15
+      - oaep
+      - pss
+      - pkcs7
+      - zero
+      - ansix923
+      - iso10126
+      - none
+      type: string
+  primitive: block-cipher
+  quantum:
+    effective_bits:
+      by_key_size:
+        '112': 40
+        '168': 56
+      fixed: 56
+    status: grover_reduced
+  refs:
+  - NIST SP 800-67 Rev. 2
+  security_status: deprecated
+- accepts_bit_width: false
+  block_bits: 64
+  classical_security:
+    fixed: 56
+  cyclonedx:
+    algorithmFamily: DES
+    primitive: block-cipher
+  family: DES
+  id: des
+  maturity: stable
+  oids:
+  - 1.3.14.3.2.6
+  - 1.3.14.3.2.7
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    key_size:
+      default: 56
+      type: int
+    mode:
+      type: mode_ref
+    padding:
+      enum:
+      - pkcs1v15
+      - oaep
+      - pss
+      - pkcs7
+      - zero
+      - ansix923
+      - iso10126
+      - none
+      type: string
+  primitive: block-cipher
+  quantum:
+    effective_bits: 28
+    status: grover_reduced
+  refs:
+  - FIPS 46-3 (withdrawn)
+  security_status: broken
+- accepts_bit_width: false
+  classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: ChaCha20
+    primitive: stream-cipher
+  family: ChaCha20
+  id: chacha20
+  iv_bits: 96
+  maturity: stable
+  notes: Unauthenticated stream cipher (RFC 8439); use chacha20-poly1305 when message
+    integrity is required.
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    key_size:
+      default: 256
+      type: int
+  primitive: stream-cipher
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - RFC 8439
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 256
+  codepoints:
+    cose_alg: 24
+  cyclonedx:
+    algorithmFamily: ChaCha20
+    primitive: ae
+  family: ChaCha20-Poly1305
+  id: chacha20-poly1305
+  iv_bits: 96
+  maturity: stable
+  oids:
+  - 1.2.840.113549.1.9.16.3.18
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    key_size:
+      default: 256
+      type: int
+  primitive: ae
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - RFC 8439
+  - RFC 8103
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: ChaCha20
+    primitive: ae
+  family: ChaCha20-Poly1305
+  id: xchacha20-poly1305
+  iv_bits: 192
+  maturity: stable
+  operations:
+  - encrypt
+  - decrypt
+  primitive: ae
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - draft-irtf-cfrg-xchacha
+  security_status: acceptable
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: Salsa20
+    primitive: stream-cipher
+  family: Salsa20
+  id: salsa20
+  iv_bits: 64
+  maturity: stable
+  notes: Unbroken 256-bit stream cipher, but superseded in modern protocols by ChaCha20
+    (RFC 8439) and XSalsa20 due to its 64-bit nonce size.
+  operations:
+  - encrypt
+  - decrypt
+  primitive: stream-cipher
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - eSTREAM Profile 1
+  security_status: legacy
+- accepts_bit_width: false
+  classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: Salsa20
+    primitive: stream-cipher
+  family: Salsa20
+  id: xsalsa20
+  iv_bits: 192
+  maturity: stable
+  notes: Unauthenticated 192-bit-nonce stream cipher; use xsalsa20-poly1305 when message
+    integrity is required.
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    key_size:
+      default: 256
+      type: int
+  primitive: stream-cipher
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - Bernstein, Extending the Salsa20 nonce (2008, rev. 2011)
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: Salsa20
+    primitive: ae
+  family: Salsa20-Poly1305
+  id: xsalsa20-poly1305
+  iv_bits: 192
+  maturity: stable
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    key_size:
+      default: 256
+      type: int
+  primitive: ae
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - Bernstein, Extending the Salsa20 nonce (2008, rev. 2011)
+  - NaCl crypto_secretbox_xsalsa20poly1305
+  security_status: acceptable
+- accepts_bit_width: true
+  block_bits: 128
+  classical_security:
+    by_key_size:
+      '128': 128
+      '192': 192
+      '256': 256
+  cyclonedx:
+    algorithmFamily: CAMELLIA
+    primitive: block-cipher
+  family: Camellia
+  id: camellia
+  maturity: stable
+  oids:
+  - 1.2.392.200011.61.1.1.1.2
+  - 1.2.392.200011.61.1.1.1.3
+  - 1.2.392.200011.61.1.1.1.4
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    key_size:
+      default: 128
+      enum:
+      - 128
+      - 192
+      - 256
+      type: int
+    mode:
+      type: mode_ref
+  primitive: block-cipher
+  quantum:
+    effective_bits:
+      by_key_size:
+        '128': 64
+        '192': 96
+        '256': 128
+    status: grover_reduced
+  refs:
+  - RFC 3713
+  - RFC 3657
+  security_status: acceptable
+- accepts_bit_width: true
+  block_bits: 128
+  classical_security:
+    by_key_size:
+      '128': 128
+      '192': 192
+      '256': 256
+  cyclonedx:
+    algorithmFamily: ARIA
+    primitive: block-cipher
+  family: ARIA
+  id: aria
+  maturity: stable
+  oids:
+  - 1.2.410.200046.1.1.2
+  - 1.2.410.200046.1.1.7
+  - 1.2.410.200046.1.1.12
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    key_size:
+      default: 128
+      enum:
+      - 128
+      - 192
+      - 256
+      type: int
+    mode:
+      type: mode_ref
+  primitive: block-cipher
+  quantum:
+    effective_bits:
+      by_key_size:
+        '128': 64
+        '192': 96
+        '256': 128
+    status: grover_reduced
+  refs:
+  - RFC 5794
+  - RFC 6209
+  security_status: acceptable
+- accepts_bit_width: false
+  block_bits: 128
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: SEED
+    primitive: block-cipher
+  family: SEED
+  id: seed
+  maturity: stable
+  oids:
+  - 1.2.410.200004.1.4
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    mode:
+      type: mode_ref
+  primitive: block-cipher
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - RFC 4269
+  security_status: legacy
+- accepts_bit_width: false
+  block_bits: 128
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: SM4
+    primitive: block-cipher
+  family: SM4
+  id: sm4
+  maturity: stable
+  oids:
+  - 1.2.156.10197.1.104
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    mode:
+      type: mode_ref
+  primitive: block-cipher
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - ISO/IEC 18033-3
+  - GB/T 32907
+  security_status: acceptable
+- accepts_bit_width: true
+  block_bits: 64
+  classical_security:
+    fixed: 64
+  cyclonedx:
+    algorithmFamily: RC2
+    primitive: block-cipher
+  family: RC2
+  id: rc2
+  maturity: stable
+  oids:
+  - 1.2.840.113549.3.2
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    key_size:
+      default: 128
+      type: int
+    mode:
+      type: mode_ref
+  primitive: block-cipher
+  quantum:
+    effective_bits: 32
+    status: grover_reduced
+  refs:
+  - RFC 2268
+  security_status: deprecated
+- accepts_bit_width: true
+  classical_security:
+    fixed: 40
+  cyclonedx:
+    algorithmFamily: RC4
+    primitive: stream-cipher
+  family: RC4
+  id: rc4
+  maturity: stable
+  oids:
+  - 1.2.840.113549.3.4
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    key_size:
+      default: 128
+      type: int
+  primitive: stream-cipher
+  quantum:
+    effective_bits: 20
+    status: grover_reduced
+  refs:
+  - RFC 7465
+  security_status: broken
+- accepts_bit_width: true
+  classical_security:
+    fixed: 64
+  cyclonedx:
+    algorithmFamily: RC5
+    primitive: block-cipher
+  family: RC5
+  id: rc5
+  maturity: stable
+  oids:
+  - 1.2.840.113549.3.9
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    key_size:
+      default: 128
+      type: int
+  primitive: block-cipher
+  quantum:
+    effective_bits: 32
+    status: grover_reduced
+  refs:
+  - RFC 2040
+  security_status: legacy
+- accepts_bit_width: true
+  block_bits: 64
+  classical_security:
+    fixed: 64
+  cyclonedx:
+    algorithmFamily: Blowfish
+    primitive: block-cipher
+  family: Blowfish
+  id: blowfish
+  maturity: stable
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    mode:
+      enum:
+      - ecb
+      - cbc
+      - cfb
+      - ofb
+      type: mode_ref
+  primitive: block-cipher
+  quantum:
+    effective_bits: 32
+    status: grover_reduced
+  refs:
+  - Schneier 1993
+  security_status: legacy
+- accepts_bit_width: true
+  block_bits: 128
+  classical_security:
+    by_key_size:
+      '128': 128
+      '192': 192
+      '256': 256
+  cyclonedx:
+    algorithmFamily: Twofish
+    primitive: block-cipher
+  family: Twofish
+  id: twofish
+  maturity: stable
+  notes: Unbroken 128-bit AES finalist, not standardized by NIST or ISO; avoid for
+    new deployments in favor of AES.
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    key_size:
+      default: 256
+      enum:
+      - 128
+      - 192
+      - 256
+      type: int
+  primitive: block-cipher
+  quantum:
+    effective_bits:
+      by_key_size:
+        '128': 64
+        '192': 96
+        '256': 128
+    status: grover_reduced
+  refs:
+  - Schneier et al. 1998
+  security_status: legacy
+- accepts_bit_width: true
+  block_bits: 128
+  classical_security:
+    by_key_size:
+      '128': 128
+      '192': 192
+      '256': 256
+  cyclonedx:
+    algorithmFamily: Serpent
+    primitive: block-cipher
+  family: Serpent
+  id: serpent
+  maturity: stable
+  notes: Unbroken 128-bit AES finalist, not standardized by NIST or ISO; avoid for
+    new deployments in favor of AES.
+  oids:
+  - 1.3.6.1.4.1.11591.13.2.1
+  - 1.3.6.1.4.1.11591.13.2.2
+  - 1.3.6.1.4.1.11591.13.2.3
+  - 1.3.6.1.4.1.11591.13.2.4
+  - 1.3.6.1.4.1.11591.13.2.21
+  - 1.3.6.1.4.1.11591.13.2.22
+  - 1.3.6.1.4.1.11591.13.2.23
+  - 1.3.6.1.4.1.11591.13.2.24
+  - 1.3.6.1.4.1.11591.13.2.41
+  - 1.3.6.1.4.1.11591.13.2.42
+  - 1.3.6.1.4.1.11591.13.2.43
+  - 1.3.6.1.4.1.11591.13.2.44
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    key_size:
+      default: 256
+      enum:
+      - 128
+      - 192
+      - 256
+      type: int
+    mode:
+      type: mode_ref
+  primitive: block-cipher
+  quantum:
+    effective_bits:
+      by_key_size:
+        '128': 64
+        '192': 96
+        '256': 128
+    status: grover_reduced
+  refs:
+  - Anderson, Biham, Knudsen, Serpent (1998)
+  security_status: legacy
+- accepts_bit_width: false
+  block_bits: 64
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: IDEA
+    primitive: block-cipher
+  family: IDEA
+  id: idea
+  maturity: stable
+  oids:
+  - 1.3.6.1.4.1.188.7.1.1.2
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    mode:
+      type: mode_ref
+  primitive: block-cipher
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - Lai-Massey 1991
+  security_status: legacy
+- accepts_bit_width: true
+  block_bits: 64
+  classical_security:
+    fixed: 64
+  cyclonedx:
+    algorithmFamily: CAST5
+    primitive: block-cipher
+  family: CAST5
+  id: cast5
+  maturity: stable
+  oids:
+  - 1.2.840.113533.7.66.10
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    mode:
+      type: mode_ref
+  primitive: block-cipher
+  quantum:
+    effective_bits: 32
+    status: grover_reduced
+  refs:
+  - RFC 2144
+  security_status: legacy
+- accepts_bit_width: false
+  classical_security:
+    fixed: 64
+  cyclonedx:
+    algorithmFamily: MD2
+    primitive: hash
+  family: MD2
+  id: md2
+  maturity: stable
+  oids:
+  - 1.2.840.113549.2.2
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 42
+    status: grover_reduced
+  refs:
+  - RFC 1319
+  - RFC 6149
+  security_status: broken
+- accepts_bit_width: false
+  classical_security:
+    fixed: 16
+  cyclonedx:
+    algorithmFamily: MD4
+    primitive: hash
+  family: MD4
+  id: md4
+  maturity: stable
+  oids:
+  - 1.2.840.113549.2.4
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 10
+    status: grover_reduced
+  refs:
+  - RFC 1320
+  - RFC 6150
+  security_status: broken
+- accepts_bit_width: false
+  classical_security:
+    fixed: 18
+  cyclonedx:
+    algorithmFamily: MD5
+    primitive: hash
+  family: MD5
+  id: md5
+  maturity: stable
+  oids:
+  - 1.2.840.113549.2.5
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 12
+    status: grover_reduced
+  refs:
+  - RFC 1321
+  - RFC 6151
+  security_status: broken
+- accepts_bit_width: false
+  classical_security:
+    fixed: 63
+  cyclonedx:
+    algorithmFamily: SHA-1
+    primitive: hash
+  family: SHA-1
+  id: sha-1
+  maturity: stable
+  oids:
+  - 1.3.14.3.2.26
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 42
+    status: grover_reduced
+  refs:
+  - FIPS 180-4
+  - NIST SP 800-131A Rev. 2
+  security_status: deprecated
+- accepts_bit_width: false
+  classical_security:
+    fixed: 112
+  cyclonedx:
+    algorithmFamily: SHA-2
+    parameterSetIdentifier: '224'
+    primitive: hash
+  family: SHA-2
+  id: sha-224
+  maturity: stable
+  oids:
+  - 2.16.840.1.101.3.4.2.4
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 74
+    status: grover_reduced
+  refs:
+  - FIPS 180-4
+  - NIST SP 800-131A Rev. 2
+  security_status: deprecated
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  codepoints:
+    cose_alg: -16
+  cyclonedx:
+    algorithmFamily: SHA-2
+    parameterSetIdentifier: '256'
+    primitive: hash
+  family: SHA-2
+  id: sha-256
+  maturity: stable
+  oids:
+  - 2.16.840.1.101.3.4.2.1
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 85
+    note: BHT collision attack lowers quantum collision resistance from 128 to ~85
+      bits (2^85); preimage is 128 bits
+    status: grover_reduced
+  refs:
+  - FIPS 180-4
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 192
+  cyclonedx:
+    algorithmFamily: SHA-2
+    parameterSetIdentifier: '384'
+    primitive: hash
+  family: SHA-2
+  id: sha-384
+  maturity: stable
+  oids:
+  - 2.16.840.1.101.3.4.2.2
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - FIPS 180-4
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: SHA-2
+    parameterSetIdentifier: '512'
+    primitive: hash
+  family: SHA-2
+  id: sha-512
+  maturity: stable
+  oids:
+  - 2.16.840.1.101.3.4.2.3
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 170
+    status: grover_reduced
+  refs:
+  - FIPS 180-4
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 112
+  cyclonedx:
+    algorithmFamily: SHA-2
+    parameterSetIdentifier: 512/224
+    primitive: hash
+  family: SHA-2
+  id: sha-512-224
+  maturity: stable
+  oids:
+  - 2.16.840.1.101.3.4.2.5
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 74
+    status: grover_reduced
+  refs:
+  - FIPS 180-4
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: SHA-2
+    parameterSetIdentifier: 512/256
+    primitive: hash
+  family: SHA-2
+  id: sha-512-256
+  maturity: stable
+  oids:
+  - 2.16.840.1.101.3.4.2.6
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 85
+    status: grover_reduced
+  refs:
+  - FIPS 180-4
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 112
+  cyclonedx:
+    algorithmFamily: SHA-3
+    parameterSetIdentifier: '224'
+    primitive: hash
+  family: SHA-3
+  id: sha3-224
+  maturity: stable
+  oids:
+  - 2.16.840.1.101.3.4.2.7
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 74
+    status: grover_reduced
+  refs:
+  - FIPS 202
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: SHA-3
+    parameterSetIdentifier: '256'
+    primitive: hash
+  family: SHA-3
+  id: sha3-256
+  maturity: stable
+  oids:
+  - 2.16.840.1.101.3.4.2.8
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 85
+    status: grover_reduced
+  refs:
+  - FIPS 202
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 192
+  cyclonedx:
+    algorithmFamily: SHA-3
+    parameterSetIdentifier: '384'
+    primitive: hash
+  family: SHA-3
+  id: sha3-384
+  maturity: stable
+  oids:
+  - 2.16.840.1.101.3.4.2.9
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - FIPS 202
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: SHA-3
+    parameterSetIdentifier: '512'
+    primitive: hash
+  family: SHA-3
+  id: sha3-512
+  maturity: stable
+  oids:
+  - 2.16.840.1.101.3.4.2.10
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 170
+    status: grover_reduced
+  refs:
+  - FIPS 202
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: SHA-3
+    parameterSetIdentifier: '128'
+    primitive: xof
+  family: SHA-3
+  id: shake128
+  maturity: stable
+  oids:
+  - 2.16.840.1.101.3.4.2.11
+  - 2.16.840.1.101.3.4.2.17
+  operations:
+  - hash
+  primitive: xof
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - FIPS 202
+  security_status: acceptable
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: SHA-3
+    parameterSetIdentifier: '256'
+    primitive: xof
+  family: SHA-3
+  id: shake256
+  maturity: stable
+  oids:
+  - 2.16.840.1.101.3.4.2.12
+  - 2.16.840.1.101.3.4.2.18
+  operations:
+  - hash
+  primitive: xof
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - FIPS 202
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: SHA-3
+    primitive: xof
+  family: SHA-3
+  id: cshake128
+  maturity: stable
+  operations:
+  - hash
+  primitive: xof
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - NIST SP 800-185
+  security_status: acceptable
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: SHA-3
+    primitive: xof
+  family: SHA-3
+  id: cshake256
+  maturity: stable
+  operations:
+  - hash
+  primitive: xof
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - NIST SP 800-185
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    primitive: xof
+  family: TurboSHAKE
+  id: turboshake128
+  maturity: stable
+  operations:
+  - hash
+  primitive: xof
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - RFC 9861
+  security_status: acceptable
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    primitive: xof
+  family: TurboSHAKE
+  id: turboshake256
+  maturity: stable
+  operations:
+  - hash
+  primitive: xof
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - RFC 9861
+  security_status: acceptable
+- aliases:
+  - KT128
+  - K12
+  classical_security:
+    fixed: 128
+  family: KangarooTwelve
+  id: kangarootwelve
+  maturity: stable
+  operations:
+  - hash
+  primitive: xof
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - RFC 9861
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: Ascon
+    primitive: ae
+  family: Ascon
+  id: ascon-aead128
+  iv_bits: 128
+  maturity: stable
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    key_size:
+      default: 128
+      enum:
+      - 128
+      type: int
+    tag_length:
+      default: 128
+      enum:
+      - 128
+      type: int
+  primitive: ae
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - NIST SP 800-232
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    primitive: ae
+  family: ISAP
+  id: isap-a-128a
+  iv_bits: 128
+  maturity: beta
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    key_size:
+      default: 128
+      enum:
+      - 128
+      type: int
+    tag_length:
+      default: 128
+      enum:
+      - 128
+      type: int
+  primitive: ae
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - ISAP v2 Specification (NIST LWC Finalist)
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: ZUC
+    primitive: mac
+  family: ZUC
+  id: zuc-256
+  maturity: stable
+  notes: 3GPP 256-bit integrity/MAC successor to ZUC-128; verify tag_length meets
+    target security level.
+  operations:
+  - mac
+  - mac_verify
+  params:
+    tag_length:
+      type: int
+  primitive: mac
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - ZUC-256 Specification (3GPP TR 35.919)
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: Ascon
+    primitive: hash
+  family: Ascon
+  id: ascon-hash256
+  maturity: stable
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 85
+    status: grover_reduced
+  refs:
+  - NIST SP 800-232
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: Ascon
+    primitive: xof
+  family: Ascon
+  id: ascon-xof128
+  maturity: stable
+  operations:
+  - hash
+  primitive: xof
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - NIST SP 800-232
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: Ascon
+    primitive: xof
+  family: Ascon
+  id: ascon-cxof128
+  maturity: stable
+  operations:
+  - hash
+  primitive: xof
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - NIST SP 800-232
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: SHA-3
+    primitive: hash
+  family: SHA-3
+  id: tuplehash128
+  maturity: stable
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - NIST SP 800-185
+  security_status: acceptable
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: SHA-3
+    primitive: hash
+  family: SHA-3
+  id: tuplehash256
+  maturity: stable
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - NIST SP 800-185
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: SHA-3
+    primitive: hash
+  family: SHA-3
+  id: parallelhash128
+  maturity: stable
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - NIST SP 800-185
+  security_status: acceptable
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: SHA-3
+    primitive: hash
+  family: SHA-3
+  id: parallelhash256
+  maturity: stable
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - NIST SP 800-185
+  security_status: acceptable
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: BLAKE2
+    primitive: hash
+  family: BLAKE2
+  id: blake2b
+  maturity: stable
+  oids:
+  - 1.3.6.1.4.1.1722.12.2.1
+  operations:
+  - hash
+  - mac
+  params:
+    digest_size:
+      type: int
+  primitive: hash
+  quantum:
+    effective_bits: 170
+    status: grover_reduced
+  refs:
+  - RFC 7693
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: BLAKE2
+    primitive: hash
+  family: BLAKE2
+  id: blake2s
+  maturity: stable
+  oids:
+  - 1.3.6.1.4.1.1722.12.2.2
+  operations:
+  - hash
+  - mac
+  params:
+    digest_size:
+      type: int
+  primitive: hash
+  quantum:
+    effective_bits: 85
+    status: grover_reduced
+  refs:
+  - RFC 7693
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: BLAKE3
+    primitive: hash
+  family: BLAKE3
+  id: blake3
+  maturity: stable
+  operations:
+  - hash
+  - mac
+  - key_derivation
+  primitive: hash
+  quantum:
+    effective_bits: 85
+    status: grover_reduced
+  refs:
+  - BLAKE3 Specification
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 80
+  cyclonedx:
+    algorithmFamily: RIPEMD
+    primitive: hash
+  family: RIPEMD
+  id: ripemd-160
+  maturity: stable
+  oids:
+  - 1.3.36.3.2.1
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 53
+    status: grover_reduced
+  refs:
+  - ISO/IEC 10118-3
+  security_status: legacy
+- accepts_bit_width: false
+  classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: Whirlpool
+    primitive: hash
+  family: Whirlpool
+  id: whirlpool
+  maturity: stable
+  oids:
+  - 1.0.10118.3.0.55
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 170
+    status: grover_reduced
+  refs:
+  - ISO/IEC 10118-3
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: SM3
+    primitive: hash
+  family: SM3
+  id: sm3
+  maturity: stable
+  oids:
+  - 1.2.156.10197.1.401
+  operations:
+  - hash
+  primitive: hash
+  quantum:
+    effective_bits: 85
+    status: grover_reduced
+  refs:
+  - GM/T 0004-2012
+  - ISO/IEC 10118-3
+  security_status: acceptable
+- accepts_bit_width: false
+  cyclonedx:
+    primitive: other
+  family: CRC
+  id: crc32
+  maturity: stable
+  operations:
+  - hash
+  primitive: other
+  quantum:
+    status: not_applicable
+  refs:
+  - IEEE 802.3
+- accepts_bit_width: false
+  cyclonedx:
+    primitive: other
+  family: CRC
+  id: crc64
+  maturity: stable
+  operations:
+  - hash
+  primitive: other
+  quantum:
+    status: not_applicable
+  refs:
+  - ECMA-182
+- cyclonedx:
+    primitive: other
+  family: xxHash
+  id: xxhash
+  maturity: stable
+  operations:
+  - hash
+  primitive: other
+  quantum:
+    status: not_applicable
+  refs:
+  - xxHash Specification
+- cyclonedx:
+    primitive: other
+  family: MurmurHash
+  id: murmur3
+  maturity: stable
+  operations:
+  - hash
+  primitive: other
+  quantum:
+    status: not_applicable
+  refs:
+  - SMHasher
+- accepts_bit_width: false
+  cyclonedx:
+    primitive: other
+  family: Adler32
+  id: adler32
+  maturity: stable
+  operations:
+  - hash
+  primitive: other
+  quantum:
+    status: not_applicable
+  refs:
+  - RFC 1950
+- accepts_bit_width: false
+  cyclonedx:
+    primitive: other
+  family: FNV
+  id: fnv1a
+  maturity: stable
+  operations:
+  - hash
+  primitive: other
+  quantum:
+    status: not_applicable
+  refs:
+  - draft-eastlake-fnv
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: HMAC
+    primitive: mac
+  family: HMAC
+  id: hmac
+  maturity: stable
+  notes: HMAC security status and protocol codepoints (COSE alg 5/6/7, JOSE HS256/HS384/HS512)
+    depend on params.hash; see algorithms/aliases/ for codepoint mappings.
+  oid_by_params:
+  - oid: 1.2.840.113549.2.7
+    when:
+      hash: sha-1
+  - oid: 1.3.6.1.5.5.8.1.2
+    when:
+      hash: sha-1
+  - oid: 1.2.840.113549.2.8
+    when:
+      hash: sha-224
+  - oid: 1.2.840.113549.2.9
+    when:
+      hash: sha-256
+  - oid: 1.2.840.113549.2.10
+    when:
+      hash: sha-384
+  - oid: 1.2.840.113549.2.11
+    when:
+      hash: sha-512
+  - oid: 2.16.840.1.101.3.4.2.13
+    when:
+      hash: sha3-224
+  - oid: 2.16.840.1.101.3.4.2.14
+    when:
+      hash: sha3-256
+  - oid: 2.16.840.1.101.3.4.2.15
+    when:
+      hash: sha3-384
+  - oid: 2.16.840.1.101.3.4.2.16
+    when:
+      hash: sha3-512
+  oids:
+  - 1.2.840.113549.2.7
+  - 1.3.6.1.5.5.8.1.2
+  - 1.2.840.113549.2.8
+  - 1.2.840.113549.2.9
+  - 1.2.840.113549.2.10
+  - 1.2.840.113549.2.11
+  - 2.16.840.1.101.3.4.2.13
+  - 2.16.840.1.101.3.4.2.14
+  - 2.16.840.1.101.3.4.2.15
+  - 2.16.840.1.101.3.4.2.16
+  operations:
+  - mac
+  - mac_verify
+  params:
+    hash:
+      default: sha-256
+      type: hash_ref
+    key_size:
+      type: int
+  primitive: mac
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - FIPS 198-1
+  - RFC 2104
+  - RFC 6151
+  - RFC 4231
+  - FIPS 202
+- classical_security:
+    by_key_size:
+      '128': 128
+      '192': 192
+      '256': 256
+  cyclonedx:
+    algorithmFamily: CMAC
+    primitive: mac
+  family: CMAC
+  id: cmac
+  maturity: stable
+  operations:
+  - mac
+  - mac_verify
+  params:
+    algorithm:
+      default: aes
+      type: algorithm_ref
+    key_size:
+      default: 128
+      type: int
+  primitive: mac
+  quantum:
+    effective_bits:
+      by_key_size:
+        '128': 64
+        '192': 96
+        '256': 128
+    status: grover_reduced
+  refs:
+  - NIST SP 800-38B
+- classical_security:
+    by_key_size:
+      '128': 128
+      '192': 192
+      '256': 256
+  cyclonedx:
+    primitive: mac
+  family: GMAC
+  id: gmac
+  maturity: stable
+  notes: AES-GMAC per NIST SP 800-38D; requires a unique nonce per message under a
+    given key.
+  operations:
+  - mac
+  - mac_verify
+  params:
+    key_size:
+      default: 128
+      type: int
+  primitive: mac
+  quantum:
+    effective_bits:
+      by_key_size:
+        '128': 64
+        '192': 96
+        '256': 128
+    status: grover_reduced
+  refs:
+  - NIST SP 800-38D
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    primitive: mac
+  family: KMAC
+  id: kmac128
+  maturity: stable
+  oids:
+  - 2.16.840.1.101.3.4.2.19
+  operations:
+  - mac
+  - mac_verify
+  - key_derivation
+  primitive: mac
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - NIST SP 800-185
+  security_status: acceptable
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    primitive: mac
+  family: KMAC
+  id: kmac256
+  maturity: stable
+  oids:
+  - 2.16.840.1.101.3.4.2.20
+  operations:
+  - mac
+  - mac_verify
+  - key_derivation
+  primitive: mac
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - NIST SP 800-185
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: Poly1305
+    primitive: mac
+  family: Poly1305
+  id: poly1305
+  maturity: stable
+  notes: One-time authenticator per RFC 8439; requires a unique key per message.
+  operations:
+  - mac
+  - mac_verify
+  primitive: mac
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - RFC 8439
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: SipHash
+    primitive: mac
+  family: SipHash
+  id: siphash
+  maturity: stable
+  notes: Keyed PRF/short-input MAC; default SipHash-2-4 produces a 64-bit tag intended
+    for hash-table protection rather than long-term message authentication.
+  operations:
+  - mac
+  - mac_verify
+  primitive: mac
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - Aumasson-Bernstein 2012
+  security_status: acceptable
+- family: CBC-MAC
+  id: cbc-mac
+  maturity: stable
+  notes: Depends on the underlying block cipher; raw CBC-MAC is unsafe for variable-length
+    messages without padding or keying extensions such as CMAC.
+  operations:
+  - mac
+  - mac_verify
+  params:
+    algorithm:
+      type: algorithm_ref
+    key_size:
+      type: int
+  primitive: mac
+  quantum:
+    status: unknown
+  refs:
+  - ISO/IEC 9797-1
+  - FIPS 113
+- classical_security:
+    fixed: 128
+  family: GHASH
+  id: ghash
+  maturity: stable
+  operations:
+  - mac
+  - mac_verify
+  primitive: mac
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - NIST SP 800-38D
+- classical_security:
+    fixed: 128
+  family: POLYVAL
+  id: polyval
+  maturity: stable
+  operations:
+  - mac
+  - mac_verify
+  primitive: mac
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - RFC 8452
+- family: HOTP
+  id: hotp
+  maturity: stable
+  notes: Strength depends on the underlying HMAC hash algorithm and truncation length.
+  operations:
+  - mac
+  - mac_verify
+  params:
+    hash:
+      default: sha-1
+      type: hash_ref
+  primitive: mac
+  quantum:
+    status: unknown
+  refs:
+  - RFC 4226
+- family: TOTP
+  id: totp
+  maturity: stable
+  notes: Strength depends on the underlying HMAC hash algorithm and truncation length.
+  operations:
+  - mac
+  - mac_verify
+  params:
+    hash:
+      default: sha-1
+      type: hash_ref
+  primitive: mac
+  quantum:
+    status: unknown
+  refs:
+  - RFC 6238
+  - RFC 4226
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: HKDF
+    primitive: kdf
+  family: HKDF
+  id: hkdf
+  maturity: stable
+  operations:
+  - key_derivation
+  params:
+    hash:
+      default: sha-256
+      type: hash_ref
+  primitive: kdf
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - RFC 5869
+  - NIST SP 800-56C Rev. 2
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: PBKDF2
+    primitive: kdf
+  family: PBKDF2
+  id: pbkdf2
+  maturity: stable
+  oids:
+  - 1.2.840.113549.1.5.12
+  operations:
+  - key_derivation
+  - password_hash
+  params:
+    credential_action:
+      type: string
+    hash:
+      default: sha-256
+      type: hash_ref
+    iterations:
+      type: int
+  primitive: kdf
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - RFC 8018
+  - NIST SP 800-132
+- cyclonedx:
+    algorithmFamily: PBKDF1
+    primitive: kdf
+  family: PBKDF1
+  id: pbkdf1
+  maturity: stable
+  operations:
+  - key_derivation
+  - password_hash
+  params:
+    hash:
+      type: hash_ref
+    iterations:
+      type: int
+  primitive: kdf
+  quantum:
+    note: Deprecated legacy KDF (MD2, MD5, or SHA-1); effective strength depends on
+      the underlying hash and output length.
+    status: grover_reduced
+  refs:
+  - RFC 8018 section 5.1
+  security_status: deprecated
+- cyclonedx:
+    primitive: kdf
+  family: EVP_BytesToKey
+  id: evp-bytestokey
+  maturity: stable
+  operations:
+  - key_derivation
+  params:
+    hash:
+      type: hash_ref
+    iterations:
+      type: int
+  primitive: kdf
+  quantum:
+    note: Deprecated legacy OpenSSL KDF; effective strength depends on the underlying
+      hash and iteration count.
+    status: grover_reduced
+  refs:
+  - OpenSSL EVP_BytesToKey documentation
+  security_status: legacy
+- cyclonedx:
+    primitive: kdf
+  family: PKCS12KDF
+  id: pkcs12-kdf
+  maturity: stable
+  notes: 'Legacy PKCS #12 KDF (RFC 7292 Appendix B); prefer PBES2 with PBKDF2 or scrypt
+    for new envelopes.'
+  operations:
+  - key_derivation
+  params:
+    hash:
+      type: hash_ref
+    iterations:
+      type: int
+  primitive: kdf
+  quantum:
+    note: 'Legacy PKCS #12 KDF; effective strength depends on the underlying hash
+      and iteration count.'
+    status: grover_reduced
+  refs:
+  - RFC 7292 Appendix B
+  security_status: legacy
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: scrypt
+    primitive: kdf
+  family: scrypt
+  id: scrypt
+  maturity: stable
+  oids:
+  - 1.3.6.1.4.1.11591.4.11
+  operations:
+  - key_derivation
+  - password_hash
+  params:
+    credential_action:
+      type: string
+    parallelism:
+      type: int
+    scrypt_n:
+      type: int
+    scrypt_r:
+      type: int
+  primitive: kdf
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - RFC 7914
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: Argon2
+    primitive: kdf
+  family: Argon2
+  id: argon2
+  maturity: stable
+  operations:
+  - password_hash
+  - key_derivation
+  parameter_sets:
+    argon2d:
+      classical_bits: 128
+      effective_bits: 64
+    argon2i:
+      classical_bits: 128
+      effective_bits: 64
+    argon2id:
+      classical_bits: 128
+      effective_bits: 64
+  params:
+    credential_action:
+      type: string
+    iterations:
+      type: int
+    memory_cost:
+      type: int
+    parallelism:
+      type: int
+  primitive: kdf
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - RFC 9106
+  security_status: acceptable
+- family: Balloon
+  id: balloon
+  maturity: stable
+  notes: Memory-hard password hashing function; effective strength depends on cost
+    parameters.
+  operations:
+  - password_hash
+  - key_derivation
+  params:
+    iterations:
+      type: int
+    memory_cost:
+      type: int
+    parallelism:
+      type: int
+  primitive: kdf
+  quantum:
+    status: grover_reduced
+  refs:
+  - Boneh, Corrigan-Gibbs, Schechter, Balloon Hashing (USENIX Security 2016)
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: bcrypt
+    primitive: kdf
+  family: bcrypt
+  id: bcrypt
+  maturity: stable
+  notes: Adaptive password hash; effective strength depends on cost parameter and
+    inputs are truncated at 72 bytes.
+  operations:
+  - password_hash
+  params:
+    bcrypt_cost:
+      type: int
+    credential_action:
+      type: string
+  primitive: kdf
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - Provos-Mazieres 1999
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    primitive: kdf
+  family: bcrypt-pbkdf
+  id: bcrypt-pbkdf
+  maturity: stable
+  operations:
+  - key_derivation
+  primitive: kdf
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - https://flak.tedunangst.com/post/bcrypt-pbkdf
+  security_status: acceptable
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: SP800-108
+    primitive: kdf
+  family: KBKDF
+  id: kbkdf
+  maturity: stable
+  operations:
+  - key_derivation
+  primitive: kdf
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - NIST SP 800-108 Rev. 1
+  security_status: acceptable
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    primitive: kdf
+  family: ConcatKDF
+  id: concat-kdf
+  maturity: stable
+  operations:
+  - key_derivation
+  primitive: kdf
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - NIST SP 800-56A Rev. 3
+  - NIST SP 800-56C Rev. 2
+  security_status: acceptable
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    primitive: kdf
+  family: SSKDF
+  id: sskdf
+  maturity: stable
+  operations:
+  - key_derivation
+  primitive: kdf
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - NIST SP 800-56C Rev. 2
+  security_status: acceptable
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    primitive: kdf
+  family: X9.63-KDF
+  id: ans-x963-kdf
+  maturity: stable
+  notes: Superseded for new designs by NIST SP 800-56C Rev. 2 single-step KDFs (SSKDF/ConcatKDF);
+    retained for SEC 1/ECIES compatibility.
+  operations:
+  - key_derivation
+  primitive: kdf
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - ANSI X9.63
+  - SEC 1
+  security_status: legacy
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    primitive: kdf
+  family: TLS-PRF
+  id: tls-prf
+  maturity: stable
+  operations:
+  - key_derivation
+  params:
+    tls_version:
+      enum:
+      - tls10-11
+      - tls12
+      type: string
+  primitive: kdf
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - RFC 5246
+- classical_security:
+    fixed: 56
+  cyclonedx:
+    algorithmFamily: PBES1
+    primitive: kdf
+  family: PBES1
+  id: pbes1
+  maturity: stable
+  oids:
+  - 1.2.840.113549.1.5.1
+  - 1.2.840.113549.1.5.3
+  - 1.2.840.113549.1.5.4
+  - 1.2.840.113549.1.5.6
+  - 1.2.840.113549.1.5.10
+  - 1.2.840.113549.1.5.11
+  operations:
+  - encrypt
+  - decrypt
+  - key_derivation
+  params:
+    cipher:
+      type: algorithm_ref
+    hash:
+      type: hash_ref
+  primitive: kdf
+  quantum:
+    effective_bits: 28
+    status: grover_reduced
+  refs:
+  - RFC 8018
+  security_status: deprecated
+- classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: PBES2
+    primitive: kdf
+  family: PBES2
+  id: pbes2
+  maturity: stable
+  oids:
+  - 1.2.840.113549.1.5.13
+  operations:
+  - encrypt
+  - decrypt
+  - key_derivation
+  params:
+    hash:
+      type: hash_ref
+    iterations:
+      type: int
+    key_size:
+      type: int
+  primitive: kdf
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - RFC 8018
+- accepts_bit_width: true
+  classical_security:
+    by_key_size:
+      '1024': 80
+      '15360': 256
+      '2048': 112
+      '3072': 128
+      '4096': 152
+      '7680': 192
+      '8192': 192
+  codepoints:
+    pgp_pubkey_alg:
+    - 1
+    - 2
+    - 3
+  cyclonedx:
+    primitive: pke
+  family: RSA
+  id: rsa
+  maturity: stable
+  oids:
+  - 1.2.840.113549.1.1.1
+  - 2.5.8.1.1
+  operations:
+  - encrypt
+  - decrypt
+  - sign
+  - verify
+  - key_transport
+  - key_generation
+  params:
+    hash:
+      type: hash_ref
+    key_size:
+      enum:
+      - 1024
+      - 2048
+      - 3072
+      - 4096
+      - 7680
+      - 8192
+      - 15360
+      required: true
+      type: int
+    padding:
+      enum:
+      - pkcs1v15
+      - oaep
+      - pss
+      - pkcs7
+      - zero
+      - ansix923
+      - iso10126
+      - none
+      type: string
+  primary_oid: 1.2.840.113549.1.1.1
+  primitive: pke
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 8017
+  - FIPS 186-5
+  - NIST SP 800-57 Part 1 Rev. 5
+  spki:
+    encoding: rsa
+- accepts_bit_width: true
+  classical_security:
+    by_key_size:
+      '1024': 80
+      '15360': 256
+      '2048': 112
+      '3072': 128
+      '4096': 152
+      '7680': 192
+  cyclonedx:
+    algorithmFamily: RSAES-PKCS1
+    padding: pkcs1v15
+    primitive: pke
+  family: RSA
+  id: rsaes-pkcs1-v1-5
+  maturity: stable
+  operations:
+  - encrypt
+  - decrypt
+  - key_transport
+  params:
+    key_size:
+      required: true
+      type: int
+    padding:
+      default: pkcs1v15
+      enum:
+      - pkcs1v15
+      - oaep
+      - pss
+      - pkcs7
+      - zero
+      - ansix923
+      - iso10126
+      - none
+      type: string
+  primitive: pke
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 8017
+  security_status: deprecated
+  spki:
+    encoding: rsa
+- accepts_bit_width: true
+  classical_security:
+    by_key_size:
+      '1024': 80
+      '15360': 256
+      '2048': 112
+      '3072': 128
+      '4096': 152
+      '7680': 192
+  cyclonedx:
+    algorithmFamily: RSAES-OAEP
+    padding: oaep
+    primitive: pke
+  family: RSA
+  id: rsaes-oaep
+  maturity: stable
+  oids:
+  - 1.2.840.113549.1.1.7
+  operations:
+  - encrypt
+  - decrypt
+  - key_transport
+  params:
+    hash:
+      default: sha-1
+      type: hash_ref
+    key_size:
+      required: true
+      type: int
+    mgf_hash:
+      default: sha-1
+      type: hash_ref
+    padding:
+      default: oaep
+      enum:
+      - pkcs1v15
+      - oaep
+      - pss
+      - pkcs7
+      - zero
+      - ansix923
+      - iso10126
+      - none
+      type: string
+  primitive: pke
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 8017
+  - NIST SP 800-56B Rev. 2
+  security_status: acceptable
+  spki:
+    encoding: rsa
+- accepts_bit_width: true
+  classical_security:
+    by_key_size:
+      '1024': 80
+      '15360': 256
+      '2048': 112
+      '3072': 128
+      '4096': 152
+      '7680': 192
+  codepoints:
+    jose_alg: RS256
+  cyclonedx:
+    algorithmFamily: RSASSA-PKCS1
+    padding: pkcs1v15
+    primitive: signature
+  family: RSA
+  id: rsassa-pkcs1-v1-5
+  maturity: stable
+  oids:
+  - 1.2.840.113549.1.1.2
+  - 1.2.840.113549.1.1.3
+  - 1.2.840.113549.1.1.4
+  - 1.2.840.113549.1.1.5
+  - 1.2.840.113549.1.1.11
+  - 1.2.840.113549.1.1.12
+  - 1.2.840.113549.1.1.13
+  - 1.2.840.113549.1.1.14
+  - 1.2.840.113549.1.1.15
+  - 1.2.840.113549.1.1.16
+  - 1.3.14.3.2.29
+  - 2.16.840.1.101.3.4.3.13
+  - 2.16.840.1.101.3.4.3.14
+  - 2.16.840.1.101.3.4.3.15
+  - 2.16.840.1.101.3.4.3.16
+  operations:
+  - sign
+  - verify
+  params:
+    hash:
+      default: sha-256
+      type: hash_ref
+    key_size:
+      required: true
+      type: int
+    padding:
+      default: pkcs1v15
+      enum:
+      - pkcs1v15
+      - oaep
+      - pss
+      - pkcs7
+      - zero
+      - ansix923
+      - iso10126
+      - none
+      type: string
+  primitive: signature
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 8017
+  - FIPS 186-5
+  security_status: acceptable
+  spki:
+    encoding: rsa
+- accepts_bit_width: true
+  classical_security:
+    by_key_size:
+      '1024': 80
+      '15360': 256
+      '2048': 112
+      '3072': 128
+      '4096': 152
+      '7680': 192
+  codepoints:
+    jose_alg: PS256
+  cyclonedx:
+    algorithmFamily: RSASSA-PSS
+    primitive: signature
+  family: RSA
+  id: rsassa-pss
+  maturity: stable
+  oids:
+  - 1.2.840.113549.1.1.10
+  operations:
+  - sign
+  - verify
+  params:
+    hash:
+      default: sha-256
+      type: hash_ref
+    key_size:
+      required: true
+      type: int
+    mgf_hash:
+      default: sha-256
+      type: hash_ref
+    padding:
+      default: pss
+      enum:
+      - pkcs1v15
+      - oaep
+      - pss
+      - pkcs7
+      - zero
+      - ansix923
+      - iso10126
+      - none
+      type: string
+  primitive: signature
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 8017
+  - RFC 4055
+  - FIPS 186-5
+  security_status: acceptable
+  spki:
+    encoding: rsa
+- accepts_bit_width: true
+  classical_security:
+    by_key_size:
+      '2048': 112
+      '3072': 128
+      '4096': 152
+  cyclonedx:
+    primitive: kem
+  family: RSA
+  id: rsa-kem
+  maturity: stable
+  oids:
+  - 1.2.840.113549.1.9.16.3.14
+  operations:
+  - encapsulate
+  - decapsulate
+  params:
+    key_size:
+      required: true
+      type: int
+  primitive: kem
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5990
+  - ISO/IEC 18033-2
+  security_status: acceptable
+  spki:
+    encoding: rsa
+- accepts_bit_width: true
+  classical_security:
+    by_key_size:
+      '1024': 80
+      '2048': 112
+      '3072': 128
+  codepoints:
+    pgp_pubkey_alg:
+    - 17
+  cyclonedx:
+    algorithmFamily: DSA
+    primitive: signature
+  family: DSA
+  id: dsa
+  maturity: stable
+  oids:
+  - 1.2.840.10040.4.1
+  - 1.2.840.10040.4.3
+  - 1.3.14.3.2.12
+  - 1.3.14.3.2.13
+  - 2.16.840.1.101.3.4.3.1
+  - 2.16.840.1.101.3.4.3.2
+  - 2.16.840.1.101.3.4.3.3
+  - 2.16.840.1.101.3.4.3.4
+  operations:
+  - sign
+  - verify
+  - key_generation
+  params:
+    hash:
+      default: sha-256
+      type: hash_ref
+    input:
+      enum:
+      - message
+      - prehashed
+      type: string
+    key_size:
+      default: 2048
+      type: int
+    signature_encoding:
+      enum:
+      - der
+      - ieee-p1363
+      type: string
+  primitive: signature
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - FIPS 186-4
+  - FIPS 186-5
+  security_status: deprecated
+- accepts_bit_width: true
+  classical_security:
+    by_key_size:
+      '1024': 80
+      '2048': 112
+      '3072': 128
+      '4096': 152
+      '6144': 176
+      '8192': 192
+  cyclonedx:
+    algorithmFamily: FFDH
+    primitive: key-agree
+  family: DH
+  id: dh
+  maturity: stable
+  oids:
+  - 1.2.840.113549.1.3.1
+  - 1.2.840.10046.2.1
+  operations:
+  - key_agreement
+  - key_generation
+  params:
+    key_size:
+      default: 2048
+      type: int
+  primitive: key-agree
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 7919
+  - NIST SP 800-56A Rev. 3
+- accepts_bit_width: true
+  classical_security:
+    by_key_size:
+      '2048': 112
+      '3072': 128
+      '4096': 152
+      '6144': 176
+      '8192': 192
+  cyclonedx:
+    algorithmFamily: FFDH
+    primitive: key-agree
+  family: DH
+  id: ffdh
+  maturity: stable
+  operations:
+  - key_agreement
+  - key_generation
+  params:
+    key_size:
+      default: 2048
+      type: int
+  primitive: key-agree
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 7919
+  - NIST SP 800-56A Rev. 3
+- accepts_bit_width: true
+  classical_security:
+    by_key_size:
+      '1024': 80
+      '2048': 112
+      '3072': 128
+  codepoints:
+    pgp_pubkey_alg:
+    - 16
+  cyclonedx:
+    algorithmFamily: ElGamal
+    primitive: pke
+  family: ElGamal
+  id: elgamal
+  maturity: stable
+  notes: Deprecated by OpenPGP RFC 9580, which forbids new ElGamal key generation
+    and encryption.
+  oids:
+  - 1.3.14.7.2.1.1
+  operations:
+  - encrypt
+  - decrypt
+  - key_generation
+  primitive: pke
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 4880
+  - IEEE P1363
+  - RFC 9580
+  security_status: deprecated
+- accepts_bit_width: true
+  classical_security:
+    by_curve:
+      brainpoolp256r1: 128
+      brainpoolp384r1: 192
+      brainpoolp512r1: 256
+      secp192r1: 96
+      secp224r1: 112
+      secp256k1: 128
+      secp256r1: 128
+      secp384r1: 192
+      secp521r1: 256
+  cyclonedx:
+    primitive: key-agree
+  family: EC
+  id: ec
+  maturity: stable
+  oids:
+  - 1.2.840.10045.2.1
+  operations:
+  - key_generation
+  - sign
+  - verify
+  - key_agreement
+  params:
+    curve:
+      default: secp256r1
+      type: curve_ref
+    key_size:
+      type: int
+  primitive: key-agree
+  provider_default_curves:
+    AndroidOpenSSL: secp256r1
+    Conscrypt: secp256r1
+    GmsCore_OpenSSL: secp256r1
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - FIPS 186-5
+  - RFC 5480
+- accepts_bit_width: true
+  classical_security:
+    by_curve:
+      brainpoolp256r1: 128
+      brainpoolp384r1: 192
+      brainpoolp512r1: 256
+      secp192r1: 96
+      secp224r1: 112
+      secp256k1: 128
+      secp256r1: 128
+      secp384r1: 192
+      secp521r1: 256
+  codepoints:
+    cose_alg: -7
+    jose_alg: ES256
+    pgp_pubkey_alg:
+    - 19
+  cyclonedx:
+    algorithmFamily: ECDSA
+    primitive: signature
+  family: ECDSA
+  id: ecdsa
+  maturity: stable
+  oids:
+  - 1.2.840.10045.4.1
+  - 1.2.840.10045.4.3.1
+  - 1.2.840.10045.4.3.2
+  - 1.2.840.10045.4.3.3
+  - 1.2.840.10045.4.3.4
+  - 2.16.840.1.101.3.4.3.9
+  - 2.16.840.1.101.3.4.3.10
+  - 2.16.840.1.101.3.4.3.11
+  - 2.16.840.1.101.3.4.3.12
+  operations:
+  - sign
+  - verify
+  - key_generation
+  params:
+    curve:
+      default: secp256r1
+      type: curve_ref
+    hash:
+      default: sha-256
+      type: hash_ref
+    input:
+      enum:
+      - message
+      - prehashed
+      type: string
+    signature_encoding:
+      enum:
+      - der
+      - ieee-p1363
+      type: string
+  primitive: signature
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - FIPS 186-5
+  - ANSI X9.62
+  - RFC 5758
+- accepts_bit_width: true
+  classical_security:
+    by_curve:
+      secp224r1: 112
+      secp256r1: 128
+      secp384r1: 192
+      secp521r1: 256
+      x25519: 128
+      x448: 224
+  codepoints:
+    pgp_pubkey_alg:
+    - 18
+  cyclonedx:
+    algorithmFamily: ECDH
+    primitive: key-agree
+  family: ECDH
+  id: ecdh
+  maturity: stable
+  oids:
+  - 1.3.132.1.12
+  - 1.3.132.1.11.0
+  - 1.3.132.1.11.1
+  - 1.3.132.1.11.2
+  - 1.3.132.1.11.3
+  - 1.3.133.16.840.63.0.2
+  - 1.3.133.16.840.63.0.3
+  operations:
+  - key_agreement
+  - key_generation
+  params:
+    curve:
+      default: secp256r1
+      type: curve_ref
+  primitive: key-agree
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - NIST SP 800-56A Rev. 3
+  - RFC 5480
+- classical_security:
+    by_curve:
+      secp256r1: 128
+      secp384r1: 192
+      secp521r1: 256
+  cyclonedx:
+    algorithmFamily: ECIES
+    primitive: pke
+  family: ECIES
+  id: ecies
+  maturity: stable
+  operations:
+  - encrypt
+  - decrypt
+  params:
+    curve:
+      default: secp256r1
+      type: curve_ref
+    hash:
+      type: hash_ref
+  primitive: pke
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - SEC 1 v2.0
+  - ISO/IEC 18033-2
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  codepoints:
+    pgp_pubkey_alg:
+    - 25
+    tls_group: 29
+  cyclonedx:
+    algorithmFamily: ECDH
+    curve: other/Curve25519
+    primitive: key-agree
+  family: ECDH
+  id: x25519
+  maturity: stable
+  oids:
+  - 1.3.101.110
+  operations:
+  - key_agreement
+  - key_generation
+  params:
+    curve:
+      default: x25519
+      enum:
+      - x25519
+      type: curve_ref
+  primitive: key-agree
+  provider_default_curves:
+    AndroidOpenSSL: x25519
+    Conscrypt: x25519
+    GmsCore_OpenSSL: x25519
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 7748
+  - RFC 8410
+  - NIST SP 800-186
+  security_status: acceptable
+  spki:
+    encoding: raw_fixed
+    params_absent: true
+    raw_key_bytes: 32
+- accepts_bit_width: false
+  classical_security:
+    fixed: 224
+  codepoints:
+    tls_group: 30
+  cyclonedx:
+    algorithmFamily: ECDH
+    curve: other/Curve448
+    primitive: key-agree
+  family: ECDH
+  id: x448
+  maturity: stable
+  oids:
+  - 1.3.101.111
+  operations:
+  - key_agreement
+  - key_generation
+  primitive: key-agree
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 7748
+  - RFC 8410
+  - NIST SP 800-186
+  security_status: acceptable
+  spki:
+    encoding: raw_fixed
+    params_absent: true
+    raw_key_bytes: 56
+- accepts_bit_width: false
+  classical_security:
+    by_curve:
+      ed25519: 128
+      ed448: 224
+  codepoints:
+    cose_alg: -8
+    jose_alg: EdDSA
+  cyclonedx:
+    algorithmFamily: EdDSA
+    primitive: signature
+  family: EdDSA
+  id: eddsa
+  maturity: stable
+  operations:
+  - sign
+  - verify
+  - key_generation
+  params:
+    curve:
+      default: ed25519
+      type: curve_ref
+  primitive: signature
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 8032
+  - FIPS 186-5
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  codepoints:
+    cose_alg: -8
+    pgp_pubkey_alg:
+    - 22
+    - 27
+    tls_sigalg: 2055
+  cyclonedx:
+    algorithmFamily: EdDSA
+    curve: other/Ed25519
+    primitive: signature
+  family: EdDSA
+  id: ed25519
+  maturity: stable
+  oids:
+  - 1.3.101.112
+  - 1.3.6.1.4.1.11591.4.15
+  operations:
+  - sign
+  - verify
+  - key_generation
+  primary_oid: 1.3.101.112
+  primitive: signature
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 8032
+  - RFC 8410
+  - FIPS 186-5
+  security_status: acceptable
+  spki:
+    encoding: raw_fixed
+    params_absent: true
+    raw_key_bytes: 32
+- accepts_bit_width: false
+  classical_security:
+    fixed: 224
+  codepoints:
+    tls_sigalg: 2056
+  cyclonedx:
+    algorithmFamily: EdDSA
+    curve: other/Ed448
+    primitive: signature
+  family: EdDSA
+  id: ed448
+  maturity: stable
+  oids:
+  - 1.3.101.113
+  operations:
+  - sign
+  - verify
+  - key_generation
+  primitive: signature
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 8032
+  - RFC 8410
+  - FIPS 186-5
+  security_status: acceptable
+  spki:
+    encoding: raw_fixed
+    params_absent: true
+    raw_key_bytes: 57
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: SM2
+    primitive: signature
+  family: SM2
+  id: sm2
+  maturity: stable
+  oids:
+  - 1.2.156.10197.1.301
+  - 1.2.156.10197.1.501
+  operations:
+  - sign
+  - verify
+  - key_agreement
+  - encrypt
+  - decrypt
+  primitive: signature
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - ISO/IEC 14888-3
+  - GB/T 32918
+  security_status: acceptable
+- assumptions:
+  - lattice.cyclotomic.mlwe
+  classical_security:
+    fixed: 192
+  codepoints:
+    tls_group: 513
+  cyclonedx:
+    algorithmFamily: ML-KEM
+    parameterSetIdentifier: ML-KEM-768
+    primitive: kem
+  family: ML-KEM
+  id: ml-kem
+  maturity: stable
+  nist_level: 3
+  oids:
+  - 2.16.840.1.101.3.4.4.1
+  - 2.16.840.1.101.3.4.4.2
+  - 2.16.840.1.101.3.4.4.3
+  operations:
+  - key_generation
+  - encapsulate
+  - decapsulate
+  parameter_sets:
+    ML-KEM-1024:
+      classical_bits: 256
+      cyclonedx:
+        algorithmFamily: ML-KEM
+        parameterSetIdentifier: ML-KEM-1024
+        primitive: kem
+      effective_bits: 256
+      nist_level: 5
+      oid: 2.16.840.1.101.3.4.4.3
+    ML-KEM-512:
+      classical_bits: 128
+      cyclonedx:
+        algorithmFamily: ML-KEM
+        parameterSetIdentifier: ML-KEM-512
+        primitive: kem
+      effective_bits: 128
+      nist_level: 1
+      oid: 2.16.840.1.101.3.4.4.1
+    ML-KEM-768:
+      classical_bits: 192
+      cyclonedx:
+        algorithmFamily: ML-KEM
+        parameterSetIdentifier: ML-KEM-768
+        primitive: kem
+      effective_bits: 192
+      nist_level: 3
+      oid: 2.16.840.1.101.3.4.4.2
+  primitive: kem
+  quantum:
+    effective_bits: 192
+    status: pq_safe
+  refs:
+  - FIPS 203
+  - draft-ietf-lamps-kyber-certificates
+  security_status: acceptable
+- assumptions:
+  - lattice.cyclotomic.mlwe
+  - lattice.cyclotomic.msis
+  classical_security:
+    fixed: 192
+  cyclonedx:
+    algorithmFamily: ML-DSA
+    parameterSetIdentifier: ML-DSA-65
+    primitive: signature
+  family: ML-DSA
+  id: ml-dsa
+  maturity: stable
+  nist_level: 3
+  oids:
+  - 2.16.840.1.101.3.4.3.17
+  - 2.16.840.1.101.3.4.3.18
+  - 2.16.840.1.101.3.4.3.19
+  - 2.16.840.1.101.3.4.3.32
+  - 2.16.840.1.101.3.4.3.33
+  - 2.16.840.1.101.3.4.3.34
+  operations:
+  - key_generation
+  - sign
+  - verify
+  parameter_sets:
+    HashML-DSA-44-with-SHA512:
+      classical_bits: 128
+      cyclonedx:
+        algorithmFamily: ML-DSA
+        parameterSetIdentifier: ML-DSA-44
+        primitive: signature
+      effective_bits: 128
+      nist_level: 2
+      oid: 2.16.840.1.101.3.4.3.32
+    HashML-DSA-65-with-SHA512:
+      classical_bits: 192
+      cyclonedx:
+        algorithmFamily: ML-DSA
+        parameterSetIdentifier: ML-DSA-65
+        primitive: signature
+      effective_bits: 192
+      nist_level: 3
+      oid: 2.16.840.1.101.3.4.3.33
+    HashML-DSA-87-with-SHA512:
+      classical_bits: 256
+      cyclonedx:
+        algorithmFamily: ML-DSA
+        parameterSetIdentifier: ML-DSA-87
+        primitive: signature
+      effective_bits: 256
+      nist_level: 5
+      oid: 2.16.840.1.101.3.4.3.34
+    ML-DSA-44:
+      classical_bits: 128
+      cyclonedx:
+        algorithmFamily: ML-DSA
+        parameterSetIdentifier: ML-DSA-44
+        primitive: signature
+      effective_bits: 128
+      nist_level: 2
+      oid: 2.16.840.1.101.3.4.3.17
+    ML-DSA-65:
+      classical_bits: 192
+      cyclonedx:
+        algorithmFamily: ML-DSA
+        parameterSetIdentifier: ML-DSA-65
+        primitive: signature
+      effective_bits: 192
+      nist_level: 3
+      oid: 2.16.840.1.101.3.4.3.18
+    ML-DSA-87:
+      classical_bits: 256
+      cyclonedx:
+        algorithmFamily: ML-DSA
+        parameterSetIdentifier: ML-DSA-87
+        primitive: signature
+      effective_bits: 256
+      nist_level: 5
+      oid: 2.16.840.1.101.3.4.3.19
+  primitive: signature
+  quantum:
+    effective_bits: 192
+    status: pq_safe
+  refs:
+  - FIPS 204
+  - RFC 9881
+  security_status: acceptable
+- assumptions:
+  - hash.generic.spr
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: SLH-DSA
+    primitive: signature
+  family: SLH-DSA
+  id: slh-dsa
+  maturity: stable
+  nist_level: 1
+  oids:
+  - 2.16.840.1.101.3.4.3.20
+  - 2.16.840.1.101.3.4.3.21
+  - 2.16.840.1.101.3.4.3.22
+  - 2.16.840.1.101.3.4.3.23
+  - 2.16.840.1.101.3.4.3.24
+  - 2.16.840.1.101.3.4.3.25
+  - 2.16.840.1.101.3.4.3.26
+  - 2.16.840.1.101.3.4.3.27
+  - 2.16.840.1.101.3.4.3.28
+  - 2.16.840.1.101.3.4.3.29
+  - 2.16.840.1.101.3.4.3.30
+  - 2.16.840.1.101.3.4.3.31
+  - 2.16.840.1.101.3.4.3.35
+  - 2.16.840.1.101.3.4.3.36
+  - 2.16.840.1.101.3.4.3.37
+  - 2.16.840.1.101.3.4.3.38
+  - 2.16.840.1.101.3.4.3.39
+  - 2.16.840.1.101.3.4.3.40
+  - 2.16.840.1.101.3.4.3.41
+  - 2.16.840.1.101.3.4.3.42
+  - 2.16.840.1.101.3.4.3.43
+  - 2.16.840.1.101.3.4.3.44
+  - 2.16.840.1.101.3.4.3.45
+  - 2.16.840.1.101.3.4.3.46
+  operations:
+  - key_generation
+  - sign
+  - verify
+  parameter_sets:
+    HashSLH-DSA-SHA2-128f-with-SHA256:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+      oid: 2.16.840.1.101.3.4.3.36
+    HashSLH-DSA-SHA2-128s-with-SHA256:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+      oid: 2.16.840.1.101.3.4.3.35
+    HashSLH-DSA-SHA2-192f-with-SHA512:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+      oid: 2.16.840.1.101.3.4.3.38
+    HashSLH-DSA-SHA2-192s-with-SHA512:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+      oid: 2.16.840.1.101.3.4.3.37
+    HashSLH-DSA-SHA2-256f-with-SHA512:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+      oid: 2.16.840.1.101.3.4.3.40
+    HashSLH-DSA-SHA2-256s-with-SHA512:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+      oid: 2.16.840.1.101.3.4.3.39
+    HashSLH-DSA-SHAKE-128f-with-SHAKE128:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+      oid: 2.16.840.1.101.3.4.3.42
+    HashSLH-DSA-SHAKE-128s-with-SHAKE128:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+      oid: 2.16.840.1.101.3.4.3.41
+    HashSLH-DSA-SHAKE-192f-with-SHAKE256:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+      oid: 2.16.840.1.101.3.4.3.44
+    HashSLH-DSA-SHAKE-192s-with-SHAKE256:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+      oid: 2.16.840.1.101.3.4.3.43
+    HashSLH-DSA-SHAKE-256f-with-SHAKE256:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+      oid: 2.16.840.1.101.3.4.3.46
+    HashSLH-DSA-SHAKE-256s-with-SHAKE256:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+      oid: 2.16.840.1.101.3.4.3.45
+    SLH-DSA-SHA2-128f:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+      oid: 2.16.840.1.101.3.4.3.21
+    SLH-DSA-SHA2-128s:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+      oid: 2.16.840.1.101.3.4.3.20
+    SLH-DSA-SHA2-192f:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+      oid: 2.16.840.1.101.3.4.3.23
+    SLH-DSA-SHA2-192s:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+      oid: 2.16.840.1.101.3.4.3.22
+    SLH-DSA-SHA2-256f:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+      oid: 2.16.840.1.101.3.4.3.25
+    SLH-DSA-SHA2-256s:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+      oid: 2.16.840.1.101.3.4.3.24
+    SLH-DSA-SHAKE-128f:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+      oid: 2.16.840.1.101.3.4.3.27
+    SLH-DSA-SHAKE-128s:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+      oid: 2.16.840.1.101.3.4.3.26
+    SLH-DSA-SHAKE-192f:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+      oid: 2.16.840.1.101.3.4.3.29
+    SLH-DSA-SHAKE-192s:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+      oid: 2.16.840.1.101.3.4.3.28
+    SLH-DSA-SHAKE-256f:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+      oid: 2.16.840.1.101.3.4.3.31
+    SLH-DSA-SHAKE-256s:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+      oid: 2.16.840.1.101.3.4.3.30
+  primitive: signature
+  quantum:
+    effective_bits: 128
+    status: pq_safe
+  refs:
+  - FIPS 205
+  - RFC 9909
+  security_status: acceptable
+- assumptions:
+  - hash.generic.spr
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: LMS
+    primitive: signature
+  family: LMS
+  id: lms
+  maturity: stable
+  nist_level: 1
+  oids:
+  - 1.2.840.113549.1.9.16.3.17
+  - 1.2.840.113549.1.9.16.3.16
+  operations:
+  - key_generation
+  - sign
+  - verify
+  primitive: signature
+  quantum:
+    effective_bits: 128
+    status: pq_safe
+  refs:
+  - NIST SP 800-208
+  - RFC 8554
+  - RFC 9708
+  security_status: acceptable
+- assumptions:
+  - hash.generic.spr
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: XMSS
+    primitive: signature
+  family: XMSS
+  id: xmss
+  maturity: stable
+  nist_level: 1
+  oids:
+  - 0.4.0.127.0.15.1.1.13.0
+  - 0.4.0.127.0.15.1.1.14.0
+  - 1.3.6.1.4.1.8301.3.1.2.9.0.1
+  operations:
+  - key_generation
+  - sign
+  - verify
+  primitive: signature
+  quantum:
+    effective_bits: 128
+    status: pq_safe
+  refs:
+  - NIST SP 800-208
+  - RFC 8391
+  security_status: acceptable
+- assumptions:
+  - code.quasi-cyclic.sd
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    primitive: kem
+  family: HQC
+  id: hqc
+  maturity: beta
+  nist_level: 1
+  notes: Selected by NIST in Round 4 (NIST IR 8545, March 2025) for standardization;
+    dedicated FIPS specification pending.
+  operations:
+  - key_generation
+  - encapsulate
+  - decapsulate
+  parameter_sets:
+    HQC-128:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+      oid: 1.3.6.1.4.1.22554.5.1.1
+    HQC-192:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+      oid: 1.3.6.1.4.1.22554.5.1.2
+    HQC-256:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+      oid: 1.3.6.1.4.1.22554.5.1.3
+  primitive: kem
+  quantum:
+    effective_bits: 128
+    status: pq_safe
+  refs:
+  - HQC Specification (NIST PQC Round 4)
+  - NIST PQC Round 4 HQC Standardization Announcement (2025)
+  - NIST IR 8545
+  security_status: acceptable
+- aliases:
+  - falcon
+  assumptions:
+  - lattice.cyclotomic.ntru
+  - lattice.cyclotomic.ntru-sis
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    primitive: signature
+  family: FN-DSA
+  id: fn-dsa
+  maturity: beta
+  nist_level: 1
+  notes: Selected by NIST for standardization as FIPS 206 (draft pending finalization).
+  operations:
+  - key_generation
+  - sign
+  - verify
+  parameter_sets:
+    Falcon-1024:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+      oid: 1.3.9999.3.4
+    Falcon-512:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+      oid: 1.3.9999.3.1
+  primitive: signature
+  quantum:
+    effective_bits: 128
+    status: pq_safe
+  refs:
+  - NIST FIPS 206 Draft
+  - Falcon Specification
+  security_status: acceptable
+- assumptions:
+  - lattice.unstructured.lwe
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    primitive: kem
+  family: FrodoKEM
+  id: frodokem
+  maturity: beta
+  nist_level: 1
+  notes: Recommended as a conservative unstructured-LWE option by BSI TR-02102-1 and
+    advancing in ISO/IEC PQC; not selected by NIST.
+  operations:
+  - key_generation
+  - encapsulate
+  - decapsulate
+  parameter_sets:
+    FrodoKEM-1344-AES:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    FrodoKEM-1344-SHAKE:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    FrodoKEM-640-AES:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    FrodoKEM-640-SHAKE:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    FrodoKEM-976-AES:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    FrodoKEM-976-SHAKE:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+  primitive: kem
+  quantum:
+    effective_bits: 128
+    status: pq_safe
+  refs:
+  - FrodoKEM Specification
+  - ISO/IEC WG 2 PQC Draft
+  - BSI TR-02102-1
+  security_status: acceptable
+- assumptions:
+  - code.goppa.sd
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    primitive: kem
+  family: Classic-McEliece
+  id: classic-mceliece
+  maturity: beta
+  nist_level: 1
+  notes: Recommended by BSI TR-02102-1 and advancing in ISO/IEC PQC; not selected
+    by NIST due to large public keys.
+  operations:
+  - key_generation
+  - encapsulate
+  - decapsulate
+  primitive: kem
+  quantum:
+    effective_bits: 128
+    status: pq_safe
+  refs:
+  - Classic McEliece Specification (NIST PQC Round 4)
+  - ISO/IEC PQC Draft
+  - BSI TR-02102-1
+  security_status: acceptable
+- assumptions:
+  - code.quasi-cyclic.mdpc
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    primitive: kem
+  family: BIKE
+  id: bike
+  maturity: experimental
+  nist_level: 1
+  operations:
+  - key_generation
+  - encapsulate
+  - decapsulate
+  primitive: kem
+  quantum:
+    effective_bits: 128
+    status: pq_safe
+  refs:
+  - BIKE Specification (NIST PQC Round 4)
+  - NIST PQC Round 4
+- accepts_bit_width: false
+  aliases:
+  - sntrup
+  assumptions:
+  - lattice.prime.ntru
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    primitive: kem
+  family: NTRU-Prime
+  id: sntrup761
+  maturity: stable
+  nist_level: 3
+  notes: Unbroken NTRU Prime KEM not standardized by NIST; superseded as OpenSSH 10.0
+    default key exchange by mlkem768x25519-sha256.
+  operations:
+  - key_generation
+  - encapsulate
+  - decapsulate
+  primitive: kem
+  quantum:
+    effective_bits: 128
+    status: pq_safe
+  refs:
+  - NTRU Prime Specification
+  - OpenSSH sntrup761x25519-sha512@openssh.com
+  security_status: legacy
+- assumptions:
+  - lattice.cyclotomic.mlwe
+  classical_security:
+    fixed: 192
+  cyclonedx:
+    algorithmFamily: ML-KEM
+    primitive: kem
+  family: ML-KEM
+  id: kyber
+  maturity: beta
+  nist_level: 3
+  notes: Pre-FIPS 203 Round 3 draft superseded by finalized ML-KEM (FIPS 203).
+  oids:
+  - 1.3.6.1.4.1.22554.5.3.1
+  - 1.3.6.1.4.1.2.267.8.2.2
+  - 1.3.6.1.4.1.2.267.8.3.3
+  - 1.3.6.1.4.1.2.267.8.4.4
+  operations:
+  - key_generation
+  - encapsulate
+  - decapsulate
+  parameter_sets:
+    Kyber-1024:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    Kyber-1024-90s:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    Kyber-512:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    Kyber-512-90s:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    Kyber-768:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    Kyber-768-90s:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+  primitive: kem
+  quantum:
+    effective_bits: 192
+    status: pq_safe
+  refs:
+  - CRYSTALS-Kyber Round 3 (pre-FIPS 203)
+  security_status: deprecated
+- assumptions:
+  - lattice.cyclotomic.mlwe
+  - lattice.cyclotomic.msis
+  classical_security:
+    fixed: 192
+  cyclonedx:
+    algorithmFamily: ML-DSA
+    primitive: signature
+  family: ML-DSA
+  id: dilithium
+  maturity: beta
+  nist_level: 3
+  notes: Pre-FIPS 204 Round 3 draft superseded by finalized ML-DSA (FIPS 204).
+  oids:
+  - 1.3.6.1.4.1.2.267.7.4.4
+  - 1.3.6.1.4.1.2.267.7.6.5
+  - 1.3.6.1.4.1.2.267.7.8.7
+  operations:
+  - key_generation
+  - sign
+  - verify
+  parameter_sets:
+    Dilithium2:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 2
+    Dilithium2-AES:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 2
+    Dilithium3:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    Dilithium3-AES:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    Dilithium5:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    Dilithium5-AES:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+  primitive: signature
+  quantum:
+    effective_bits: 192
+    status: pq_safe
+  refs:
+  - CRYSTALS-Dilithium Round 3 (pre-FIPS 204)
+  security_status: deprecated
+- aliases:
+  - sphincs+
+  assumptions:
+  - hash.generic.spr
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    algorithmFamily: SLH-DSA
+    primitive: signature
+  family: SLH-DSA
+  id: sphincs-plus
+  maturity: beta
+  nist_level: 1
+  notes: Pre-FIPS 205 Round 3 draft superseded by finalized SLH-DSA (FIPS 205).
+  operations:
+  - key_generation
+  - sign
+  - verify
+  parameter_sets:
+    SPHINCS-PLUS-HARAKA-128f-robust:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    SPHINCS-PLUS-HARAKA-128f-simple:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    SPHINCS-PLUS-HARAKA-128s-robust:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    SPHINCS-PLUS-HARAKA-128s-simple:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    SPHINCS-PLUS-HARAKA-192f-robust:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    SPHINCS-PLUS-HARAKA-192f-simple:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    SPHINCS-PLUS-HARAKA-192s-robust:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    SPHINCS-PLUS-HARAKA-192s-simple:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    SPHINCS-PLUS-HARAKA-256f-robust:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    SPHINCS-PLUS-HARAKA-256f-simple:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    SPHINCS-PLUS-HARAKA-256s-robust:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    SPHINCS-PLUS-HARAKA-256s-simple:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    SPHINCS-PLUS-SHA2-128f-robust:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    SPHINCS-PLUS-SHA2-128f-simple:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    SPHINCS-PLUS-SHA2-128s-robust:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    SPHINCS-PLUS-SHA2-128s-simple:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    SPHINCS-PLUS-SHA2-192f-robust:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    SPHINCS-PLUS-SHA2-192f-simple:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    SPHINCS-PLUS-SHA2-192s-robust:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    SPHINCS-PLUS-SHA2-192s-simple:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    SPHINCS-PLUS-SHA2-256f-robust:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    SPHINCS-PLUS-SHA2-256f-simple:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    SPHINCS-PLUS-SHA2-256s-robust:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    SPHINCS-PLUS-SHA2-256s-simple:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    SPHINCS-PLUS-SHAKE-128f-robust:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    SPHINCS-PLUS-SHAKE-128f-simple:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    SPHINCS-PLUS-SHAKE-128s-robust:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    SPHINCS-PLUS-SHAKE-128s-simple:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 1
+    SPHINCS-PLUS-SHAKE-192f-robust:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    SPHINCS-PLUS-SHAKE-192f-simple:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    SPHINCS-PLUS-SHAKE-192s-robust:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    SPHINCS-PLUS-SHAKE-192s-simple:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+    SPHINCS-PLUS-SHAKE-256f-robust:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    SPHINCS-PLUS-SHAKE-256f-simple:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    SPHINCS-PLUS-SHAKE-256s-robust:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+    SPHINCS-PLUS-SHAKE-256s-simple:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+  primitive: signature
+  quantum:
+    effective_bits: 128
+    status: pq_safe
+  refs:
+  - SPHINCS+ Round 3 (pre-FIPS 205)
+  security_status: deprecated
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  codepoints:
+    tls_group: 4588
+  components:
+  - x25519
+  - ml-kem#ML-KEM-768
+  cyclonedx:
+    primitive: kem
+  family: hybrid-kem
+  id: x25519mlkem768
+  maturity: stable
+  nist_level: 3
+  operations:
+  - key_agreement
+  - encapsulate
+  - decapsulate
+  primitive: kem
+  quantum:
+    effective_bits: 128
+    status: hybrid_pq
+  refs:
+  - draft-ietf-tls-ecdhe-mlkem
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  codepoints:
+    tls_group: 4587
+  components:
+  - ecdh
+  - ml-kem#ML-KEM-768
+  cyclonedx:
+    primitive: kem
+  family: hybrid-kem
+  id: secp256r1mlkem768
+  maturity: stable
+  nist_level: 3
+  operations:
+  - key_agreement
+  - encapsulate
+  - decapsulate
+  primitive: kem
+  quantum:
+    effective_bits: 128
+    status: hybrid_pq
+  refs:
+  - draft-ietf-tls-ecdhe-mlkem
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 192
+  codepoints:
+    tls_group: 4589
+  components:
+  - ecdh
+  - ml-kem#ML-KEM-1024
+  cyclonedx:
+    primitive: kem
+  family: hybrid-kem
+  id: secp384r1mlkem1024
+  maturity: stable
+  nist_level: 5
+  operations:
+  - key_agreement
+  - encapsulate
+  - decapsulate
+  primitive: kem
+  quantum:
+    effective_bits: 192
+    status: hybrid_pq
+  refs:
+  - draft-ietf-tls-ecdhe-mlkem
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  codepoints:
+    tls_group: 25497
+  components:
+  - x25519
+  - kyber
+  cyclonedx:
+    primitive: kem
+  family: hybrid-kem
+  id: x25519kyber768draft00
+  maturity: beta
+  nist_level: 3
+  operations:
+  - key_agreement
+  - encapsulate
+  - decapsulate
+  primitive: kem
+  quantum:
+    effective_bits: 128
+    status: hybrid_pq
+  refs:
+  - draft-tls-westerbaan-xyber768d00
+  security_status: deprecated
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  components:
+  - x25519
+  - ml-kem#ML-KEM-768
+  - sha-256
+  cyclonedx:
+    primitive: kem
+  family: hybrid-kem
+  id: mlkem768x25519-sha256
+  maturity: stable
+  nist_level: 3
+  operations:
+  - key_agreement
+  - encapsulate
+  - decapsulate
+  primitive: kem
+  quantum:
+    effective_bits: 128
+    status: hybrid_pq
+  refs:
+  - OpenSSH 10.0
+  security_status: acceptable
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  components:
+  - sntrup761
+  - x25519
+  - sha-512
+  cyclonedx:
+    primitive: kem
+  family: hybrid-kem
+  id: sntrup761x25519-sha512
+  maturity: stable
+  nist_level: 3
+  notes: Hybrid PQ key exchange superseded as OpenSSH 10.0 default by mlkem768x25519-sha256.
+  operations:
+  - key_agreement
+  - encapsulate
+  - decapsulate
+  primitive: kem
+  quantum:
+    effective_bits: 128
+    status: hybrid_pq
+  refs:
+  - OpenSSH 9.0
+  security_status: legacy
+- classical_security:
+    fixed: 128
+  components:
+  - ml-dsa
+  - rsassa-pkcs1-v1-5
+  - ecdsa
+  - ed25519
+  - ed448
+  cyclonedx:
+    primitive: signature
+  family: composite-signature
+  id: composite-ml-dsa
+  maturity: beta
+  nist_level: 3
+  notes: IETF LAMPS draft combining ML-DSA with approved classical signature schemes;
+    final RFC pending.
+  operations:
+  - key_generation
+  - sign
+  - verify
+  parameter_sets:
+    MLDSA44-ECDSA-P256-SHA256:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 2
+      oid: 1.3.6.1.5.5.7.6.40
+    MLDSA44-Ed25519-SHA512:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 2
+      oid: 1.3.6.1.5.5.7.6.39
+    MLDSA44-RSA2048-PKCS15-SHA256:
+      classical_bits: 112
+      effective_bits: 112
+      nist_level: 2
+      oid: 1.3.6.1.5.5.7.6.38
+    MLDSA44-RSA2048-PSS-SHA256:
+      classical_bits: 112
+      effective_bits: 112
+      nist_level: 2
+      oid: 1.3.6.1.5.5.7.6.37
+    MLDSA65-ECDSA-P256-SHA512:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 3
+      oid: 1.3.6.1.5.5.7.6.45
+    MLDSA65-ECDSA-P384-SHA512:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+      oid: 1.3.6.1.5.5.7.6.46
+    MLDSA65-ECDSA-brainpoolP256r1-SHA512:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 3
+      oid: 1.3.6.1.5.5.7.6.47
+    MLDSA65-Ed25519-SHA512:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 3
+      oid: 1.3.6.1.5.5.7.6.48
+    MLDSA65-RSA3072-PKCS15-SHA512:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 3
+      oid: 1.3.6.1.5.5.7.6.42
+    MLDSA65-RSA3072-PSS-SHA512:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 3
+      oid: 1.3.6.1.5.5.7.6.41
+    MLDSA65-RSA4096-PKCS15-SHA512:
+      classical_bits: 152
+      effective_bits: 152
+      nist_level: 3
+      oid: 1.3.6.1.5.5.7.6.44
+    MLDSA65-RSA4096-PSS-SHA512:
+      classical_bits: 152
+      effective_bits: 152
+      nist_level: 3
+      oid: 1.3.6.1.5.5.7.6.43
+    MLDSA87-ECDSA-P384-SHA512:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 5
+      oid: 1.3.6.1.5.5.7.6.49
+    MLDSA87-ECDSA-P521-SHA512:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+      oid: 1.3.6.1.5.5.7.6.54
+    MLDSA87-ECDSA-brainpoolP384r1-SHA512:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 5
+      oid: 1.3.6.1.5.5.7.6.50
+    MLDSA87-Ed448-SHAKE256:
+      classical_bits: 224
+      effective_bits: 224
+      nist_level: 5
+      oid: 1.3.6.1.5.5.7.6.51
+    MLDSA87-RSA3072-PSS-SHA512:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 5
+      oid: 1.3.6.1.5.5.7.6.52
+    MLDSA87-RSA4096-PSS-SHA512:
+      classical_bits: 152
+      effective_bits: 152
+      nist_level: 5
+      oid: 1.3.6.1.5.5.7.6.53
+  primitive: signature
+  quantum:
+    effective_bits: 128
+    status: hybrid_pq
+  refs:
+  - draft-ietf-lamps-pq-composite-sigs
+  - IETF PQC Hackathon Artifacts
+  security_status: acceptable
+- classical_security:
+    fixed: 128
+  components:
+  - ml-kem
+  - rsaes-oaep
+  - ecdh
+  - x25519
+  - x448
+  cyclonedx:
+    primitive: kem
+  family: composite-kem
+  id: composite-ml-kem
+  maturity: beta
+  nist_level: 3
+  notes: IETF LAMPS draft combining ML-KEM with classical key exchange/encryption
+    schemes; final RFC pending.
+  operations:
+  - key_generation
+  - encapsulate
+  - decapsulate
+  parameter_sets:
+    MLKEM1024-ECDH-P384-SHA3-256:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 5
+      oid: 1.3.6.1.5.5.7.6.62
+    MLKEM1024-ECDH-P521-SHA3-256:
+      classical_bits: 256
+      effective_bits: 256
+      nist_level: 5
+      oid: 1.3.6.1.5.5.7.6.64
+    MLKEM1024-X448-SHA3-256:
+      classical_bits: 224
+      effective_bits: 224
+      nist_level: 5
+      oid: 1.3.6.1.5.5.7.6.65
+    MLKEM768-ECDH-P256-SHA3-256:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 3
+      oid: 1.3.6.1.5.5.7.6.59
+    MLKEM768-ECDH-P384-SHA3-256:
+      classical_bits: 192
+      effective_bits: 192
+      nist_level: 3
+      oid: 1.3.6.1.5.5.7.6.60
+    MLKEM768-RSA2048-SHA3-256:
+      classical_bits: 112
+      effective_bits: 112
+      nist_level: 3
+      oid: 1.3.6.1.5.5.7.6.55
+    MLKEM768-RSA3072-SHA3-256:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 3
+      oid: 1.3.6.1.5.5.7.6.56
+    MLKEM768-RSA4096-SHA3-256:
+      classical_bits: 152
+      effective_bits: 152
+      nist_level: 3
+      oid: 1.3.6.1.5.5.7.6.57
+    MLKEM768-X25519-SHA3-256:
+      classical_bits: 128
+      effective_bits: 128
+      nist_level: 3
+      oid: 1.3.6.1.5.5.7.6.58
+  primitive: kem
+  quantum:
+    effective_bits: 128
+    status: hybrid_pq
+  refs:
+  - draft-ietf-lamps-pq-composite-kem
+  - IETF PQC Hackathon Artifacts
+  security_status: acceptable
+- classical_security:
+    by_key_size:
+      '128': 128
+      '192': 192
+      '256': 256
+  cyclonedx:
+    algorithmFamily: CTR_DRBG
+    primitive: drbg
+  family: DRBG
+  id: ctr-drbg
+  maturity: stable
+  operations:
+  - random
+  params:
+    algorithm:
+      default: aes
+      type: algorithm_ref
+    key_size:
+      default: 256
+      type: int
+  primitive: drbg
+  quantum:
+    effective_bits:
+      by_key_size:
+        '128': 64
+        '192': 96
+        '256': 128
+    status: grover_reduced
+  refs:
+  - NIST SP 800-90A Rev. 1
+  security_status: acceptable
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: Hash_DRBG
+    primitive: drbg
+  family: DRBG
+  id: hash-drbg
+  maturity: stable
+  operations:
+  - random
+  params:
+    hash:
+      default: sha-256
+      type: hash_ref
+  primitive: drbg
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - NIST SP 800-90A Rev. 1
+  security_status: acceptable
+- classical_security:
+    fixed: 256
+  cyclonedx:
+    algorithmFamily: HMAC_DRBG
+    primitive: drbg
+  family: DRBG
+  id: hmac-drbg
+  maturity: stable
+  operations:
+  - random
+  params:
+    hash:
+      default: sha-256
+      type: hash_ref
+  primitive: drbg
+  quantum:
+    effective_bits: 128
+    status: grover_reduced
+  refs:
+  - NIST SP 800-90A Rev. 1
+  security_status: acceptable
+- aliases:
+  - drbg
+  classical_security:
+    fixed: 128
+  cyclonedx:
+    primitive: drbg
+  family: CRNG
+  id: csprng
+  maturity: stable
+  operations:
+  - random
+  primitive: crng
+  quantum:
+    effective_bits: 64
+    status: grover_reduced
+  refs:
+  - NIST SP 800-90B
+  security_status: acceptable
+- family: SHA1PRNG
+  id: sha1prng
+  maturity: stable
+  notes: Legacy JCA SUN provider SHA-1-based CSPRNG; distinct from the SHA-1 message
+    digest and NIST SP 800-90A Hash_DRBG. Self-seeds from system entropy if unseeded,
+    but calling setSeed before output suppresses self-seeding.
+  operations:
+  - random
+  primitive: crng
+  quantum:
+    note: Legacy SHA-1-based PRNG (160-bit state); not a NIST SP 800-90A DRBG.
+    status: unknown
+  refs:
+  - Java Security Standard Algorithm Names
+  security_status: legacy
+- family: TLS
+  id: tls
+  maturity: stable
+  operations:
+  - protocol_config
+  params:
+    disabled:
+      type: string
+    protocol_version:
+      type: string
+    version:
+      type: string
+  primitive: protocol
+  quantum:
+    status: unknown
+  refs:
+  - RFC 8446
+  - RFC 5246
+- family: DTLS
+  id: dtls
+  maturity: stable
+  operations:
+  - protocol_config
+  params:
+    protocol_version:
+      type: string
+    version:
+      type: string
+  primitive: protocol
+  quantum:
+    status: unknown
+  refs:
+  - RFC 9147
+  - RFC 6347
+- family: SSH
+  id: ssh
+  maturity: stable
+  operations:
+  - protocol_config
+  primitive: protocol
+  quantum:
+    status: unknown
+  refs:
+  - RFC 4253
+- family: OpenPGP
+  id: openpgp
+  maturity: stable
+  operations:
+  - encrypt
+  - decrypt
+  - sign
+  - verify
+  - key_load
+  - key_generation
+  primitive: protocol
+  quantum:
+    status: unknown
+  refs:
+  - RFC 9580
+  - RFC 4880
+- family: Kerberos
+  id: kerberos
+  maturity: stable
+  operations:
+  - protocol_config
+  primitive: protocol
+  quantum:
+    status: unknown
+  refs:
+  - RFC 4120
+- family: NTLM
+  id: ntlm
+  maturity: stable
+  operations:
+  - protocol_config
+  primitive: protocol
+  quantum:
+    status: unknown
+  refs:
+  - MS-NLMP
+  security_status: deprecated
+- family: GSS-API
+  id: gss
+  maturity: stable
+  operations:
+  - protocol_config
+  primitive: protocol
+  quantum:
+    status: unknown
+  refs:
+  - RFC 2743
+- classical_security:
+    fixed: 18
+  family: TCP-MD5
+  id: tcp-md5
+  maturity: stable
+  notes: RFC 2385 TCP MD5 signature option; superseded by TCP-AO (RFC 5925).
+  operations:
+  - protocol_config
+  - mac
+  - mac_verify
+  primitive: protocol
+  quantum:
+    effective_bits: 12
+    status: grover_reduced
+  refs:
+  - RFC 2385
+  - RFC 1321
+  security_status: deprecated
+- cyclonedx:
+    primitive: kem
+  family: DHKEM
+  id: dhkem
+  maturity: stable
+  notes: The JCA name alone selects neither a curve nor a strength.
+  operations:
+  - encapsulate
+  - decapsulate
+  - key_generation
+  params:
+    curve:
+      type: curve_ref
+    hash:
+      type: hash_ref
+  primitive: kem
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 9180 section 4.1
+- accepts_bit_width: false
+  classical_security:
+    fixed: 128
+  components:
+  - x25519
+  - ml-kem#ML-KEM-768
+  - sha3-256
+  cyclonedx:
+    primitive: kem
+  family: hybrid-kem
+  id: x-wing
+  maturity: experimental
+  nist_level: 1
+  notes: Distinct from TLS X25519MLKEM768; the construction targets level 1, despite
+    its ML-KEM-768 component.
+  operations:
+  - encapsulate
+  - decapsulate
+  - key_generation
+  primitive: kem
+  quantum:
+    effective_bits: 128
+    status: hybrid_pq
+  refs:
+  - https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-09.html
+- cyclonedx:
+    algorithmFamily: HPKE
+    primitive: pke
+  family: HPKE
+  id: hpke
+  maturity: stable
+  notes: RFC 9180 Hybrid Public Key Encryption suite binding a KEM, KDF, and AEAD.
+    Standalone KEM operations without a bound KDF and AEAD belong to dhkem or specific
+    KEMs such as x-wing.
+  operations:
+  - encrypt
+  - decrypt
+  - key_wrap
+  - key_unwrap
+  - key_generation
+  - key_load
+  params:
+    aead:
+      type: string
+    kdf:
+      type: string
+    kem:
+      type: string
+  primitive: pke
+  quantum:
+    note: Depends on the HPKE KEM, KDF, and AEAD suite; classic DHKEM suites are Shor-broken
+      while ML-KEM or X-Wing suites provide post-quantum or hybrid security.
+    status: unknown
+  refs:
+  - RFC 9180
+- cyclonedx:
+    primitive: kdf
+  family: TLS-master-secret
+  id: tls-master-secret
+  maturity: stable
+  notes: Provider service covers multiple TLS versions and extended master secrets;
+    parameters select the derivation. Strength depends on the premaster secret and
+    PRF.
+  operations:
+  - key_derivation
+  primitive: kdf
+  quantum:
+    status: unknown
+  refs:
+  - RFC 5246 section 8.1
+  - RFC 7627
+  - OpenJDK TlsMasterSecretGenerator
+- cyclonedx:
+    primitive: kdf
+  family: TLS-key-material
+  id: tls-key-material
+  maturity: stable
+  notes: Strength and PRF depend on the negotiated suite and input secret; the service
+    name does not select them.
+  operations:
+  - key_derivation
+  primitive: kdf
+  quantum:
+    status: unknown
+  refs:
+  - RFC 5246 section 6.3
+  - OpenJDK TlsKeyMaterialGenerator
+- cyclonedx:
+    primitive: other
+  family: TLS-RSA-premaster-secret
+  id: tls-rsa-premaster-secret
+  maturity: stable
+  notes: Generates or imports premaster secret bytes. This service does not itself
+    perform RSA encryption or identify the RNG.
+  operations:
+  - key_generation
+  primitive: other
+  quantum:
+    status: unknown
+  refs:
+  - RFC 5246 section 7.4.7.1
+  - OpenJDK TlsRsaPremasterSecretGenerator
+- classical_security:
+    fixed: 0
+  cyclonedx:
+    primitive: other
+  family: LCG
+  id: lcg
+  maturity: stable
+  operations:
+  - random
+  primitive: other
+  quantum:
+    status: unknown
+  refs:
+  - java.util.Random Javadoc
+  security_status: broken
+- classical_security:
+    fixed: 0
+  cyclonedx:
+    primitive: other
+  family: PRNG
+  id: prng
+  maturity: stable
+  notes: Non-cryptographic pseudorandom number generator; unsuitable for keys, nonces,
+    IVs, salts, or other security-sensitive randomness.
+  operations:
+  - random
+  primitive: other
+  quantum:
+    status: unknown
+  refs:
+  - NIST SP 800-90A Rev. 1
+  - https://pkg.go.dev/math/rand/v2
+  - https://docs.rs/rand/latest/rand/rngs/struct.SmallRng.html
+- family: DPAPI
+  id: dpapi
+  maturity: stable
+  operations:
+  - encrypt
+  - decrypt
+  - key_derivation
+  primitive: other
+  quantum:
+    status: unknown
+  refs:
+  - MS-BKRP
+- family: DPAPI-NG
+  id: dpapi-ng
+  maturity: stable
+  operations:
+  - encrypt
+  - decrypt
+  - key_derivation
+  primitive: other
+  quantum:
+    status: unknown
+  refs:
+  - MS-GKDI

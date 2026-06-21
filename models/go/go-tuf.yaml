@@ -1,0 +1,142 @@
+# Breadcrumb: qlens-kb / models/go/go-tuf.yaml
+- model: go.tuf
+  library:
+    ecosystem: go
+    purl: pkg:golang/github.com/theupdateframework/go-tuf/v2
+  maturity: stable
+  precedence: 100
+  refs:
+  - https://pkg.go.dev/github.com/theupdateframework/go-tuf/v2@v2.4.2/metadata
+  types:
+    github.com/theupdateframework/go-tuf/v2/metadata.Metadata:
+      methods:
+        Sign:
+          operation: sign
+          params:
+          - index: 0
+            meaning: operation_context
+          returns:
+            type: github.com/theupdateframework/go-tuf/v2/metadata.Signature
+          lifecycle: terminal
+          symbols:
+          - github.com/theupdateframework/go-tuf/v2/metadata.Metadata.Sign
+        VerifyDelegate:
+          operation: verify
+          params:
+          - index: 0
+            meaning: operation_context
+          - index: 1
+            meaning: data_in
+          lifecycle: terminal
+          symbols:
+          - github.com/theupdateframework/go-tuf/v2/metadata.Metadata.VerifyDelegate
+  functions:
+    github.com/theupdateframework/go-tuf/v2/metadata.Root:
+      params:
+      - index: 0
+        keyword: expires
+        optional: true
+        meaning: options
+      returns:
+        type: github.com/theupdateframework/go-tuf/v2/metadata.Metadata
+      lifecycle: unknown
+      symbols:
+      - github.com/theupdateframework/go-tuf/v2/metadata.Root
+      hints:
+        call_inventory: false
+    github.com/theupdateframework/go-tuf/v2/metadata.Snapshot:
+      params:
+      - index: 0
+        keyword: expires
+        optional: true
+        meaning: options
+      returns:
+        type: github.com/theupdateframework/go-tuf/v2/metadata.Metadata
+      lifecycle: unknown
+      symbols:
+      - github.com/theupdateframework/go-tuf/v2/metadata.Snapshot
+      hints:
+        call_inventory: false
+    github.com/theupdateframework/go-tuf/v2/metadata.Targets:
+      params:
+      - index: 0
+        keyword: expires
+        optional: true
+        meaning: options
+      returns:
+        type: github.com/theupdateframework/go-tuf/v2/metadata.Metadata
+      lifecycle: unknown
+      symbols:
+      - github.com/theupdateframework/go-tuf/v2/metadata.Targets
+      hints:
+        call_inventory: false
+    github.com/theupdateframework/go-tuf/v2/metadata.Timestamp:
+      params:
+      - index: 0
+        keyword: expires
+        optional: true
+        meaning: options
+      returns:
+        type: github.com/theupdateframework/go-tuf/v2/metadata.Metadata
+      lifecycle: unknown
+      symbols:
+      - github.com/theupdateframework/go-tuf/v2/metadata.Timestamp
+      hints:
+        call_inventory: false
+  tests:
+  - repo: https://github.com/sigstore/cosign
+    commit: 0743bfcff5f81ec49ffcea2f61b98938f6ba70ec
+    path: cmd/cosign/cli/initialize/init_test.go
+    span: L52-L52
+    symbol: github.com/theupdateframework/go-tuf/v2/metadata.Targets
+    expected_operation: unknown
+    source_sha256: sha256:6905527f49a4a7d92e5111789d9f8b14eea49a0d7546976209668e5b7149f2fb
+  - repo: https://github.com/sigstore/cosign
+    commit: 0743bfcff5f81ec49ffcea2f61b98938f6ba70ec
+    path: cmd/cosign/cli/initialize/init_test.go
+    span: L70-L70
+    symbol: github.com/theupdateframework/go-tuf/v2/metadata.Snapshot
+    expected_operation: unknown
+    source_sha256: sha256:6905527f49a4a7d92e5111789d9f8b14eea49a0d7546976209668e5b7149f2fb
+  - repo: https://github.com/sigstore/cosign
+    commit: 0743bfcff5f81ec49ffcea2f61b98938f6ba70ec
+    path: cmd/cosign/cli/initialize/init_test.go
+    span: L71-L71
+    symbol: github.com/theupdateframework/go-tuf/v2/metadata.Timestamp
+    expected_operation: unknown
+    source_sha256: sha256:6905527f49a4a7d92e5111789d9f8b14eea49a0d7546976209668e5b7149f2fb
+  - repo: https://github.com/sigstore/cosign
+    commit: 0743bfcff5f81ec49ffcea2f61b98938f6ba70ec
+    path: cmd/cosign/cli/initialize/init_test.go
+    span: L72-L72
+    symbol: github.com/theupdateframework/go-tuf/v2/metadata.Root
+    expected_operation: unknown
+    source_sha256: sha256:6905527f49a4a7d92e5111789d9f8b14eea49a0d7546976209668e5b7149f2fb
+  - repo: https://github.com/sigstore/cosign
+    commit: 0743bfcff5f81ec49ffcea2f61b98938f6ba70ec
+    path: cmd/cosign/cli/initialize/init_test.go
+    span: L85-L85
+    symbol: github.com/theupdateframework/go-tuf/v2/metadata.Metadata.Sign
+    expected_operation: sign
+    source_sha256: sha256:6905527f49a4a7d92e5111789d9f8b14eea49a0d7546976209668e5b7149f2fb
+  - repo: https://github.com/sigstore/cosign
+    commit: 0743bfcff5f81ec49ffcea2f61b98938f6ba70ec
+    path: cmd/cosign/cli/initialize/init_test.go
+    span: L117-L117
+    symbol: github.com/theupdateframework/go-tuf/v2/metadata.Metadata.VerifyDelegate
+    expected_operation: verify
+    source_sha256: sha256:6905527f49a4a7d92e5111789d9f8b14eea49a0d7546976209668e5b7149f2fb
+  - repo: https://github.com/sigstore/cosign
+    commit: 0743bfcff5f81ec49ffcea2f61b98938f6ba70ec
+    path: test/e2e_test.go
+    span: L378-L378
+    symbol: github.com/theupdateframework/go-tuf/v2/metadata.Metadata.VerifyDelegate
+    expected_operation: verify
+    source_sha256: sha256:0f7fd26f4acae04c12727858de95d26e7b77aacfa2ec2a0f21430672417cd747
+  - repo: https://github.com/sigstore/cosign
+    commit: 0743bfcff5f81ec49ffcea2f61b98938f6ba70ec
+    path: test/e2e_test.go
+    span: L405-L405
+    symbol: github.com/theupdateframework/go-tuf/v2/metadata.Metadata.Sign
+    expected_operation: sign
+    source_sha256: sha256:0f7fd26f4acae04c12727858de95d26e7b77aacfa2ec2a0f21430672417cd747

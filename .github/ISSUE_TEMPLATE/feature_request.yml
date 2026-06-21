@@ -1,0 +1,25 @@
+name: Model or data request
+description: Request a new library model, algorithm entry, alias, policy rule, recipe, or stdlib sink definition.
+labels: ["enhancement"]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Library or standard identifier
+      placeholder: e.g. pkg:pypi/... or RFC/FIPS reference
+    validations:
+      required: true
+  - type: textarea
+    id: symbols
+    attributes:
+      label: API surface or definitions needed
+      description: List real public functions, constructors, methods, or algorithm identifiers with primary-source docs.
+    validations:
+      required: true
+  - type: textarea
+    id: citation
+    attributes:
+      label: Real upstream usage example
+      description: Optional link to a public repository URL, commit SHA, file path, and line range.
+    validations:
+      required: false

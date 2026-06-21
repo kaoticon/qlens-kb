@@ -1,0 +1,44 @@
+# Breadcrumb: qlens-kb / models/go/quic-go.yaml
+- model: go.quic_go
+  library:
+    ecosystem: go
+    purl: pkg:golang/github.com/quic-go/quic-go
+  maturity: stable
+  precedence: 100
+  functions:
+    github.com/quic-go/quic-go/http3.ConfigureTLSConfig:
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 0
+        meaning: protocol_config
+      returns:
+        type: crypto/tls.Config
+      symbols:
+      - github.com/quic-go/quic-go/http3.ConfigureTLSConfig
+      - http3.ConfigureTLSConfig
+    github.com/quic-go/quic-go/http3.ListenAndServeTLS:
+      implies: tls
+      operation: protocol_config
+      symbols:
+      - github.com/quic-go/quic-go/http3.ListenAndServeTLS
+      - github.com/quic-go/quic-go/http3.ListenAndServeQUIC
+      - http3.ListenAndServeTLS
+      - http3.ListenAndServeQUIC
+  tests:
+  - commit: 16618f454ca6f78f37dfd85a90573d8ffd43c1c8
+    expected_algorithm: tls
+    expected_operation: protocol_config
+    source_sha256: sha256:b060f18a45fc25796d4ba8c18f2b85d9ef49332cad68c811bf2081b274842c95
+    path: listeners.go
+    repo: https://github.com/caddyserver/caddy
+    span: L507-L507
+    symbol: github.com/quic-go/quic-go/http3.ConfigureTLSConfig
+  - commit: 0f09c3a9b4626d9fe9979cf4d0521d6ae32ab646
+    expected_algorithm: tls
+    expected_operation: protocol_config
+    source_sha256: sha256:cf06a70af410c92214369dd0a87d8c82903af661d369b8840242c439838f40c8
+    path: gin.go
+    repo: https://github.com/gin-gonic/gin
+    span: L667-L667
+    symbol: github.com/quic-go/quic-go/http3.ListenAndServeQUIC

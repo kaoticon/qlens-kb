@@ -1,0 +1,197 @@
+# Breadcrumb: qlens-kb / models/python/authlib.yaml
+- model: python.authlib.okp
+  library:
+    ecosystem: python
+    purl: pkg:pypi/authlib
+  maturity: stable
+  required_module: authlib
+  refs:
+  - https://github.com/lepture/authlib/blob/549bda30e72d605673f065f4c44b2cead53c6621/authlib/jose/rfc8037/okp_key.py
+  functions:
+    OKPKey.generate_key:
+      implies: ed25519
+      operation: key_generation
+      params:
+      - closed_enum: true
+        enum_map:
+          Ed25519: ed25519
+          Ed448: ed448
+          X25519: x25519
+          X448: x448
+        index: 0
+        keyword: crv
+        optional: true
+        meaning: algorithm
+      - index: 0
+        keyword: crv
+        optional: true
+        meaning: curve
+      symbols:
+      - authlib.jose.OKPKey.generate_key
+      - authlib.jose.rfc8037.OKPKey.generate_key
+      - authlib.jose.rfc8037.okp_key.OKPKey.generate_key
+  tests:
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: tests/jose/test_jwk.py
+    span: L220-L220
+    symbol: authlib.jose.OKPKey.generate_key
+    expected_operation: key_generation
+    expected_algorithm: ed25519
+    source_sha256: sha256:c02bb2c6a25cbdbe80d1bb616e1a8d444b5469f7ed4084c503403135ce524c46
+- model: python.authlib.jose
+  library:
+    ecosystem: python
+    purl: pkg:pypi/authlib
+  maturity: beta
+  stored_format: identified
+  required_module: authlib
+  refs:
+  - https://github.com/lepture/authlib/blob/549bda30e72d605673f065f4c44b2cead53c6621/authlib/jose/rfc7518/jwe_encs.py
+  - https://docs.authlib.org/en/latest/jose/
+  functions:
+    CBCHS2EncAlgorithm._hmac:
+      returns:
+        binds: mac_tag
+      lifecycle: unknown
+      symbols:
+      - authlib.jose.rfc7518.jwe_encs.CBCHS2EncAlgorithm._hmac
+      - CBCHS2EncAlgorithm._hmac
+    authlib.jose.JsonWebEncryption.deserialize_compact:
+      operation: decrypt
+      params:
+      - index: 0
+        keyword: s
+        meaning: data_in
+      - index: 1
+        keyword: key
+        meaning: key
+      symbols:
+      - authlib.jose.JsonWebEncryption.deserialize_compact
+    authlib.jose.JsonWebEncryption.serialize_compact:
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: protected
+        meaning: descriptor
+        fields:
+        - path: alg
+          meaning: algorithm
+        - path: enc
+          meaning: algorithm
+      - index: 1
+        keyword: payload
+        meaning: data_in
+      - index: 2
+        keyword: key
+        meaning: key
+      symbols:
+      - authlib.jose.JsonWebEncryption.serialize_compact
+    authlib.jose.JsonWebSignature.deserialize_compact:
+      operation: verify
+      params:
+      - index: 0
+        keyword: s
+        meaning: data_in
+      - index: 1
+        keyword: key
+        meaning: key
+      symbols:
+      - authlib.jose.JsonWebSignature.deserialize_compact
+    authlib.jose.JsonWebSignature.serialize_compact:
+      operation: sign
+      params:
+      - index: 0
+        keyword: protected
+        meaning: descriptor
+        fields:
+        - path: alg
+          meaning: algorithm
+      - index: 1
+        keyword: payload
+        meaning: data_in
+      - index: 2
+        keyword: key
+        meaning: key
+      symbols:
+      - authlib.jose.JsonWebSignature.serialize_compact
+    authlib.jose.jwt.decode:
+      operation: verify
+      params:
+      - index: 0
+        keyword: s
+        meaning: data_in
+      - index: 1
+        keyword: key
+        meaning: key
+      symbols:
+      - authlib.jose.jwt.decode
+    authlib.jose.jwt.encode:
+      operation: sign
+      params:
+      - index: 0
+        keyword: header
+        meaning: descriptor
+        fields:
+        - path: alg
+          meaning: algorithm
+        - path: enc
+          meaning: algorithm
+      - index: 1
+        keyword: payload
+        meaning: data_in
+      - index: 2
+        keyword: key
+        meaning: key
+      symbols:
+      - authlib.jose.jwt.encode
+  tests:
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: authlib/jose/rfc7518/jwe_encs.py
+    span: L66-L66
+    symbol: authlib.jose.rfc7518.jwe_encs.CBCHS2EncAlgorithm._hmac
+    expected_operation: unknown
+    source_sha256: sha256:e678385cdeb0518eac4f139bdc9a87d5001e0d2609a534073b90b3a6533225eb
+  - repo: https://github.com/lepture/authlib
+    commit: 3903792b77da1c0cea9ad8fdc82e74009d3825cc
+    path: tests/jose/test_jwt.py
+    span: L39-L39
+    symbol: authlib.jose.jwt.encode
+    expected_operation: sign
+    source_sha256: sha256:4ea23724eae366a699897971acbf2ae66c9fb6338d33a69f94d42f55746bfa01
+  - repo: https://github.com/lepture/authlib
+    commit: 3903792b77da1c0cea9ad8fdc82e74009d3825cc
+    path: tests/jose/test_jwt.py
+    span: L40-L40
+    symbol: authlib.jose.jwt.decode
+    expected_operation: verify
+    source_sha256: sha256:4ea23724eae366a699897971acbf2ae66c9fb6338d33a69f94d42f55746bfa01
+  - repo: https://github.com/lepture/authlib
+    commit: 3903792b77da1c0cea9ad8fdc82e74009d3825cc
+    path: tests/jose/test_jws.py
+    span: L366-L366
+    symbol: authlib.jose.JsonWebSignature.serialize_compact
+    expected_operation: sign
+    source_sha256: sha256:3b7edf3e9e73adc96a3c95820428e88b9317a77f0d7df429e548fa8fad268213
+  - repo: https://github.com/lepture/authlib
+    commit: 3903792b77da1c0cea9ad8fdc82e74009d3825cc
+    path: tests/jose/test_jws.py
+    span: L368-L368
+    symbol: authlib.jose.JsonWebSignature.deserialize_compact
+    expected_operation: verify
+    source_sha256: sha256:3b7edf3e9e73adc96a3c95820428e88b9317a77f0d7df429e548fa8fad268213
+  - repo: https://github.com/lepture/authlib
+    commit: 3903792b77da1c0cea9ad8fdc82e74009d3825cc
+    path: tests/jose/test_jwe.py
+    span: L173-L177
+    symbol: authlib.jose.JsonWebEncryption.serialize_compact
+    expected_operation: encrypt
+    source_sha256: sha256:f2eb529a62605a81da5e257968fa64c563495f6b7391d93b1bcda49f3ade8108
+  - repo: https://github.com/lepture/authlib
+    commit: 3903792b77da1c0cea9ad8fdc82e74009d3825cc
+    path: tests/jose/test_jwe.py
+    span: L178-L178
+    symbol: authlib.jose.JsonWebEncryption.deserialize_compact
+    expected_operation: decrypt
+    source_sha256: sha256:f2eb529a62605a81da5e257968fa64c563495f6b7391d93b1bcda49f3ade8108

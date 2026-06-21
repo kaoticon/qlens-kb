@@ -1,0 +1,792 @@
+# Breadcrumb: qlens-kb / models/go/x-crypto.yaml
+- model: go.x_crypto
+  library:
+    ecosystem: go
+    purl: pkg:golang/golang.org/x/crypto
+  maturity: stable
+  precedence: 100
+  refs:
+  - https://pkg.go.dev/golang.org/x/crypto/ocsp
+  functions:
+    golang.org/x/crypto/argon2.IDKey:
+      implies: argon2@argon2id
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: password
+      - index: 1
+        meaning: salt
+      - index: 2
+        meaning: iterations
+      - index: 3
+        meaning: memory_cost
+      - index: 4
+        meaning: parallelism
+      symbols:
+      - golang.org/x/crypto/argon2.IDKey
+    golang.org/x/crypto/argon2.Key:
+      implies: argon2@argon2i
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: password
+      - index: 1
+        meaning: salt
+      - index: 2
+        meaning: iterations
+      - index: 3
+        meaning: memory_cost
+      - index: 4
+        meaning: parallelism
+      symbols:
+      - golang.org/x/crypto/argon2.Key
+    golang.org/x/crypto/bcrypt.CompareHashAndPassword:
+      implies: bcrypt
+      operation: password_hash
+      params:
+      - index: 0
+        meaning: password_hash
+      - index: 1
+        meaning: password
+      symbols:
+      - golang.org/x/crypto/bcrypt.CompareHashAndPassword
+    golang.org/x/crypto/bcrypt.GenerateFromPassword:
+      implies: bcrypt
+      operation: password_hash
+      params:
+      - index: 0
+        meaning: password
+      - constants:
+          DefaultCost: 10
+          MaxCost: 31
+          MinCost: 4
+          golang.org/x/crypto/bcrypt.DefaultCost: 10
+          golang.org/x/crypto/bcrypt.MaxCost: 31
+          golang.org/x/crypto/bcrypt.MinCost: 4
+        index: 1
+        meaning: bcrypt_cost
+      symbols:
+      - golang.org/x/crypto/bcrypt.GenerateFromPassword
+    golang.org/x/crypto/blake2b.Hash:
+      implies: blake2b
+      operation: hash
+      symbols:
+      - golang.org/x/crypto/blake2b.New
+      - golang.org/x/crypto/blake2b.New256
+      - golang.org/x/crypto/blake2b.New384
+      - golang.org/x/crypto/blake2b.New512
+      - golang.org/x/crypto/blake2b.Sum256
+      - golang.org/x/crypto/blake2b.Sum384
+      - golang.org/x/crypto/blake2b.Sum512
+      - blake2b.New
+      - blake2b.New256
+      - blake2b.New384
+      - blake2b.New512
+      - blake2b.Sum256
+      - blake2b.Sum384
+      - blake2b.Sum512
+    golang.org/x/crypto/blake2s.New256:
+      implies: blake2s
+      operation: hash
+      symbols:
+      - golang.org/x/crypto/blake2s.New128
+      - golang.org/x/crypto/blake2s.New256
+      - golang.org/x/crypto/blake2s.Sum256
+      - blake2s.New128
+      - blake2s.New256
+      - blake2s.Sum256
+    golang.org/x/crypto/chacha20.NewUnauthenticatedCipher:
+      implies: chacha20
+      operation: encrypt
+      symbols:
+      - golang.org/x/crypto/chacha20.NewUnauthenticatedCipher
+      - chacha20.NewUnauthenticatedCipher
+    golang.org/x/crypto/chacha20poly1305.(*chacha20poly1305).Open:
+      implies: chacha20-poly1305
+      operation: decrypt
+      params:
+      - index: 1
+        meaning: nonce
+      - index: 2
+        meaning: data_in
+      returns:
+        binds: data_out
+      lifecycle: one_shot
+      symbols:
+      - golang.org/x/crypto/chacha20poly1305.(*chacha20poly1305).Open
+    golang.org/x/crypto/chacha20poly1305.(*chacha20poly1305).Seal:
+      implies: chacha20-poly1305
+      operation: encrypt
+      params:
+      - index: 1
+        meaning: nonce
+      - index: 2
+        meaning: data_in
+      returns:
+        binds: data_out
+      lifecycle: one_shot
+      symbols:
+      - golang.org/x/crypto/chacha20poly1305.(*chacha20poly1305).Seal
+    golang.org/x/crypto/chacha20poly1305.(*xchacha20poly1305).Open:
+      implies: xchacha20-poly1305
+      operation: decrypt
+      params:
+      - index: 1
+        meaning: nonce
+      - index: 2
+        meaning: data_in
+      returns:
+        binds: data_out
+      lifecycle: one_shot
+      symbols:
+      - golang.org/x/crypto/chacha20poly1305.(*xchacha20poly1305).Open
+    golang.org/x/crypto/chacha20poly1305.(*xchacha20poly1305).Seal:
+      implies: xchacha20-poly1305
+      operation: encrypt
+      params:
+      - index: 1
+        meaning: nonce
+      - index: 2
+        meaning: data_in
+      returns:
+        binds: data_out
+      lifecycle: one_shot
+      symbols:
+      - golang.org/x/crypto/chacha20poly1305.(*xchacha20poly1305).Seal
+    golang.org/x/crypto/chacha20poly1305.New:
+      implies: chacha20-poly1305
+      params:
+      - index: 0
+        meaning: encryption_key
+      returns:
+        type: crypto/cipher.AEAD
+      lifecycle: factory
+      symbols:
+      - golang.org/x/crypto/chacha20poly1305.New
+      - chacha20poly1305.New
+    golang.org/x/crypto/chacha20poly1305.NewX:
+      implies: xchacha20-poly1305
+      params:
+      - index: 0
+        meaning: encryption_key
+      returns:
+        type: crypto/cipher.AEAD
+      lifecycle: factory
+      symbols:
+      - golang.org/x/crypto/chacha20poly1305.NewX
+      - chacha20poly1305.NewX
+    golang.org/x/crypto/curve25519.ScalarBaseMult:
+      implies: x25519
+      operation: key_generation
+      symbols:
+      - golang.org/x/crypto/curve25519.ScalarBaseMult
+      - curve25519.ScalarBaseMult
+    golang.org/x/crypto/hkdf.Expand:
+      implies: hkdf
+      params:
+      - index: 0
+        kind: hash_constructor
+        meaning: hash
+      - index: 1
+        meaning: key
+      return_consumers:
+        io.ReadAtLeast:
+          argument: 0
+          minimum: 2
+          operation: key_derivation
+          output_buffer: 1
+        io.ReadFull:
+          argument: 0
+          operation: key_derivation
+          output_buffer: 1
+        io.Reader.Read:
+          operation: key_derivation
+          output_buffer: 0
+      returns:
+        type: io.Reader
+      lifecycle: factory
+      symbols:
+      - golang.org/x/crypto/hkdf.Expand
+    golang.org/x/crypto/hkdf.Extract:
+      implies: hkdf
+      operation: key_derivation
+      params:
+      - index: 0
+        kind: hash_constructor
+        meaning: hash
+      - index: 1
+        meaning: key
+      symbols:
+      - golang.org/x/crypto/hkdf.Extract
+    golang.org/x/crypto/hkdf.New:
+      implies: hkdf
+      operation: key_derivation
+      params:
+      - index: 0
+        kind: hash_constructor
+        meaning: hash
+      - index: 1
+        meaning: key
+      return_consumers:
+        io.ReadAtLeast:
+          argument: 0
+          minimum: 2
+          operation: key_derivation
+          output_buffer: 1
+        io.ReadFull:
+          argument: 0
+          operation: key_derivation
+          output_buffer: 1
+        io.Reader.Read:
+          operation: key_derivation
+          output_buffer: 0
+      returns:
+        type: io.Reader
+      symbols:
+      - golang.org/x/crypto/hkdf.New
+    golang.org/x/crypto/ocsp.CreateRequest:
+      implies: sha-1
+      operation: hash
+      params:
+      - index: 2
+        keyword: opts
+        optional: true
+        meaning: options
+        fields:
+        - path: Hash
+          meaning: hash
+      symbols:
+      - golang.org/x/crypto/ocsp.CreateRequest
+      - ocsp.CreateRequest
+      when_arg:
+      - field_equals:
+          field: Hash
+          value: crypto.MD5
+        index: 2
+        then:
+          implies: md5
+      - field_equals:
+          field: Hash
+          value: crypto.SHA1
+        index: 2
+        then:
+          implies: sha-1
+      - field_equals:
+          field: Hash
+          value: crypto.SHA224
+        index: 2
+        then:
+          implies: sha-224
+      - field_equals:
+          field: Hash
+          value: crypto.SHA256
+        index: 2
+        then:
+          implies: sha-256
+      - field_equals:
+          field: Hash
+          value: crypto.SHA384
+        index: 2
+        then:
+          implies: sha-384
+      - field_equals:
+          field: Hash
+          value: crypto.SHA512
+        index: 2
+        then:
+          implies: sha-512
+      - field_equals:
+          field: Hash
+          value: '*'
+        index: 2
+        then:
+          clear:
+          - implies
+      - index: 2
+        omitted: true
+        then:
+          implies: sha-1
+      - equals: null
+        index: 2
+        then:
+          implies: sha-1
+    golang.org/x/crypto/ocsp.CreateResponse:
+      operation: sign
+      symbols:
+      - golang.org/x/crypto/ocsp.CreateResponse
+      - ocsp.CreateResponse
+    golang.org/x/crypto/ocsp.ParseResponse:
+      operation: certificate_validation
+      params:
+      - index: 1
+        keyword: issuer
+        meaning: ca_certificate
+      returns:
+        type: golang.org/x/crypto/ocsp.Response
+      lifecycle: one_shot
+      symbols:
+      - golang.org/x/crypto/ocsp.ParseResponse
+      - ocsp.ParseResponse
+    golang.org/x/crypto/ocsp.ParseResponseForCert:
+      operation: certificate_validation
+      params:
+      - index: 1
+        keyword: cert
+        meaning: certificate
+      - index: 2
+        keyword: issuer
+        meaning: ca_certificate
+      returns:
+        type: golang.org/x/crypto/ocsp.Response
+      lifecycle: one_shot
+      symbols:
+      - golang.org/x/crypto/ocsp.ParseResponseForCert
+      - ocsp.ParseResponseForCert
+    golang.org/x/crypto/ocsp.Response.CheckSignatureFrom:
+      operation: verify
+      params:
+      - index: 0
+        keyword: issuer
+        meaning: ca_certificate
+      lifecycle: one_shot
+      symbols:
+      - golang.org/x/crypto/ocsp.Response.CheckSignatureFrom
+      - ocsp.Response.CheckSignatureFrom
+    golang.org/x/crypto/pbkdf2.Key:
+      implies: pbkdf2
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: password
+      - index: 1
+        meaning: salt
+      - index: 2
+        meaning: iterations
+      - index: 4
+        kind: hash_constructor
+        meaning: hash
+      symbols:
+      - golang.org/x/crypto/pbkdf2.Key
+    golang.org/x/crypto/scrypt.Key:
+      implies: scrypt
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: password
+      - index: 1
+        meaning: salt
+      - index: 2
+        meaning: scrypt_n
+      - index: 3
+        meaning: scrypt_r
+      - index: 4
+        meaning: parallelism
+      symbols:
+      - golang.org/x/crypto/scrypt.Key
+    golang.org/x/crypto/curve25519.ScalarMult:
+      implies: x25519
+      operation: key_agreement
+      symbols:
+      - golang.org/x/crypto/curve25519.ScalarMult
+      - curve25519.ScalarMult
+    golang.org/x/crypto/curve25519.X25519:
+      implies: x25519
+      operation: key_agreement
+      symbols:
+      - golang.org/x/crypto/curve25519.X25519
+      - curve25519.X25519
+    golang.org/x/crypto/ed25519.GenerateKey:
+      implies: ed25519
+      operation: key_generation
+      symbols:
+      - golang.org/x/crypto/ed25519.GenerateKey
+      - golang.org/x/crypto/ed25519.NewKeyFromSeed
+    golang.org/x/crypto/ed25519.Sign:
+      implies: ed25519
+      operation: sign
+      symbols:
+      - golang.org/x/crypto/ed25519.Sign
+    golang.org/x/crypto/ed25519.Verify:
+      implies: ed25519
+      operation: verify
+      symbols:
+      - golang.org/x/crypto/ed25519.Verify
+      - golang.org/x/crypto/ed25519.VerifyWithOptions
+    golang.org/x/crypto/pkcs12.Decode:
+      lifecycle: key_load
+      operation: key_load
+      symbols:
+      - golang.org/x/crypto/pkcs12.Decode
+      - pkcs12.Decode
+    golang.org/x/crypto/sha3.New224:
+      implies: sha3-224
+      operation: hash
+      symbols:
+      - golang.org/x/crypto/sha3.New224
+      - golang.org/x/crypto/sha3.Sum224
+    golang.org/x/crypto/sha3.New256:
+      implies: sha3-256
+      operation: hash
+      symbols:
+      - golang.org/x/crypto/sha3.New256
+      - golang.org/x/crypto/sha3.Sum256
+    golang.org/x/crypto/sha3.New384:
+      implies: sha3-384
+      operation: hash
+      symbols:
+      - golang.org/x/crypto/sha3.New384
+      - golang.org/x/crypto/sha3.Sum384
+    golang.org/x/crypto/sha3.New512:
+      implies: sha3-512
+      operation: hash
+      symbols:
+      - golang.org/x/crypto/sha3.New512
+      - golang.org/x/crypto/sha3.Sum512
+  tests:
+  - commit: 16618f454ca6f78f37dfd85a90573d8ffd43c1c8
+    expected_algorithm: bcrypt
+    expected_operation: password_hash
+    source_sha256: sha256:22fe8da8257655368b1a1bd2ee8178af718fb7f72303eefc91fcce74752ce1a8
+    path: modules/caddyhttp/caddyauth/bcrypt.go
+    repo: https://github.com/caddyserver/caddy
+    span: L52-L52
+    symbol: golang.org/x/crypto/bcrypt.CompareHashAndPassword
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_algorithm: chacha20-poly1305
+    expected_operation: encrypt
+    source_sha256: sha256:1b15827d309761e6fcbfd7dc1a8fa2e7fba8accac6f91f5ba4a2c7b3c9b2646d
+    path: primitives.go
+    repo: https://github.com/FiloSottile/age
+    span: L30-L30
+    symbol: golang.org/x/crypto/chacha20poly1305.(*chacha20poly1305).Seal
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: xchacha20-poly1305
+    expected_operation: encrypt
+    source_sha256: sha256:9c1e15ceba76c6efd099853a8042f7d62e8aa7a91888b3b9e4f1686d8f6f3855
+    path: chacha20poly1305/chacha20poly1305_test.go
+    repo: https://github.com/golang/crypto
+    span: L246-L246
+    symbol: golang.org/x/crypto/chacha20poly1305.(*xchacha20poly1305).Seal
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_algorithm: chacha20-poly1305
+    expected_operation: decrypt
+    source_sha256: sha256:1b15827d309761e6fcbfd7dc1a8fa2e7fba8accac6f91f5ba4a2c7b3c9b2646d
+    path: primitives.go
+    repo: https://github.com/FiloSottile/age
+    span: L49-L49
+    symbol: golang.org/x/crypto/chacha20poly1305.(*chacha20poly1305).Open
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: xchacha20-poly1305
+    expected_operation: decrypt
+    source_sha256: sha256:9c1e15ceba76c6efd099853a8042f7d62e8aa7a91888b3b9e4f1686d8f6f3855
+    path: chacha20poly1305/chacha20poly1305_test.go
+    repo: https://github.com/golang/crypto
+    span: L259-L259
+    symbol: golang.org/x/crypto/chacha20poly1305.(*xchacha20poly1305).Open
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_algorithm: hkdf
+    expected_operation: key_derivation
+    source_sha256: sha256:796cdf9cc507e334beb550f2241b1b9cf1b514517f0885c962e414607ed2decb
+    path: x25519.go
+    repo: https://github.com/FiloSottile/age
+    span: L88-L88
+    symbol: golang.org/x/crypto/hkdf.New
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_algorithm: chacha20-poly1305
+    expected_operation: unknown
+    source_sha256: sha256:1b15827d309761e6fcbfd7dc1a8fa2e7fba8accac6f91f5ba4a2c7b3c9b2646d
+    path: primitives.go
+    repo: https://github.com/FiloSottile/age
+    span: L20-L20
+    symbol: golang.org/x/crypto/chacha20poly1305.New
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: scrypt
+    expected_operation: key_derivation
+    source_sha256: sha256:155a16b98b6007e0404875127df44020b5512e709aebf714b75f5f1e8ec5f092
+    path: modules/auth/password/hash/scrypt.go
+    repo: https://github.com/go-gitea/gitea
+    span: L30-L30
+    symbol: golang.org/x/crypto/scrypt.Key
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: bcrypt
+    expected_operation: password_hash
+    source_sha256: sha256:ffe9335458da7ba75fc452357be757bea5760a5ea044f9260587382eef67fba0
+    path: modules/auth/password/hash/bcrypt.go
+    repo: https://github.com/go-gitea/gitea
+    span: L25-L25
+    symbol: golang.org/x/crypto/bcrypt.GenerateFromPassword
+  - commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    expected_operation: certificate_validation
+    source_sha256: sha256:e96d07258e8f8e18285dc13e67364c687031e1c0be7c69966026ffca75a12194
+    path: ocsp/ocsp_test.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L96-L96
+    symbol: golang.org/x/crypto/ocsp.ParseResponse
+  - commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    expected_operation: sign
+    source_sha256: sha256:fb39d6ad85c4fedcc214e9be77ba398e19fdcca557413bf9f15db6126cc80132
+    path: ocsp/ocsp.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L212-L212
+    symbol: golang.org/x/crypto/ocsp.CreateResponse
+  - commit: e67926cc38c87f38a7c11a2d77d6d46b72163b3b
+    expected_algorithm: sha-1
+    expected_operation: hash
+    source_sha256: sha256:e9c78ca7d0ed5dc8840aecdc3a44c3e6bcfa7dcfb88e99c43a90f5cbbb3317ba
+    path: revoke/revoke.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L243-L243
+    symbol: golang.org/x/crypto/ocsp.CreateRequest
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: sha-1
+    expected_operation: hash
+    source_sha256: sha256:a713d6dd9a74eafa840497bf13f082e0419d97a205be6876631aef0bd2c28cc9
+    path: sdk/helper/ocsp/ocsp_test.go
+    repo: https://github.com/hashicorp/vault
+    span: L139-L139
+    symbol: golang.org/x/crypto/ocsp.CreateRequest
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: sha-512
+    expected_operation: hash
+    source_sha256: sha256:a713d6dd9a74eafa840497bf13f082e0419d97a205be6876631aef0bd2c28cc9
+    path: sdk/helper/ocsp/ocsp_test.go
+    repo: https://github.com/hashicorp/vault
+    span: L149-L149
+    symbol: golang.org/x/crypto/ocsp.CreateRequest
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: sha-512
+    expected_operation: hash
+    source_sha256: sha256:a713d6dd9a74eafa840497bf13f082e0419d97a205be6876631aef0bd2c28cc9
+    path: sdk/helper/ocsp/ocsp_test.go
+    repo: https://github.com/hashicorp/vault
+    span: L158-L158
+    symbol: golang.org/x/crypto/ocsp.CreateRequest
+  - commit: e67926cc38c87f38a7c11a2d77d6d46b72163b3b
+    expected_operation: certificate_validation
+    source_sha256: sha256:e9c78ca7d0ed5dc8840aecdc3a44c3e6bcfa7dcfb88e99c43a90f5cbbb3317ba
+    path: revoke/revoke.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L311-L311
+    symbol: golang.org/x/crypto/ocsp.ParseResponseForCert
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: pbkdf2
+    expected_operation: key_derivation
+    source_sha256: sha256:496980634949601694d4ef55c461f0724915ee933886f4a0fe1c7a9a7a25ddf3
+    path: modules/auth/password/hash/pbkdf2.go
+    repo: https://github.com/go-gitea/gitea
+    span: L31-L31
+    symbol: golang.org/x/crypto/pbkdf2.Key
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: chacha20
+    expected_operation: encrypt
+    source_sha256: sha256:dcb41888bb63e09f5f2e8d8166b12d43e76cf4f70484b89cf0f9e67d6d3d63dd
+    path: ssh/cipher.go
+    repo: https://github.com/golang/crypto
+    span: L670-L670
+    symbol: golang.org/x/crypto/chacha20.NewUnauthenticatedCipher
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: x25519
+    expected_operation: key_generation
+    source_sha256: sha256:4d032976b1ff6074c1775cf7490f666d8f6fc269223d2b624c35e8c215a1a0e2
+    path: helper/dhutil/dhutil.go
+    repo: https://github.com/hashicorp/vault
+    span: L39-L39
+    symbol: golang.org/x/crypto/curve25519.ScalarBaseMult
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_operation: verify
+    source_sha256: sha256:dea1eace0f3cad99e9d0b9f40fc3d5044662ee82d8ef83c23ec5cdfdc37b2a7f
+    path: sdk/helper/ocsp/client.go
+    repo: https://github.com/hashicorp/vault
+    span: L467-L467
+    symbol: golang.org/x/crypto/ocsp.Response.CheckSignatureFrom
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: blake2b
+    expected_operation: hash
+    source_sha256: sha256:26770e03aecd466d96957a09f49dc56ef04d42c0e30cced3fc777ead73edd063
+    path: sdk/helper/cryptoutil/cryptoutil.go
+    repo: https://github.com/hashicorp/vault
+    span: L9-L9
+    symbol: golang.org/x/crypto/blake2b.New256
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_algorithm: xchacha20-poly1305
+    expected_operation: unknown
+    source_sha256: sha256:123aad946b21d25ccc6d2c91bcd401dbc12366c05310c32052bd7dba78770ef1
+    path: src/crypto/internal/fips140only/fips140only_test.go
+    repo: https://github.com/golang/go
+    span: L100-L100
+    symbol: golang.org/x/crypto/chacha20poly1305.NewX
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_algorithm: hkdf
+    expected_operation: key_derivation
+    source_sha256: sha256:83620e6e1851ebfd24c74ec0266a7eaee48f1a8e18e4756997fd367be8a83d0b
+    path: src/vendor/golang.org/x/net/quic/packet_protection.go
+    repo: https://github.com/golang/go
+    span: L481-L481
+    symbol: golang.org/x/crypto/hkdf.Extract
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_algorithm: hkdf
+    expected_operation: unknown
+    source_sha256: sha256:83620e6e1851ebfd24c74ec0266a7eaee48f1a8e18e4756997fd367be8a83d0b
+    path: src/vendor/golang.org/x/net/quic/packet_protection.go
+    repo: https://github.com/golang/go
+    span: L534-L534
+    symbol: golang.org/x/crypto/hkdf.Expand
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: blake2b
+    expected_operation: hash
+    source_sha256: sha256:3675c69f8a2efbd5ae4d35d00f5679113b50ec32f3fe6482c669ef7b401a38d5
+    path: argon2/argon2.go
+    repo: https://github.com/golang/crypto
+    span: L137-L137
+    symbol: golang.org/x/crypto/blake2b.New512
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: blake2b
+    expected_operation: hash
+    source_sha256: sha256:15bd32db47b24370bcb047bcfd39bff4f9209c19116a0cd6a457bdce557dd1a5
+    path: nacl/box/box.go
+    repo: https://github.com/golang/crypto
+    span: L166-L166
+    symbol: golang.org/x/crypto/blake2b.New
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: blake2b
+    expected_operation: hash
+    source_sha256: sha256:f010131c5e272dde27a5d1d30ce1329d681fdd74b5f5025d197c29448e57deae
+    path: blake2b/register.go
+    repo: https://github.com/golang/crypto
+    span: L18-L18
+    symbol: golang.org/x/crypto/blake2b.New384
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: blake2b
+    expected_operation: hash
+    source_sha256: sha256:b9ad327b91f095c5b253e4ea345f5e5d4bd7fc280070750062221bfac2d0b479
+    path: blake2b/blake2b_test.go
+    repo: https://github.com/golang/crypto
+    span: L254-L254
+    symbol: golang.org/x/crypto/blake2b.Sum512
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: blake2b
+    expected_operation: hash
+    source_sha256: sha256:b9ad327b91f095c5b253e4ea345f5e5d4bd7fc280070750062221bfac2d0b479
+    path: blake2b/blake2b_test.go
+    repo: https://github.com/golang/crypto
+    span: L257-L257
+    symbol: golang.org/x/crypto/blake2b.Sum384
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: blake2b
+    expected_operation: hash
+    source_sha256: sha256:b9ad327b91f095c5b253e4ea345f5e5d4bd7fc280070750062221bfac2d0b479
+    path: blake2b/blake2b_test.go
+    repo: https://github.com/golang/crypto
+    span: L260-L260
+    symbol: golang.org/x/crypto/blake2b.Sum256
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: blake2s
+    expected_operation: hash
+    source_sha256: sha256:4deb075ea2d6cbad11d0a79bd88de6e05a22a72eb7744308bd7ce714b624c061
+    path: blake2s/blake2s.go
+    repo: https://github.com/golang/crypto
+    span: L61-L61
+    symbol: golang.org/x/crypto/blake2s.New256
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: blake2s
+    expected_operation: hash
+    source_sha256: sha256:982bf0e8f896edacb364eaf586c81f2c6e14181c30d48aed3e2d521a32143b20
+    path: blake2s/blake2s_test.go
+    repo: https://github.com/golang/crypto
+    span: L157-L157
+    symbol: golang.org/x/crypto/blake2s.New128
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: blake2s
+    expected_operation: hash
+    source_sha256: sha256:982bf0e8f896edacb364eaf586c81f2c6e14181c30d48aed3e2d521a32143b20
+    path: blake2s/blake2s_test.go
+    repo: https://github.com/golang/crypto
+    span: L252-L252
+    symbol: golang.org/x/crypto/blake2s.Sum256
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_algorithm: x25519
+    expected_operation: key_agreement
+    source_sha256: sha256:796cdf9cc507e334beb550f2241b1b9cf1b514517f0885c962e414607ed2decb
+    path: x25519.go
+    repo: https://github.com/FiloSottile/age
+    span: L70-L70
+    symbol: golang.org/x/crypto/curve25519.X25519
+  - commit: e67926cc38c87f38a7c11a2d77d6d46b72163b3b
+    expected_operation: key_load
+    source_sha256: sha256:9488856f937421b7ee9d0234f0982414e383f2b5debe627818f1dce3ae78e8b5
+    path: helpers/helpers.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L290-L290
+    symbol: golang.org/x/crypto/pkcs12.Decode
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: ed25519
+    expected_operation: key_generation
+    source_sha256: sha256:dfddab378c4b90975e47e53dbb0680154317a2f1678f2df0ac2e0a993aae03ea
+    path: sdk/helper/keysutil/util.go
+    repo: https://github.com/hashicorp/vault
+    span: L121-L121
+    symbol: golang.org/x/crypto/ed25519.NewKeyFromSeed
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: ed25519
+    expected_operation: verify
+    source_sha256: sha256:c0e424b183251aa46bba41e744c9a0dff412a73ca8bd40b8de1a2c9ed1fcefee
+    path: sdk/helper/keysutil/policy.go
+    repo: https://github.com/hashicorp/vault
+    span: L1459-L1459
+    symbol: golang.org/x/crypto/ed25519.Verify
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: x25519
+    expected_operation: key_agreement
+    source_sha256: sha256:15bd32db47b24370bcb047bcfd39bff4f9209c19116a0cd6a457bdce557dd1a5
+    path: nacl/box/box.go
+    repo: https://github.com/golang/crypto
+    span: L82-L82
+    symbol: golang.org/x/crypto/curve25519.ScalarMult
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: sha3-224
+    expected_operation: hash
+    source_sha256: sha256:3267cbd30428b0fc62f80d43a84b89051afa99578bbce0b8a1b3b162c2d9baa3
+    path: vault/logical_system.go
+    repo: https://github.com/hashicorp/vault
+    span: L4795-L4795
+    symbol: golang.org/x/crypto/sha3.New224
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: sha3-256
+    expected_operation: hash
+    source_sha256: sha256:3267cbd30428b0fc62f80d43a84b89051afa99578bbce0b8a1b3b162c2d9baa3
+    path: vault/logical_system.go
+    repo: https://github.com/hashicorp/vault
+    span: L4797-L4797
+    symbol: golang.org/x/crypto/sha3.New256
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: sha3-384
+    expected_operation: hash
+    source_sha256: sha256:3267cbd30428b0fc62f80d43a84b89051afa99578bbce0b8a1b3b162c2d9baa3
+    path: vault/logical_system.go
+    repo: https://github.com/hashicorp/vault
+    span: L4799-L4799
+    symbol: golang.org/x/crypto/sha3.New384
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: sha3-512
+    expected_operation: hash
+    source_sha256: sha256:3267cbd30428b0fc62f80d43a84b89051afa99578bbce0b8a1b3b162c2d9baa3
+    path: vault/logical_system.go
+    repo: https://github.com/hashicorp/vault
+    span: L4801-L4801
+    symbol: golang.org/x/crypto/sha3.New512
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: ed25519
+    expected_operation: key_generation
+    source_sha256: sha256:ac492cee1170dfb50440e92736f1c57a3710f0083eea0ce19137e5c95b24bc7f
+    path: vault/identity_store_oidc.go
+    repo: https://github.com/hashicorp/vault
+    span: L1784-L1784
+    symbol: golang.org/x/crypto/ed25519.GenerateKey
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: ed25519
+    expected_operation: sign
+    source_sha256: sha256:c91b2a654f73571c3cdd1feedd8046f893be0a91e9a462fecd46d5e2bd514ee0
+    path: ed25519/ed25519_test.go
+    repo: https://github.com/golang/crypto
+    span: L18-L18
+    symbol: golang.org/x/crypto/ed25519.Sign

@@ -1,0 +1,109 @@
+# Breadcrumb: qlens-kb / models/go/go-jose.yaml
+- model: go.jose
+  library:
+    ecosystem: go
+    purl: pkg:golang/github.com/go-jose/go-jose/v4
+  maturity: stable
+  precedence: 100
+  stored_format: identified
+  types:
+    github.com/go-jose/go-jose/v4.JSONWebKey:
+      methods:
+        Thumbprint:
+          operation: hash
+          params:
+          - enum_map:
+              crypto.MD5: md5
+              crypto.SHA1: sha-1
+              crypto.SHA256: sha-256
+              crypto.SHA384: sha-384
+              crypto.SHA512: sha-512
+            index: 0
+            optional: true
+            meaning: algorithm
+          lifecycle: one_shot
+          symbols:
+          - github.com/go-jose/go-jose/v4.JSONWebKey.Thumbprint
+          - go-jose/v4.JSONWebKey.Thumbprint
+    github.com/go-jose/go-jose/v4.JSONWebSignature:
+      methods:
+        Verify:
+          operation: verify
+          params:
+          - index: 0
+            meaning: public_key
+          lifecycle: one_shot
+          symbols:
+          - github.com/go-jose/go-jose/v4.JSONWebSignature.Verify
+          - go-jose/v4.JSONWebSignature.Verify
+    github.com/go-jose/go-jose/v4.Signer:
+      methods:
+        Sign:
+          operation: sign
+          params:
+          - index: 0
+            meaning: data_in
+          lifecycle: one_shot
+          symbols:
+          - github.com/go-jose/go-jose/v4.Signer.Sign
+          - go-jose/v4.Signer.Sign
+  functions:
+    github.com/go-jose/go-jose/v4.NewSigner:
+      returns:
+        type: github.com/go-jose/go-jose/v4.Signer
+      lifecycle: factory
+      symbols:
+      - github.com/go-jose/go-jose/v4.NewSigner
+      - go-jose/v4.NewSigner
+    github.com/go-jose/go-jose/v4.ParseSigned:
+      returns:
+        type: github.com/go-jose/go-jose/v4.JSONWebSignature
+      lifecycle: factory
+      symbols:
+      - github.com/go-jose/go-jose/v4.ParseSigned
+      - github.com/go-jose/go-jose/v4.ParseSignedJSON
+      - go-jose/v4.ParseSigned
+      - go-jose/v4.ParseSignedJSON
+  tests:
+  - commit: d7ae1324e9de568429172e17ced073e2a5f49eee
+    expected_operation: hash
+    source_sha256: sha256:9b8acb3f0abad926fa251b1304bf4114cad7cf0c39e25387b87462742d093e55
+    path: acme/api/internal/secure/signer.go
+    repo: https://github.com/go-acme/lego
+    span: L86-L86
+    symbol: github.com/go-jose/go-jose/v4.JSONWebKey.Thumbprint
+  - commit: d7ae1324e9de568429172e17ced073e2a5f49eee
+    expected_operation: unknown
+    source_sha256: sha256:9b8acb3f0abad926fa251b1304bf4114cad7cf0c39e25387b87462742d093e55
+    path: acme/api/internal/secure/signer.go
+    repo: https://github.com/go-acme/lego
+    span: L135-L135
+    symbol: github.com/go-jose/go-jose/v4.NewSigner
+  - commit: d7ae1324e9de568429172e17ced073e2a5f49eee
+    expected_operation: sign
+    source_sha256: sha256:9b8acb3f0abad926fa251b1304bf4114cad7cf0c39e25387b87462742d093e55
+    path: acme/api/internal/secure/signer.go
+    repo: https://github.com/go-acme/lego
+    span: L140-L140
+    symbol: github.com/go-jose/go-jose/v4.Signer.Sign
+  - commit: d7ae1324e9de568429172e17ced073e2a5f49eee
+    expected_operation: unknown
+    source_sha256: sha256:ecb571fe3bc9baa30dddf423221961bdd3d5de04237f126959b4d8013888b6e3
+    path: acme/api/order_test.go
+    repo: https://github.com/go-acme/lego
+    span: L112-L112
+    symbol: github.com/go-jose/go-jose/v4.ParseSignedJSON
+  - commit: d7ae1324e9de568429172e17ced073e2a5f49eee
+    expected_operation: verify
+    source_sha256: sha256:ecb571fe3bc9baa30dddf423221961bdd3d5de04237f126959b4d8013888b6e3
+    path: acme/api/order_test.go
+    repo: https://github.com/go-acme/lego
+    span: L117-L120
+    symbol: github.com/go-jose/go-jose/v4.JSONWebSignature.Verify
+  - commit: 3c8a86c0b60170109f319d96b05da1e77cc8dbb4
+    expected_operation: unknown
+    source_sha256: sha256:df09de5d1f60e08630a83917643bbd74280b7e7e37c6debf1d4d3bde2344a13d
+    path: doc_test.go
+    repo: https://github.com/go-jose/go-jose
+    span: L106-L106
+    symbol: github.com/go-jose/go-jose/v4.ParseSigned

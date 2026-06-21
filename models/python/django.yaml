@@ -1,0 +1,38 @@
+# Breadcrumb: qlens-kb / models/python/django.yaml
+- model: python.django.pbkdf2
+  library:
+    ecosystem: python
+    purl: pkg:pypi/django
+  maturity: stable
+  required_module: django.utils.crypto
+  refs:
+  - https://docs.djangoproject.com/en/6.0/topics/auth/passwords/
+  functions:
+    pbkdf2:
+      implies: pbkdf2
+      operation: key_derivation
+      params:
+      - index: 0
+        keyword: password
+        meaning: password
+      - index: 1
+        keyword: salt
+        meaning: salt
+      - index: 2
+        keyword: iterations
+        meaning: iterations
+      - index: 4
+        keyword: digest
+        optional: true
+        meaning: hash
+      symbols:
+      - django.utils.crypto.pbkdf2
+  tests:
+  - commit: c67d872765e05ebd009fadf7de8d834b01bae9e4
+    expected_algorithm: pbkdf2
+    expected_operation: key_derivation
+    source_sha256: sha256:383f05a125b68ac62ebdc46e01b9c28c460c6b22cae722fb8be90006f8848c7a
+    path: django/contrib/auth/hashers.py
+    repo: https://github.com/django/django
+    span: L333-L333
+    symbol: django.utils.crypto.pbkdf2

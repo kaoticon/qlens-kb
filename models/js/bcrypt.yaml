@@ -1,0 +1,151 @@
+# Breadcrumb: qlens-kb / models/js/bcrypt.yaml
+- model: js.bcrypt
+  library:
+    ecosystem: js
+    purl: pkg:npm/bcrypt
+  maturity: stable
+  refs:
+  - https://github.com/kelektiv/node.bcrypt.js
+  functions:
+    bcrypt.genSalt:
+      implies: csprng
+      operation: random
+      lifecycle: one_shot
+      symbols:
+      - bcrypt.genSalt
+      - bcrypt.genSaltSync
+    bcrypt.getRounds:
+      implies: bcrypt
+      lifecycle: unknown
+      symbols:
+      - bcrypt.getRounds
+    bcrypt.hash:
+      implies: bcrypt
+      operation: password_hash
+      symbols:
+      - bcrypt.hash
+      - bcrypt.hashSync
+      - bcrypt.compare
+      - bcrypt.compareSync
+  tests:
+  - repo: https://github.com/kelektiv/node.bcrypt.js
+    commit: 33043f50a4e13fd67140a3dce17079fd32ef0a77
+    path: test/async.test.js
+    span: L5-L5
+    symbol: bcrypt.genSalt
+    expected_operation: random
+    expected_algorithm: csprng
+    source_sha256: sha256:a09b34ca94ac0a2c0d99861c76774e76c39a98bcee86f173b66b4a28a4815fb3
+  - repo: https://github.com/kelektiv/node.bcrypt.js
+    commit: 33043f50a4e13fd67140a3dce17079fd32ef0a77
+    path: test/sync.test.js
+    span: L4-L4
+    symbol: bcrypt.genSaltSync
+    expected_operation: random
+    expected_algorithm: csprng
+    source_sha256: sha256:8f13936034b1a5eadff897f3966ffb3b82f1df7e1148f331bd597a127ed4efa4
+  - repo: https://github.com/kelektiv/node.bcrypt.js
+    commit: 33043f50a4e13fd67140a3dce17079fd32ef0a77
+    path: examples/async_compare.js
+    span: L15-L15
+    symbol: bcrypt.getRounds
+    expected_operation: unknown
+    expected_algorithm: bcrypt
+    source_sha256: sha256:64dbfc240644301e5a36de62f58798f79e41fd5fe73a0c67b8eeca8ecec36c61
+  - repo: https://github.com/actualbudget/actual
+    commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    path: packages/sync-server/src/accounts/password.test.js
+    span: L133-L133
+    symbol: bcrypt.hash
+    expected_operation: password_hash
+    expected_algorithm: bcrypt
+    source_sha256: sha256:c4d9dcca47725678b4963a7167fab1f6fd693172a1426dca17db37a420b4fa2d
+  - repo: https://github.com/kelektiv/node.bcrypt.js
+    commit: 33043f50a4e13fd67140a3dce17079fd32ef0a77
+    path: test/sync.test.js
+    span: L45-L45
+    symbol: bcrypt.hashSync
+    expected_operation: password_hash
+    expected_algorithm: bcrypt
+    source_sha256: sha256:8f13936034b1a5eadff897f3966ffb3b82f1df7e1148f331bd597a127ed4efa4
+  - repo: https://github.com/actualbudget/actual
+    commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    path: packages/sync-server/src/accounts/password.js
+    span: L40-L40
+    symbol: bcrypt.compare
+    expected_operation: password_hash
+    expected_algorithm: bcrypt
+    source_sha256: sha256:130df8ebde467667a9290108a72de91c25dbda5700066f3c07cba3901f71214d
+  - repo: https://github.com/kelektiv/node.bcrypt.js
+    commit: 33043f50a4e13fd67140a3dce17079fd32ef0a77
+    path: test/sync.test.js
+    span: L98-L98
+    symbol: bcrypt.compareSync
+    expected_operation: password_hash
+    expected_algorithm: bcrypt
+    source_sha256: sha256:8f13936034b1a5eadff897f3966ffb3b82f1df7e1148f331bd597a127ed4efa4
+  - repo: https://github.com/kelektiv/node.bcrypt.js
+    commit: 33043f50a4e13fd67140a3dce17079fd32ef0a77
+    path: test/async.test.js
+    span: L72-L75
+    symbol: bcrypt.hash
+    expected_operation: password_hash
+    expected_algorithm: bcrypt
+    source_sha256: sha256:a09b34ca94ac0a2c0d99861c76774e76c39a98bcee86f173b66b4a28a4815fb3
+  - repo: https://github.com/kelektiv/node.bcrypt.js
+    commit: 33043f50a4e13fd67140a3dce17079fd32ef0a77
+    path: test/async.test.js
+    span: L159-L162
+    symbol: bcrypt.compare
+    expected_operation: password_hash
+    expected_algorithm: bcrypt
+    source_sha256: sha256:a09b34ca94ac0a2c0d99861c76774e76c39a98bcee86f173b66b4a28a4815fb3
+- model: js.bcryptjs
+  library:
+    ecosystem: js
+    purl: pkg:npm/bcryptjs
+  maturity: stable
+  refs:
+  - https://github.com/dcodeIO/bcrypt.js
+  functions:
+    bcryptjs.hash:
+      implies: bcrypt
+      operation: password_hash
+      symbols:
+      - bcryptjs.hash
+      - bcryptjs.hashSync
+      - bcryptjs.compare
+      - bcryptjs.compareSync
+  tests:
+  - repo: https://github.com/dcodeIO/bcrypt.js
+    commit: 1211e9a2213e0b3ee232a204b3ce899beebce31a
+    path: tests/index.js
+    span: L49-L49
+    symbol: bcryptjs.hashSync
+    expected_operation: password_hash
+    expected_algorithm: bcrypt
+    source_sha256: sha256:100ce008eefdbd9f439b13bcfdc2eccc94112f15d4d8a05c94f7ade01a137894
+  - repo: https://github.com/dcodeIO/bcrypt.js
+    commit: 1211e9a2213e0b3ee232a204b3ce899beebce31a
+    path: tests/index.js
+    span: L55-L55
+    symbol: bcryptjs.hash
+    expected_operation: password_hash
+    expected_algorithm: bcrypt
+    source_sha256: sha256:100ce008eefdbd9f439b13bcfdc2eccc94112f15d4d8a05c94f7ade01a137894
+  - repo: https://github.com/dcodeIO/bcrypt.js
+    commit: 1211e9a2213e0b3ee232a204b3ce899beebce31a
+    path: tests/index.js
+    span: L70-L70
+    symbol: bcryptjs.compareSync
+    expected_operation: password_hash
+    expected_algorithm: bcrypt
+    source_sha256: sha256:100ce008eefdbd9f439b13bcfdc2eccc94112f15d4d8a05c94f7ade01a137894
+  - repo: https://github.com/dcodeIO/bcrypt.js
+    commit: 1211e9a2213e0b3ee232a204b3ce899beebce31a
+    path: tests/index.js
+    span: L92-L92
+    symbol: bcryptjs.compare
+    expected_operation: password_hash
+    expected_algorithm: bcrypt
+    source_sha256: sha256:100ce008eefdbd9f439b13bcfdc2eccc94112f15d4d8a05c94f7ade01a137894

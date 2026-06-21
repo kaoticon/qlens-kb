@@ -1,0 +1,139 @@
+# Breadcrumb: qlens-kb / models/go/jwx.yaml
+- model: go.jwx
+  library:
+    ecosystem: go
+    purl: pkg:golang/github.com/lestrrat-go/jwx/v2
+  maturity: stable
+  precedence: 100
+  stored_format: identified
+  functions:
+    github.com/lestrrat-go/jwx/v2/jwe.Decrypt:
+      operation: decrypt
+      lifecycle: one_shot
+      symbols:
+      - github.com/lestrrat-go/jwx/v2/jwe.Decrypt
+      - github.com/lestrrat-go/jwx/jwe.Decrypt
+    github.com/lestrrat-go/jwx/v2/jwe.Encrypt:
+      operation: encrypt
+      lifecycle: one_shot
+      symbols:
+      - github.com/lestrrat-go/jwx/v2/jwe.Encrypt
+      - github.com/lestrrat-go/jwx/jwe.Encrypt
+    github.com/lestrrat-go/jwx/v2/jws.Sign:
+      operation: sign
+      lifecycle: one_shot
+      symbols:
+      - github.com/lestrrat-go/jwx/v2/jws.Sign
+      - github.com/lestrrat-go/jwx/jws.Sign
+      - github.com/lestrrat-go/jwx/v2/jwt.Sign
+      - github.com/lestrrat-go/jwx/jwt.Sign
+    github.com/lestrrat-go/jwx/v2/jws.Verify:
+      operation: verify
+      lifecycle: one_shot
+      symbols:
+      - github.com/lestrrat-go/jwx/v2/jws.Verify
+      - github.com/lestrrat-go/jwx/jws.VerifySet
+      - github.com/lestrrat-go/jwx/jws.Verify.Verify
+      - github.com/lestrrat-go/jwx/v2/jwt.Parse
+      - github.com/lestrrat-go/jwx/v2/jwt.ParseString
+      - github.com/lestrrat-go/jwx/jwt.Parse
+      - github.com/lestrrat-go/jwx/jwt.ParseString
+  tests:
+  - commit: 13e92f3eb3982c11fa6a19280e00e3256237cf87
+    expected_operation: verify
+    source_sha256: sha256:ca64acf73eee070be2d24f3f8bfd02268a5e90cb26fbe0d5c64afa4ebf8ea529
+    path: bench/performance/jwt_benchmark_test.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L80-L80
+    symbol: github.com/lestrrat-go/jwx/v2/jwt.ParseString
+  - commit: 26ecf5d02cf6226f49e703bdddcae54dcf5ae0da
+    expected_operation: verify
+    source_sha256: sha256:953e9e8804d6533ebdca0767dbf91a3c41ace1e3923fb12c50e621882f07511c
+    path: bench/performance/jwt_benchmark_test.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L80-L80
+    symbol: github.com/lestrrat-go/jwx/jwt.ParseString
+  - commit: 26ecf5d02cf6226f49e703bdddcae54dcf5ae0da
+    expected_operation: verify
+    source_sha256: sha256:13667372351cd8c978c3d64aca97806f466731e71586edd29f27318c0713b23c
+    path: jwt/jwt_test.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L98-L98
+    symbol: github.com/lestrrat-go/jwx/jwt.Parse
+  - commit: 13e92f3eb3982c11fa6a19280e00e3256237cf87
+    expected_operation: sign
+    source_sha256: sha256:5d9a90db1e1cf06a36e4a78f939f8c19a629a33ea22ee29b5dc13517f5e0bb01
+    path: jws/jws_test.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L1604-L1604
+    symbol: github.com/lestrrat-go/jwx/v2/jwt.Sign
+  - commit: 13e92f3eb3982c11fa6a19280e00e3256237cf87
+    expected_operation: verify
+    source_sha256: sha256:5d9a90db1e1cf06a36e4a78f939f8c19a629a33ea22ee29b5dc13517f5e0bb01
+    path: jws/jws_test.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L1610-L1610
+    symbol: github.com/lestrrat-go/jwx/v2/jwt.Parse
+  - commit: 13e92f3eb3982c11fa6a19280e00e3256237cf87
+    expected_operation: encrypt
+    source_sha256: sha256:9faf97a6b2af0df4f64ec063aac1acc699ab866c741b6b786c25e739c68e7496
+    path: cmd/jwx/jwe.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L108-L108
+    symbol: github.com/lestrrat-go/jwx/v2/jwe.Encrypt
+  - commit: 13e92f3eb3982c11fa6a19280e00e3256237cf87
+    expected_operation: decrypt
+    source_sha256: sha256:920489c00249f67f196b2e33b21f3e6ec91b0c83bbfd15f648a602935a2bce4d
+    path: jwx_test.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L633-L633
+    symbol: github.com/lestrrat-go/jwx/v2/jwe.Decrypt
+  - commit: 13e92f3eb3982c11fa6a19280e00e3256237cf87
+    expected_operation: verify
+    source_sha256: sha256:35649abbe391d05012d08215c52e0be06b63c4d28542925e93c836e27260f1d1
+    path: jwt/jwt.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L266-L266
+    symbol: github.com/lestrrat-go/jwx/v2/jws.Verify
+  - commit: 13e92f3eb3982c11fa6a19280e00e3256237cf87
+    expected_operation: sign
+    source_sha256: sha256:920489c00249f67f196b2e33b21f3e6ec91b0c83bbfd15f648a602935a2bce4d
+    path: jwx_test.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L584-L584
+    symbol: github.com/lestrrat-go/jwx/v2/jws.Sign
+  - commit: 26ecf5d02cf6226f49e703bdddcae54dcf5ae0da
+    expected_operation: sign
+    source_sha256: sha256:13667372351cd8c978c3d64aca97806f466731e71586edd29f27318c0713b23c
+    path: jwt/jwt_test.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L59-L59
+    symbol: github.com/lestrrat-go/jwx/jwt.Sign
+  - commit: 26ecf5d02cf6226f49e703bdddcae54dcf5ae0da
+    expected_operation: encrypt
+    source_sha256: sha256:ffd2a8bb7d8d1aae0a03770a2f97409a1a9cb6672e982881ac0a895057b07a15
+    path: cmd/jwx/jwe.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L108-L108
+    symbol: github.com/lestrrat-go/jwx/jwe.Encrypt
+  - commit: 26ecf5d02cf6226f49e703bdddcae54dcf5ae0da
+    expected_operation: decrypt
+    source_sha256: sha256:dad7c8c1a435f4417837819499bf6add993afda7ccbc9462425bc576d553f90c
+    path: jwt/jwt.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L423-L423
+    symbol: github.com/lestrrat-go/jwx/jwe.Decrypt
+  - commit: 26ecf5d02cf6226f49e703bdddcae54dcf5ae0da
+    expected_operation: verify
+    source_sha256: sha256:5e59f8e8367de4567a81f6161e24737b209487c417f54fefa29dbb3a186f8b82
+    path: cmd/jwx/jws.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L216-L216
+    symbol: github.com/lestrrat-go/jwx/jws.VerifySet
+  - commit: 26ecf5d02cf6226f49e703bdddcae54dcf5ae0da
+    expected_operation: sign
+    source_sha256: sha256:5e59f8e8367de4567a81f6161e24737b209487c417f54fefa29dbb3a186f8b82
+    path: cmd/jwx/jws.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L317-L317
+    symbol: github.com/lestrrat-go/jwx/jws.Sign

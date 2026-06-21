@@ -1,0 +1,47 @@
+# Breadcrumb: qlens-kb / recipes/cipher-migration.yaml
+- recipe: broken-cipher-to-aead
+  title: Migrate DES, RC2, or RC4 ciphers to AES-GCM or ChaCha20-Poly1305
+  maturity: stable
+  applies_to:
+    algorithm:
+    - des
+    - rc2
+    - rc4
+    operation:
+    - encrypt
+    - decrypt
+  strategies:
+  - id: js-broken-cipher-to-aes-gcm
+    when:
+      language:
+      - javascript
+      - typescript
+    safety: data_migration
+    steps:
+    - Encrypt new payloads with AES-256-GCM (or ChaCha20-Poly1305) using a fresh 12-byte CSPRNG nonce per encryption and a 256-bit key, storing the version tag, nonce, and authentication tag alongside the ciphertext.
+    - Keep legacy decryption strictly behind a versioned read path during backfill, re-encrypt stored data, and remove DES, RC2, and RC4 support once legacy payloads are migrated.
+  - id: go-broken-cipher-to-aead
+    when:
+      language: go
+    safety: data_migration
+    steps:
+    - Replace legacy DES, RC2, or RC4 encryption with AES-GCM (via crypto/aes and crypto/cipher.NewGCM) or ChaCha20-Poly1305 (golang.org/x/crypto/chacha20poly1305) using a fresh random nonce per message and a 256-bit key.
+    - Version the ciphertext envelope so existing data can be decrypted during transition, backfill stored records, and remove legacy cipher code paths afterward.
+  - id: py-broken-cipher-to-aead
+    when:
+      language: python
+    safety: data_migration
+    steps:
+    - Replace legacy DES, RC2, or RC4 encryption with AESGCM or ChaCha20Poly1305 using a fresh 12-byte os.urandom nonce per message and a 256-bit key.
+    - Gate decryption of existing ciphertexts behind a versioned envelope during migration, re-encrypt stored records, and remove legacy cipher paths once backfill completes.
+  - id: envelope-migration
+    safety: data_migration
+    steps:
+    - Introduce a versioned ciphertext envelope carrying the algorithm identifier, a fresh unique 96-bit nonce per encryption, and the AEAD authentication tag.
+    - Switch all new writes to AES-256-GCM or ChaCha20-Poly1305 with a 256-bit key, backfill existing ciphertexts, verify decryption compatibility with every reader, and remove DES, RC2, and RC4 implementations.
+  refs:
+  - FIPS 197
+  - NIST SP 800-131A Rev. 2
+  - NIST SP 800-38D
+  - RFC 7465
+  - RFC 8439

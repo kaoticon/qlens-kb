@@ -1,0 +1,430 @@
+# Breadcrumb: qlens-kb / models/js/node-forge.yaml
+- model: js.node_forge
+  library:
+    ecosystem: js
+    purl: pkg:npm/node-forge
+  maturity: stable
+  module_aliases:
+    node-forge: forge
+  refs:
+  - https://github.com/digitalbazaar/forge
+  types:
+    forge.cipher.Cipher:
+      factory:
+      - params:
+        - index: 0
+          meaning: algorithm
+        - index: 1
+          meaning: key
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: forge.cipher.createCipher
+        when_arg:
+        - in:
+          - AES-CBC
+          index: 0
+          then:
+            implies: aes?mode=cbc
+        - in:
+          - AES
+          index: 0
+          then:
+            implies: aes
+      methods:
+        finish:
+          operation: encrypt
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - forge.cipher.Cipher.finish
+        start:
+          params:
+          - index: 0
+            optional: true
+            meaning: options
+          returns:
+            binds: this
+          lifecycle: configure
+          symbols:
+          - forge.cipher.Cipher.start
+        update:
+          params:
+          - index: 0
+            meaning: data_in
+          returns:
+            binds: this
+          lifecycle: update
+          symbols:
+          - forge.cipher.Cipher.update
+      operation: encrypt
+    forge.cipher.Decipher:
+      factory:
+      - params:
+        - index: 0
+          meaning: algorithm
+        - index: 1
+          meaning: key
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: forge.cipher.createDecipher
+        when_arg:
+        - in:
+          - AES-CBC
+          index: 0
+          then:
+            implies: aes?mode=cbc
+        - in:
+          - AES
+          index: 0
+          then:
+            implies: aes
+      methods:
+        finish:
+          operation: decrypt
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - forge.cipher.Decipher.finish
+        start:
+          params:
+          - index: 0
+            optional: true
+            meaning: options
+          returns:
+            binds: this
+          lifecycle: configure
+          symbols:
+          - forge.cipher.Decipher.start
+        update:
+          params:
+          - index: 0
+            meaning: data_in
+          returns:
+            binds: this
+          lifecycle: update
+          symbols:
+          - forge.cipher.Decipher.update
+      operation: decrypt
+    forge.hmac.Hmac:
+      factory:
+      - operation: mac
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: forge.hmac.create
+      implies: hmac
+      methods:
+        digest:
+          operation: mac
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - forge.hmac.Hmac.digest
+        start:
+          params:
+          - index: 0
+            meaning: hash
+          - index: 1
+            meaning: key
+          returns:
+            binds: this
+          lifecycle: configure
+          symbols:
+          - forge.hmac.Hmac.start
+        update:
+          params:
+          - index: 0
+            meaning: data_in
+          returns:
+            binds: this
+          lifecycle: update
+          symbols:
+          - forge.hmac.Hmac.update
+      operation: mac
+    forge.md.MessageDigest:
+      factory:
+      - implies: md5
+        operation: hash
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: forge.md.md5.create
+      - implies: sha-1
+        operation: hash
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: forge.md.sha1.create
+      - implies: sha-256
+        operation: hash
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: forge.md.sha256.create
+      - implies: sha-384
+        operation: hash
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: forge.md.sha384.create
+      - implies: sha-512
+        operation: hash
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: forge.md.sha512.create
+      methods:
+        digest:
+          operation: hash
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - forge.md.MessageDigest.digest
+        start:
+          returns:
+            binds: this
+          lifecycle: configure
+          symbols:
+          - forge.md.MessageDigest.start
+        update:
+          params:
+          - index: 0
+            meaning: data_in
+          returns:
+            binds: this
+          lifecycle: update
+          symbols:
+          - forge.md.MessageDigest.update
+      operation: hash
+  functions:
+    forge.aes.Algorithm:
+      implies: aes
+      lifecycle: parameter_descriptor
+      symbols:
+      - forge.aes.Algorithm
+    forge.pkcs5.pbkdf2:
+      implies: pbkdf2
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: password
+      - index: 1
+        meaning: salt
+      - index: 2
+        meaning: iterations
+      - index: 3
+        meaning: key_size
+      - index: 4
+        optional: true
+        meaning: hash
+      lifecycle: one_shot
+      symbols:
+      - forge.pkcs5.pbkdf2
+    forge.pki.rsa.generateKeyPair:
+      implies: rsa
+      operation: key_generation
+      lifecycle: one_shot
+      symbols:
+      - forge.pki.rsa.generateKeyPair
+    forge.pki.rsa.privateKey.sign:
+      implies: rsa
+      operation: sign
+      params:
+      - index: 0
+        meaning: data_in
+      - index: 1
+        optional: true
+        kind: descriptor_object
+        meaning: padding
+      symbols:
+      - forge.pki.rsa.privateKey.sign
+      when_arg:
+      - arg_type_in:
+        - forge.pss.Pss
+        index: 1
+        then:
+          implies: rsassa-pss
+    forge.pki.rsa.publicKey.verify:
+      implies: rsa
+      operation: verify
+      params:
+      - index: 0
+        meaning: data_in
+      - index: 1
+        meaning: signature
+      - index: 2
+        optional: true
+        kind: descriptor_object
+        meaning: padding
+      symbols:
+      - forge.pki.rsa.publicKey.verify
+      when_arg:
+      - arg_type_in:
+        - forge.pss.Pss
+        index: 2
+        then:
+          implies: rsassa-pss
+    forge.pss.create:
+      implies: rsassa-pss
+      lifecycle: parameter_descriptor
+      returns:
+        type: forge.pss.Pss
+      symbols:
+      - forge.pss.create
+    forge.random.getBytes:
+      implies: csprng
+      operation: random
+      lifecycle: one_shot
+      symbols:
+      - forge.random.getBytes
+      - forge.random.getBytesSync
+  tests:
+  - repo: https://github.com/digitalbazaar/forge
+    commit: 5fc5c5260441506cc8db6f5a471774ce544dbf8e
+    path: tests/unit/rsa.js
+    span: L821-L822
+    symbol: forge.pss.create
+    expected_operation: unknown
+    expected_algorithm: rsassa-pss
+    source_sha256: sha256:3be3e1ab6295949a95f854a605932cccb85deccd91b22c5302810ff9176a9c4b
+  - repo: https://github.com/digitalbazaar/forge
+    commit: 5fc5c5260441506cc8db6f5a471774ce544dbf8e
+    path: tests/unit/rsa.js
+    span: L823-L823
+    symbol: forge.pki.rsa.privateKey.sign
+    expected_operation: sign
+    expected_algorithm: rsa
+    source_sha256: sha256:3be3e1ab6295949a95f854a605932cccb85deccd91b22c5302810ff9176a9c4b
+  - repo: https://github.com/digitalbazaar/forge
+    commit: 5fc5c5260441506cc8db6f5a471774ce544dbf8e
+    path: tests/unit/rsa.js
+    span: L828-L829
+    symbol: forge.pki.rsa.publicKey.verify
+    expected_operation: verify
+    expected_algorithm: rsa
+    source_sha256: sha256:3be3e1ab6295949a95f854a605932cccb85deccd91b22c5302810ff9176a9c4b
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/aes-cbc-hmac-sha2.js
+    span: L33-L33
+    symbol: forge.cipher.createCipher
+    expected_operation: unknown
+    source_sha256: sha256:1690d880b11facf464487b5e718c24ac5da2cdf1abee759b3a94de3302fcd210
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/aes-cbc-hmac-sha2.js
+    span: L34-L36
+    symbol: forge.cipher.Cipher.start
+    expected_operation: unknown
+    source_sha256: sha256:1690d880b11facf464487b5e718c24ac5da2cdf1abee759b3a94de3302fcd210
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/aes-cbc-hmac-sha2.js
+    span: L39-L39
+    symbol: forge.cipher.Cipher.update
+    expected_operation: unknown
+    source_sha256: sha256:1690d880b11facf464487b5e718c24ac5da2cdf1abee759b3a94de3302fcd210
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/aes-cbc-hmac-sha2.js
+    span: L40-L40
+    symbol: forge.cipher.Cipher.finish
+    expected_operation: encrypt
+    source_sha256: sha256:1690d880b11facf464487b5e718c24ac5da2cdf1abee759b3a94de3302fcd210
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/aes-cbc-hmac-sha2.js
+    span: L122-L122
+    symbol: forge.cipher.createDecipher
+    expected_operation: unknown
+    source_sha256: sha256:1690d880b11facf464487b5e718c24ac5da2cdf1abee759b3a94de3302fcd210
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/aes-cbc-hmac-sha2.js
+    span: L129-L129
+    symbol: forge.cipher.Decipher.finish
+    expected_operation: decrypt
+    source_sha256: sha256:1690d880b11facf464487b5e718c24ac5da2cdf1abee759b3a94de3302fcd210
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/hmac.js
+    span: L32-L32
+    symbol: forge.hmac.create
+    expected_operation: mac
+    expected_algorithm: hmac
+    source_sha256: sha256:5fed8e99d4503bbafdcacb6bb2c9256c9e479ae350a8ff792e9c4758a93360c8
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/hmac.js
+    span: L33-L33
+    symbol: forge.hmac.Hmac.start
+    expected_operation: unknown
+    source_sha256: sha256:5fed8e99d4503bbafdcacb6bb2c9256c9e479ae350a8ff792e9c4758a93360c8
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/hmac.js
+    span: L34-L34
+    symbol: forge.hmac.Hmac.update
+    expected_operation: unknown
+    source_sha256: sha256:5fed8e99d4503bbafdcacb6bb2c9256c9e479ae350a8ff792e9c4758a93360c8
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/hmac.js
+    span: L35-L35
+    symbol: forge.hmac.Hmac.digest
+    expected_operation: mac
+    expected_algorithm: hmac
+    source_sha256: sha256:5fed8e99d4503bbafdcacb6bb2c9256c9e479ae350a8ff792e9c4758a93360c8
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/algorithms/pbes2.js
+    span: L72-L77
+    symbol: forge.pkcs5.pbkdf2
+    expected_operation: key_derivation
+    expected_algorithm: pbkdf2
+    source_sha256: sha256:7fb86cbc60e9cb908f0b8b27d6fbdf6f406e8a3eb90e076b2831f5c9c814bb47
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/jwk/keystore.js
+    span: L170-L170
+    symbol: forge.md.sha1.create
+    expected_operation: hash
+    expected_algorithm: sha-1
+    source_sha256: sha256:1901429e0dfa4ff867b5dd106f998d8b7c1ba1a8c73443aafbf6af5855a98200
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/jwk/keystore.js
+    span: L171-L171
+    symbol: forge.md.MessageDigest.update
+    expected_operation: unknown
+    source_sha256: sha256:1901429e0dfa4ff867b5dd106f998d8b7c1ba1a8c73443aafbf6af5855a98200
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/jwk/keystore.js
+    span: L172-L172
+    symbol: forge.md.MessageDigest.digest
+    expected_operation: hash
+    expected_algorithm: sha-1
+    source_sha256: sha256:1901429e0dfa4ff867b5dd106f998d8b7c1ba1a8c73443aafbf6af5855a98200
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/jwk/rsakey.js
+    span: L274-L277
+    symbol: forge.pki.rsa.generateKeyPair
+    expected_operation: key_generation
+    expected_algorithm: rsa
+    source_sha256: sha256:841d2f472725f63526d2ab87ca3d57a5fa40b6b007794f48946804257f50b6df
+  - repo: https://github.com/cisco/node-jose
+    commit: 37db9e5371dc9a0557767a6a0190e2b0ab5cf3b6
+    path: lib/util/index.js
+    span: L41-L41
+    symbol: forge.random.getBytes
+    expected_operation: random
+    expected_algorithm: csprng
+    source_sha256: sha256:e55c1a75bad5aaee858262531f0b1ce6a726fba46cc307c44e66ef38057a4451

@@ -1,0 +1,398 @@
+# Breadcrumb: qlens-kb / models/python/pynacl.yaml
+- model: python.pynacl
+  library:
+    ecosystem: python
+    purl: pkg:pypi/pynacl
+  maturity: stable
+  refs:
+  - https://pynacl.readthedocs.io/en/latest/signing/
+  - https://pynacl.readthedocs.io/en/latest/secret/
+  - https://pynacl.readthedocs.io/en/latest/public/
+  - https://pynacl.readthedocs.io/en/latest/password_hashing/
+  - https://pynacl.readthedocs.io/en/latest/hashing/
+  - https://pynacl.readthedocs.io/en/latest/utils/
+  types:
+    nacl.public.Box:
+      factory:
+      - implies: x25519
+        operation: key_agreement
+        params:
+        - index: 0
+          keyword: private_key
+          meaning: private_key
+        - index: 1
+          keyword: public_key
+          meaning: public_key
+        returns:
+          binds: this
+        lifecycle: factory
+        symbol: nacl.public.Box
+      methods:
+        decrypt:
+          implies: xsalsa20-poly1305
+          operation: decrypt
+          params:
+          - index: 0
+            keyword: ciphertext
+            meaning: data_in
+          - index: 1
+            keyword: nonce
+            optional: true
+            meaning: nonce
+          returns:
+            binds: data_out
+          lifecycle: one_shot
+          symbols:
+          - nacl.public.Box.decrypt
+        encrypt:
+          implies: xsalsa20-poly1305
+          operation: encrypt
+          params:
+          - index: 0
+            keyword: plaintext
+            meaning: data_in
+          - index: 1
+            keyword: nonce
+            optional: true
+            meaning: nonce
+          returns:
+            binds: data_out
+          lifecycle: one_shot
+          symbols:
+          - nacl.public.Box.encrypt
+    nacl.public.SealedBox:
+      factory:
+      - operation: key_load
+        params:
+        - index: 0
+          keyword: recipient_key
+          meaning: key
+        returns:
+          binds: this
+        lifecycle: key_load
+        symbol: nacl.public.SealedBox
+      methods:
+        decrypt:
+          implies: xsalsa20-poly1305
+          operation: decrypt
+          params:
+          - index: 0
+            keyword: ciphertext
+            meaning: data_in
+          returns:
+            binds: data_out
+          lifecycle: one_shot
+          symbols:
+          - nacl.public.SealedBox.decrypt
+        encrypt:
+          implies: xsalsa20-poly1305
+          operation: encrypt
+          params:
+          - index: 0
+            keyword: plaintext
+            meaning: data_in
+          returns:
+            binds: data_out
+          lifecycle: one_shot
+          symbols:
+          - nacl.public.SealedBox.encrypt
+    nacl.secret.SecretBox:
+      factory:
+      - implies: xsalsa20-poly1305
+        operation: key_load
+        params:
+        - index: 0
+          keyword: key
+          meaning: key
+        returns:
+          binds: this
+        lifecycle: key_load
+        symbol: nacl.secret.SecretBox
+      methods:
+        decrypt:
+          implies: xsalsa20-poly1305
+          operation: decrypt
+          params:
+          - index: 0
+            keyword: ciphertext
+            meaning: data_in
+          - index: 1
+            keyword: nonce
+            optional: true
+            meaning: nonce
+          returns:
+            binds: data_out
+          lifecycle: one_shot
+          symbols:
+          - nacl.secret.SecretBox.decrypt
+        encrypt:
+          implies: xsalsa20-poly1305
+          operation: encrypt
+          params:
+          - index: 0
+            keyword: plaintext
+            meaning: data_in
+          - index: 1
+            keyword: nonce
+            optional: true
+            meaning: nonce
+          returns:
+            binds: data_out
+          lifecycle: one_shot
+          symbols:
+          - nacl.secret.SecretBox.encrypt
+    nacl.signing.SigningKey:
+      fields:
+        verify_key:
+          meaning: public_key
+          type: nacl.signing.VerifyKey
+  functions:
+    NaclHashBlake2b:
+      implies: blake2b
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        meaning: data_in
+      - index: 1
+        keyword: digest_size
+        optional: true
+        meaning: output_length
+      - index: 2
+        keyword: key
+        optional: true
+        meaning: key
+      - index: 3
+        keyword: salt
+        optional: true
+        meaning: salt
+      returns:
+        binds: data_out
+      lifecycle: one_shot
+      symbols:
+      - nacl.hash.blake2b
+    NaclPwhashArgon2idStr:
+      implies: argon2@argon2id
+      operation: password_hash
+      params:
+      - index: 0
+        keyword: password
+        meaning: password
+      - index: 1
+        keyword: opslimit
+        optional: true
+        meaning: iterations
+      - index: 2
+        keyword: memlimit
+        optional: true
+        meaning: memory_cost
+      returns:
+        binds: password_hash
+      lifecycle: one_shot
+      symbols:
+      - nacl.pwhash.argon2id.str
+    NaclPwhashArgon2idVerify:
+      implies: argon2@argon2id
+      operation: password_hash
+      params:
+      - index: 0
+        keyword: password_hash
+        meaning: password_hash
+      - index: 1
+        keyword: password
+        meaning: password
+      lifecycle: one_shot
+      symbols:
+      - nacl.pwhash.argon2id.verify
+    NaclSigningKeyLoad:
+      implies: ed25519
+      operation: key_load
+      returns:
+        type: nacl.signing.SigningKey
+      lifecycle: key_load
+      symbols:
+      - nacl.signing.SigningKey
+      - signing.SigningKey
+    NaclSigningKeySign:
+      implies: ed25519
+      operation: sign
+      lifecycle: terminal
+      symbols:
+      - nacl.signing.SigningKey.sign
+      - self._signing_key.sign
+    NaclVerifyKeyLoad:
+      implies: ed25519
+      operation: key_load
+      returns:
+        type: nacl.signing.VerifyKey
+      lifecycle: key_load
+      symbols:
+      - nacl.signing.VerifyKey
+      - signing.VerifyKey
+    NaclVerifyKeyVerify:
+      implies: ed25519
+      operation: verify
+      lifecycle: terminal
+      symbols:
+      - nacl.signing.VerifyKey.verify
+      - self._verifying_key.verify
+    VerifyKeyEncode:
+      lifecycle: unknown
+      symbols:
+      - nacl.signing.VerifyKey.encode
+    NaclUtilsRandom:
+      implies: csprng
+      operation: random
+      params:
+      - index: 0
+        keyword: size
+        optional: true
+        meaning: output_length
+      returns:
+        binds: data_out
+      lifecycle: one_shot
+      symbols:
+      - nacl.utils.random
+  tests:
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/ed25519key.py
+    span: L57-L57
+    symbol: nacl.signing.VerifyKey
+    expected_operation: key_load
+    expected_algorithm: ed25519
+    source_sha256: sha256:1e82c1438bbdb0fae287f8d1483bf3300d03f5ff607136ef202c28a84a438c95
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/ed25519key.py
+    span: L150-L150
+    symbol: nacl.signing.SigningKey
+    expected_operation: key_load
+    expected_algorithm: ed25519
+    source_sha256: sha256:1e82c1438bbdb0fae287f8d1483bf3300d03f5ff607136ef202c28a84a438c95
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/ed25519key.py
+    span: L153-L153
+    symbol: nacl.signing.VerifyKey.encode
+    expected_operation: unknown
+    source_sha256: sha256:1e82c1438bbdb0fae287f8d1483bf3300d03f5ff607136ef202c28a84a438c95
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_signing.py
+    span: L114-L117
+    symbol: nacl.signing.SigningKey.sign
+    expected_operation: sign
+    expected_algorithm: ed25519
+    source_sha256: sha256:327f8cf9ea182931be6d0c7282fb771e98dcf82afd854ea16602637e9d9c4ae6
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_signing.py
+    span: L176-L176
+    symbol: nacl.signing.VerifyKey.verify
+    expected_operation: verify
+    expected_algorithm: ed25519
+    source_sha256: sha256:327f8cf9ea182931be6d0c7282fb771e98dcf82afd854ea16602637e9d9c4ae6
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_secret.py
+    span: L118-L118
+    symbol: nacl.secret.SecretBox
+    expected_operation: key_load
+    expected_algorithm: xsalsa20-poly1305
+    source_sha256: sha256:6a2e2278c19fdf4b2945321efe901f8d90396e27c8f97462f9960c47aade1d22
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_secret.py
+    span: L119-L123
+    symbol: nacl.secret.SecretBox.encrypt
+    expected_operation: encrypt
+    expected_algorithm: xsalsa20-poly1305
+    source_sha256: sha256:6a2e2278c19fdf4b2945321efe901f8d90396e27c8f97462f9960c47aade1d22
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_secret.py
+    span: L146-L146
+    symbol: nacl.secret.SecretBox.decrypt
+    expected_operation: decrypt
+    expected_algorithm: xsalsa20-poly1305
+    source_sha256: sha256:6a2e2278c19fdf4b2945321efe901f8d90396e27c8f97462f9960c47aade1d22
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_box.py
+    span: L137-L137
+    symbol: nacl.public.Box
+    expected_operation: key_agreement
+    expected_algorithm: x25519
+    source_sha256: sha256:1f070986f8404b6c49f4d9850a04bf75b8484809009e579ea0e2da788e293440
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_box.py
+    span: L138-L142
+    symbol: nacl.public.Box.encrypt
+    expected_operation: encrypt
+    expected_algorithm: xsalsa20-poly1305
+    source_sha256: sha256:1f070986f8404b6c49f4d9850a04bf75b8484809009e579ea0e2da788e293440
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_box.py
+    span: L181-L181
+    symbol: nacl.public.Box.decrypt
+    expected_operation: decrypt
+    expected_algorithm: xsalsa20-poly1305
+    source_sha256: sha256:1f070986f8404b6c49f4d9850a04bf75b8484809009e579ea0e2da788e293440
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_sealed_box.py
+    span: L71-L71
+    symbol: nacl.public.SealedBox
+    expected_operation: key_load
+    source_sha256: sha256:39ca4631f362d3961fd34051f9f12d4f135bcca2a587c7473315a71b87bc2557
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_sealed_box.py
+    span: L72-L75
+    symbol: nacl.public.SealedBox.encrypt
+    expected_operation: encrypt
+    expected_algorithm: xsalsa20-poly1305
+    source_sha256: sha256:39ca4631f362d3961fd34051f9f12d4f135bcca2a587c7473315a71b87bc2557
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_sealed_box.py
+    span: L81-L84
+    symbol: nacl.public.SealedBox.decrypt
+    expected_operation: decrypt
+    expected_algorithm: xsalsa20-poly1305
+    source_sha256: sha256:39ca4631f362d3961fd34051f9f12d4f135bcca2a587c7473315a71b87bc2557
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_pwhash.py
+    span: L471-L471
+    symbol: nacl.pwhash.argon2id.str
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: sha256:da48cc4ace815cf514a8b2f0e498370a0aa9fbe209b10690c12cdf0eff367001
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_pwhash.py
+    span: L472-L472
+    symbol: nacl.pwhash.argon2id.verify
+    expected_operation: password_hash
+    expected_algorithm: argon2
+    source_sha256: sha256:da48cc4ace815cf514a8b2f0e498370a0aa9fbe209b10690c12cdf0eff367001
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_generichash.py
+    span: L131-L133
+    symbol: nacl.hash.blake2b
+    expected_operation: hash
+    expected_algorithm: blake2b
+    source_sha256: sha256:adee7a6b35f47409322a6f19547844f6e58751b7a4cdf91e025b7f26ce2c7986
+  - repo: https://github.com/pyca/pynacl
+    commit: 8477ca10fa475604c22cb0c398dbd62362b260bd
+    path: tests/test_utils.py
+    span: L23-L23
+    symbol: nacl.utils.random
+    expected_operation: random
+    expected_algorithm: csprng
+    source_sha256: sha256:0230c73b4529d448234fdf76ff8ebf16dbc4c0e0c8f1f7d4f2c24717ecd615e0

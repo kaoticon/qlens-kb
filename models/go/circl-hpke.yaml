@@ -1,0 +1,78 @@
+# Breadcrumb: qlens-kb / models/go/circl-hpke.yaml
+- model: go.circl_hpke
+  library:
+    ecosystem: go
+    purl: pkg:golang/github.com/cloudflare/circl
+  maturity: stable
+  precedence: 100
+  refs:
+  - https://pkg.go.dev/github.com/cloudflare/circl/hpke
+  functions:
+    github.com/cloudflare/circl/hpke.KEM.Scheme:
+      returns:
+        type: github.com/cloudflare/circl/kem.Scheme
+      lifecycle: factory
+      symbols:
+      - github.com/cloudflare/circl/hpke.KEM.Scheme
+      - hpke.KEM.Scheme
+    github.com/cloudflare/circl/hpke.KEM_X25519_HKDF_SHA256:
+      implies: x25519
+      returns:
+        type: github.com/cloudflare/circl/hpke.KEM_X25519_HKDF_SHA256
+      lifecycle: parameter_descriptor
+      symbols:
+      - github.com/cloudflare/circl/hpke.KEM_X25519_HKDF_SHA256
+      - hpke.KEM_X25519_HKDF_SHA256
+    github.com/cloudflare/circl/hpke.KEM_X25519_HKDF_SHA256.Scheme:
+      implies: x25519
+      returns:
+        type: github.com/cloudflare/circl/hpke.KEM_X25519_HKDF_SHA256.Scheme
+      lifecycle: factory
+      symbols:
+      - github.com/cloudflare/circl/hpke.KEM_X25519_HKDF_SHA256.Scheme
+      - hpke.KEM_X25519_HKDF_SHA256.Scheme
+    github.com/cloudflare/circl/hpke.KEM_X25519_HKDF_SHA256.Scheme.GenerateKeyPair:
+      implies: x25519
+      operation: key_generation
+      lifecycle: one_shot
+      symbols:
+      - github.com/cloudflare/circl/hpke.KEM_X25519_HKDF_SHA256.Scheme.GenerateKeyPair
+      - hpke.KEM_X25519_HKDF_SHA256.Scheme.GenerateKeyPair
+    github.com/cloudflare/circl/kem.Scheme.GenerateKeyPair:
+      operation: key_generation
+      lifecycle: one_shot
+      symbols:
+      - github.com/cloudflare/circl/kem.Scheme.GenerateKeyPair
+  tests:
+  - repo: https://github.com/caddyserver/caddy
+    commit: 16618f454ca6f78f37dfd85a90573d8ffd43c1c8
+    path: modules/caddytls/ech.go
+    span: L667-L667
+    symbol: github.com/cloudflare/circl/hpke.KEM_X25519_HKDF_SHA256
+    expected_operation: unknown
+    expected_algorithm: x25519
+    source_sha256: sha256:33854c3dcba877e1451914211d096390d45dc03095bc487e712c0a449e49b9e9
+  - repo: https://github.com/caddyserver/caddy
+    commit: 16618f454ca6f78f37dfd85a90573d8ffd43c1c8
+    path: modules/caddytls/storage_clean_test.go
+    span: L187-L187
+    symbol: github.com/cloudflare/circl/hpke.KEM_X25519_HKDF_SHA256.Scheme
+    expected_operation: unknown
+    expected_algorithm: x25519
+    source_sha256: sha256:81baf0232f06290353efdd4467227a256c13b9d89d46fd3f92cbba2b544403c4
+  - repo: https://github.com/caddyserver/caddy
+    commit: 16618f454ca6f78f37dfd85a90573d8ffd43c1c8
+    path: modules/caddytls/storage_clean_test.go
+    span: L187-L187
+    symbol: github.com/cloudflare/circl/hpke.KEM_X25519_HKDF_SHA256.Scheme.GenerateKeyPair
+    expected_operation: key_generation
+    expected_algorithm: x25519
+    source_sha256: sha256:81baf0232f06290353efdd4467227a256c13b9d89d46fd3f92cbba2b544403c4
+  - repo: https://github.com/caddyserver/caddy
+    commit: 16618f454ca6f78f37dfd85a90573d8ffd43c1c8
+    path: modules/caddytls/storage_clean_test.go
+    span: L436-L436
+    symbol: github.com/cloudflare/circl/hpke.KEM_X25519_HKDF_SHA256.Scheme.GenerateKeyPair
+    expected_operation: key_generation
+    expected_algorithm: x25519
+    source_sha256: sha256:81baf0232f06290353efdd4467227a256c13b9d89d46fd3f92cbba2b544403c4

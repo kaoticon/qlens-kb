@@ -1,0 +1,88 @@
+# Breadcrumb: qlens-kb / models/js/jws.yaml
+- model: js.jws
+  library:
+    ecosystem: js
+    purl: pkg:npm/jws
+  maturity: stable
+  stored_format: identified
+  refs:
+  - https://github.com/auth0/node-jws
+  functions:
+    jws.decode:
+      lifecycle: unknown
+      params:
+      - index: 0
+        meaning: data_in
+      - index: 1
+        optional: true
+        meaning: options
+      symbols:
+      - jws.decode
+    jws.sign:
+      operation: sign
+      params:
+      - index: 0
+        meaning: algorithm
+        fields:
+        - path: header.alg
+          meaning: algorithm
+        - path: header.algorithm
+          meaning: algorithm
+        - path: alg
+          meaning: algorithm
+        - path: algorithm
+          meaning: algorithm
+      symbols:
+      - jws.sign
+      - jws.createSign
+    jws.verify:
+      operation: verify
+      params:
+      - index: 1
+        meaning: algorithm
+        fields:
+        - path: algorithm
+          meaning: algorithm
+        - path: alg
+          meaning: algorithm
+      - index: 2
+        meaning: key
+      symbols:
+      - jws.verify
+      - jws.createVerify
+  tests:
+  - repo: https://github.com/auth0/node-jsonwebtoken
+    commit: b924272f29192e12926b5414546f7c5bfcc9579d
+    path: verify.js
+    span: L165-L165
+    symbol: jws.verify
+    expected_operation: verify
+    source_sha256: sha256:fa01db296dfa5585bff7b097187ef65fcb017d636ab9900799eb53e0acee0b85
+  - repo: https://github.com/auth0/node-jws
+    commit: 44e90947915a238c5bca6bf66d5d7d36edb656a6
+    path: test/jws.test.js
+    span: L197-L197
+    symbol: jws.createVerify
+    expected_operation: verify
+    source_sha256: sha256:bcd37c7320773c810c1e63e6b75682e378e3c4f2bea5cec211464fc60040d299
+  - repo: https://github.com/auth0/node-jsonwebtoken
+    commit: b924272f29192e12926b5414546f7c5bfcc9579d
+    path: sign.js
+    span: L246-L246
+    symbol: jws.sign
+    expected_operation: sign
+    source_sha256: sha256:00779cf25c179c89ff359a5544dea41850efb1c227f5c081cac04cf637ff53a8
+  - repo: https://github.com/auth0/node-jsonwebtoken
+    commit: b924272f29192e12926b5414546f7c5bfcc9579d
+    path: sign.js
+    span: L232-L237
+    symbol: jws.createSign
+    expected_operation: sign
+    source_sha256: sha256:00779cf25c179c89ff359a5544dea41850efb1c227f5c081cac04cf637ff53a8
+  - repo: https://github.com/auth0/node-jsonwebtoken
+    commit: b924272f29192e12926b5414546f7c5bfcc9579d
+    path: decode.js
+    span: L5-L5
+    symbol: jws.decode
+    expected_operation: unknown
+    source_sha256: sha256:32fa49ba4da4e2eb75f91a84385d8718660fe5b51192ed317c6161b5d72a4a89

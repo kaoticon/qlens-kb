@@ -1,0 +1,1389 @@
+# Breadcrumb: qlens-kb / models/js/webcrypto.yaml
+- model: js.webcrypto
+  library:
+    ecosystem: js
+    purl: pkg:generic/w3c-webcrypto
+  maturity: stable
+  module_root: webcrypto.SubtleCrypto
+  module_aliases:
+    crypto.subtle: webcrypto.SubtleCrypto
+    globalThis.crypto.subtle: webcrypto.SubtleCrypto
+    window.crypto.subtle: webcrypto.SubtleCrypto
+    self.crypto.subtle: webcrypto.SubtleCrypto
+    webcrypto.subtle: webcrypto.SubtleCrypto
+    webcrypto.SubtleCrypto: webcrypto.SubtleCrypto
+    subtle: webcrypto.SubtleCrypto
+    subtleCrypto: webcrypto.SubtleCrypto
+  refs:
+  - https://www.w3.org/TR/WebCryptoAPI/
+  types:
+    webcrypto.AlgorithmIdentifier:
+      fields:
+        hash:
+          meaning: hash
+        iterations:
+          meaning: iterations
+        iv:
+          meaning: iv
+        length:
+          meaning: key_size
+        modulusLength:
+          meaning: key_size
+        name:
+          meaning: algorithm
+        namedCurve:
+          meaning: curve
+        salt:
+          meaning: salt
+        tagLength:
+          meaning: tag_length
+    webcrypto.CryptoKey: {}
+    webcrypto.SubtleCrypto: {}
+  functions:
+    webcrypto.SubtleCrypto.decrypt:
+      operation: decrypt
+      params:
+      - index: 0
+        meaning: algorithm
+        fields:
+        - path: name
+          meaning: algorithm
+        - path: iv
+          meaning: iv
+        - path: tagLength
+          meaning: tag_length
+      - index: 1
+        meaning: key
+      - index: 2
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - webcrypto.SubtleCrypto.decrypt
+      - node:crypto.webcrypto.subtle.decrypt
+      - crypto.webcrypto.subtle.decrypt
+      - node:crypto.subtle.decrypt
+      - node:crypto.subtleCrypto.decrypt
+      - crypto.subtle.decrypt
+      - globalThis.crypto.subtle.decrypt
+      - window.crypto.subtle.decrypt
+      - subtle.decrypt
+      - subtleCrypto.decrypt
+      when_arg:
+      - field_equals:
+          field: name
+          value: ChaCha20-Poly1305
+        index: 0
+        then:
+          implies: chacha20-poly1305
+      - in:
+        - ChaCha20-Poly1305
+        index: 0
+        then:
+          implies: chacha20-poly1305
+      - field_equals:
+          field: name
+          value: RSA-OAEP
+        index: 0
+        then:
+          implies: rsaes-oaep
+          operation: key_transport
+      - field_equals:
+          field: name
+          value: rsaes-oaep
+        index: 0
+        then:
+          implies: rsaes-oaep
+          operation: key_transport
+      - in:
+        - RSA-OAEP
+        - rsa-oaep
+        index: 0
+        then:
+          implies: rsaes-oaep
+          operation: key_transport
+    webcrypto.SubtleCrypto.deriveKey:
+      operation: key_derivation
+      params:
+      - index: 0
+        meaning: algorithm
+        fields:
+        - path: name
+          meaning: algorithm
+        - path: hash
+          meaning: hash
+        - path: hash.name
+          meaning: hash
+        - path: salt
+          meaning: salt
+        - path: iterations
+          meaning: iterations
+        - path: public
+          meaning: public_key
+      - index: 1
+        meaning: key
+      symbols:
+      - webcrypto.SubtleCrypto.deriveKey
+      - node:crypto.webcrypto.subtle.deriveKey
+      - crypto.webcrypto.subtle.deriveKey
+      - node:crypto.subtle.deriveKey
+      - node:crypto.subtleCrypto.deriveKey
+      - crypto.subtle.deriveKey
+      - globalThis.crypto.subtle.deriveKey
+      - window.crypto.subtle.deriveKey
+      - subtle.deriveKey
+      - subtleCrypto.deriveKey
+      - webcrypto.SubtleCrypto.deriveBits
+      - node:crypto.webcrypto.subtle.deriveBits
+      - crypto.webcrypto.subtle.deriveBits
+      - node:crypto.subtle.deriveBits
+      - node:crypto.subtleCrypto.deriveBits
+      - crypto.subtle.deriveBits
+      - globalThis.crypto.subtle.deriveBits
+      - subtle.deriveBits
+      - subtleCrypto.deriveBits
+      when_arg:
+      - field_equals:
+          field: name
+          value: ECDH
+        index: 0
+        then:
+          implies: ecdh
+          operation: key_agreement
+      - field_equals:
+          field: name
+          value: X25519
+        index: 0
+        then:
+          implies: x25519
+          operation: key_agreement
+      - field_equals:
+          field: name
+          value: X448
+        index: 0
+        then:
+          implies: x448
+          operation: key_agreement
+      - in:
+        - ECDH
+        - ecdh
+        - X25519
+        - x25519
+        - X448
+        - x448
+        index: 0
+        then:
+          implies: ecdh
+          operation: key_agreement
+      - field_equals:
+          field: public
+          value: '*'
+        index: 0
+        then:
+          operation: key_agreement
+          clear:
+          - implies
+      - field_equals:
+          field: name
+          value: Argon2d
+        index: 0
+        then:
+          implies: argon2@argon2d
+      - in:
+        - Argon2d
+        index: 0
+        then:
+          implies: argon2@argon2d
+      - field_equals:
+          field: name
+          value: Argon2i
+        index: 0
+        then:
+          implies: argon2@argon2i
+      - in:
+        - Argon2i
+        index: 0
+        then:
+          implies: argon2@argon2i
+      - field_equals:
+          field: name
+          value: Argon2id
+        index: 0
+        then:
+          implies: argon2@argon2id
+      - in:
+        - Argon2id
+        index: 0
+        then:
+          implies: argon2@argon2id
+    webcrypto.SubtleCrypto.digest:
+      operation: hash
+      params:
+      - index: 0
+        meaning: algorithm
+        fields:
+        - path: name
+          meaning: algorithm
+      - index: 1
+        meaning: data_in
+      symbols:
+      - webcrypto.SubtleCrypto.digest
+      - node:crypto.webcrypto.subtle.digest
+      - crypto.webcrypto.subtle.digest
+      - node:crypto.subtle.digest
+      - node:crypto.subtleCrypto.digest
+      - crypto.subtle.digest
+      - globalThis.crypto.subtle.digest
+      - window.crypto.subtle.digest
+      - subtle.digest
+      - subtleCrypto.digest
+      when_arg:
+      - field_equals:
+          field: name
+          value: TurboSHAKE128
+        index: 0
+        then:
+          implies: turboshake128
+      - in:
+        - TurboSHAKE128
+        index: 0
+        then:
+          implies: turboshake128
+      - field_equals:
+          field: name
+          value: TurboSHAKE256
+        index: 0
+        then:
+          implies: turboshake256
+      - in:
+        - TurboSHAKE256
+        index: 0
+        then:
+          implies: turboshake256
+    webcrypto.SubtleCrypto.encrypt:
+      operation: encrypt
+      params:
+      - index: 0
+        meaning: algorithm
+        fields:
+        - path: name
+          meaning: algorithm
+        - path: iv
+          meaning: iv
+        - path: tagLength
+          meaning: tag_length
+      - index: 1
+        meaning: key
+      - index: 2
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - webcrypto.SubtleCrypto.encrypt
+      - node:crypto.webcrypto.subtle.encrypt
+      - crypto.webcrypto.subtle.encrypt
+      - node:crypto.subtle.encrypt
+      - node:crypto.subtleCrypto.encrypt
+      - crypto.subtle.encrypt
+      - globalThis.crypto.subtle.encrypt
+      - window.crypto.subtle.encrypt
+      - subtle.encrypt
+      - subtleCrypto.encrypt
+      when_arg:
+      - field_equals:
+          field: name
+          value: ChaCha20-Poly1305
+        index: 0
+        then:
+          implies: chacha20-poly1305
+      - in:
+        - ChaCha20-Poly1305
+        index: 0
+        then:
+          implies: chacha20-poly1305
+      - field_equals:
+          field: name
+          value: RSA-OAEP
+        index: 0
+        then:
+          implies: rsaes-oaep
+          operation: key_transport
+      - field_equals:
+          field: name
+          value: rsaes-oaep
+        index: 0
+        then:
+          implies: rsaes-oaep
+          operation: key_transport
+      - in:
+        - RSA-OAEP
+        - rsa-oaep
+        index: 0
+        then:
+          implies: rsaes-oaep
+          operation: key_transport
+    webcrypto.SubtleCrypto.exportKey:
+      params:
+      - index: 1
+        meaning: key
+      lifecycle: unknown
+      symbols:
+      - webcrypto.SubtleCrypto.exportKey
+      - node:crypto.webcrypto.subtle.exportKey
+      - crypto.webcrypto.subtle.exportKey
+      - node:crypto.subtle.exportKey
+      - node:crypto.subtleCrypto.exportKey
+      - crypto.subtle.exportKey
+      - globalThis.crypto.subtle.exportKey
+      - subtle.exportKey
+      - subtleCrypto.exportKey
+    webcrypto.SubtleCrypto.generateKey:
+      operation: key_generation
+      params:
+      - index: 0
+        meaning: algorithm
+        fields:
+        - path: name
+          meaning: algorithm
+        - path: hash
+          meaning: hash
+        - path: hash.name
+          meaning: hash
+        - path: namedCurve
+          meaning: curve
+        - path: length
+          meaning: key_size
+        - path: modulusLength
+          meaning: key_size
+      - index: 1
+        meaning: extractable
+      - index: 2
+        meaning: key_usages
+      symbols:
+      - webcrypto.SubtleCrypto.generateKey
+      - node:crypto.webcrypto.subtle.generateKey
+      - crypto.webcrypto.subtle.generateKey
+      - node:crypto.subtle.generateKey
+      - node:crypto.subtleCrypto.generateKey
+      - crypto.subtle.generateKey
+      - globalThis.crypto.subtle.generateKey
+      - window.crypto.subtle.generateKey
+      - subtle.generateKey
+      - subtleCrypto.generateKey
+      when_arg:
+      - field_equals:
+          field: name
+          value: HMAC
+        index: 0
+        then:
+          implies: hmac
+      - field_equals:
+          field: name
+          value: hmac
+        index: 0
+        then:
+          implies: hmac
+      - in:
+        - HMAC
+        - hmac
+        index: 0
+        then:
+          implies: hmac
+      - equals: deriveBits
+        index: 2
+        then:
+          implies: ecdh
+      - field_equals:
+          field: name
+          value: ML-KEM-512
+        index: 0
+        then:
+          implies: ml-kem@ML-KEM-512
+      - in:
+        - ML-KEM-512
+        index: 0
+        then:
+          implies: ml-kem@ML-KEM-512
+      - field_equals:
+          field: name
+          value: ML-KEM-768
+        index: 0
+        then:
+          implies: ml-kem@ML-KEM-768
+      - in:
+        - ML-KEM-768
+        index: 0
+        then:
+          implies: ml-kem@ML-KEM-768
+      - field_equals:
+          field: name
+          value: ML-KEM-1024
+        index: 0
+        then:
+          implies: ml-kem@ML-KEM-1024
+      - in:
+        - ML-KEM-1024
+        index: 0
+        then:
+          implies: ml-kem@ML-KEM-1024
+      - field_equals:
+          field: name
+          value: ML-DSA-44
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-44
+      - in:
+        - ML-DSA-44
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-44
+      - field_equals:
+          field: name
+          value: ML-DSA-65
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-65
+      - in:
+        - ML-DSA-65
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-65
+      - field_equals:
+          field: name
+          value: ML-DSA-87
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-87
+      - in:
+        - ML-DSA-87
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-87
+      - field_equals:
+          field: name
+          value: ChaCha20-Poly1305
+        index: 0
+        then:
+          implies: chacha20-poly1305
+      - in:
+        - ChaCha20-Poly1305
+        index: 0
+        then:
+          implies: chacha20-poly1305
+      - field_equals:
+          field: name
+          value: Argon2d
+        index: 0
+        then:
+          implies: argon2@argon2d
+      - in:
+        - Argon2d
+        index: 0
+        then:
+          implies: argon2@argon2d
+      - field_equals:
+          field: name
+          value: Argon2i
+        index: 0
+        then:
+          implies: argon2@argon2i
+      - in:
+        - Argon2i
+        index: 0
+        then:
+          implies: argon2@argon2i
+      - field_equals:
+          field: name
+          value: Argon2id
+        index: 0
+        then:
+          implies: argon2@argon2id
+      - in:
+        - Argon2id
+        index: 0
+        then:
+          implies: argon2@argon2id
+    webcrypto.SubtleCrypto.getPublicKey:
+      operation: key_load
+      params:
+      - index: 0
+        meaning: key
+      - index: 1
+        meaning: key_usages
+      returns:
+        binds: key
+      symbols:
+      - webcrypto.SubtleCrypto.getPublicKey
+      - node:crypto.webcrypto.subtle.getPublicKey
+      - crypto.webcrypto.subtle.getPublicKey
+      - node:crypto.subtle.getPublicKey
+      - node:crypto.subtleCrypto.getPublicKey
+      - crypto.subtle.getPublicKey
+      - globalThis.crypto.subtle.getPublicKey
+      - subtle.getPublicKey
+      - subtleCrypto.getPublicKey
+    webcrypto.SubtleCrypto.importKey:
+      operation: key_load
+      params:
+      - index: 0
+        meaning: format
+      - index: 1
+        meaning: key
+      - index: 2
+        meaning: algorithm
+        fields:
+        - path: name
+          meaning: algorithm
+        - path: hash
+          meaning: hash
+        - path: hash.name
+          meaning: hash
+        - path: namedCurve
+          meaning: curve
+        - path: length
+          meaning: key_size
+        - path: modulusLength
+          meaning: key_size
+      - index: 3
+        meaning: extractable
+      - index: 4
+        meaning: key_usages
+      symbols:
+      - webcrypto.SubtleCrypto.importKey
+      - node:crypto.webcrypto.subtle.importKey
+      - crypto.webcrypto.subtle.importKey
+      - node:crypto.subtle.importKey
+      - node:crypto.subtleCrypto.importKey
+      - crypto.subtle.importKey
+      - globalThis.crypto.subtle.importKey
+      - window.crypto.subtle.importKey
+      - subtle.importKey
+      - subtleCrypto.importKey
+      when_arg:
+      - field_equals:
+          field: name
+          value: HMAC
+        index: 2
+        then:
+          implies: hmac
+      - field_equals:
+          field: name
+          value: hmac
+        index: 2
+        then:
+          implies: hmac
+      - in:
+        - HMAC
+        - hmac
+        index: 2
+        then:
+          implies: hmac
+      - field_equals:
+          field: name
+          value: ML-KEM-512
+        index: 2
+        then:
+          implies: ml-kem@ML-KEM-512
+      - in:
+        - ML-KEM-512
+        index: 2
+        then:
+          implies: ml-kem@ML-KEM-512
+      - field_equals:
+          field: name
+          value: ML-KEM-768
+        index: 2
+        then:
+          implies: ml-kem@ML-KEM-768
+      - in:
+        - ML-KEM-768
+        index: 2
+        then:
+          implies: ml-kem@ML-KEM-768
+      - field_equals:
+          field: name
+          value: ML-KEM-1024
+        index: 2
+        then:
+          implies: ml-kem@ML-KEM-1024
+      - in:
+        - ML-KEM-1024
+        index: 2
+        then:
+          implies: ml-kem@ML-KEM-1024
+      - field_equals:
+          field: name
+          value: ML-DSA-44
+        index: 2
+        then:
+          implies: ml-dsa@ML-DSA-44
+      - in:
+        - ML-DSA-44
+        index: 2
+        then:
+          implies: ml-dsa@ML-DSA-44
+      - field_equals:
+          field: name
+          value: ML-DSA-65
+        index: 2
+        then:
+          implies: ml-dsa@ML-DSA-65
+      - in:
+        - ML-DSA-65
+        index: 2
+        then:
+          implies: ml-dsa@ML-DSA-65
+      - field_equals:
+          field: name
+          value: ML-DSA-87
+        index: 2
+        then:
+          implies: ml-dsa@ML-DSA-87
+      - in:
+        - ML-DSA-87
+        index: 2
+        then:
+          implies: ml-dsa@ML-DSA-87
+      - field_equals:
+          field: name
+          value: ChaCha20-Poly1305
+        index: 2
+        then:
+          implies: chacha20-poly1305
+      - in:
+        - ChaCha20-Poly1305
+        index: 2
+        then:
+          implies: chacha20-poly1305
+      - field_equals:
+          field: name
+          value: Argon2d
+        index: 2
+        then:
+          implies: argon2@argon2d
+      - in:
+        - Argon2d
+        index: 2
+        then:
+          implies: argon2@argon2d
+      - field_equals:
+          field: name
+          value: Argon2i
+        index: 2
+        then:
+          implies: argon2@argon2i
+      - in:
+        - Argon2i
+        index: 2
+        then:
+          implies: argon2@argon2i
+      - field_equals:
+          field: name
+          value: Argon2id
+        index: 2
+        then:
+          implies: argon2@argon2id
+      - in:
+        - Argon2id
+        index: 2
+        then:
+          implies: argon2@argon2id
+    webcrypto.SubtleCrypto.sign:
+      operation: sign
+      params:
+      - index: 0
+        meaning: algorithm
+        fields:
+        - path: name
+          meaning: algorithm
+        - path: hash
+          meaning: hash
+        - path: hash.name
+          meaning: hash
+      - index: 1
+        meaning: key
+      - index: 2
+        meaning: data_in
+      symbols:
+      - webcrypto.SubtleCrypto.sign
+      - node:crypto.webcrypto.subtle.sign
+      - crypto.webcrypto.subtle.sign
+      - node:crypto.subtle.sign
+      - node:crypto.subtleCrypto.sign
+      - crypto.subtle.sign
+      - globalThis.crypto.subtle.sign
+      - window.crypto.subtle.sign
+      - subtle.sign
+      - subtleCrypto.sign
+      when_arg:
+      - field_equals:
+          field: name
+          value: HMAC
+        index: 0
+        then:
+          implies: hmac
+          operation: mac
+      - field_equals:
+          field: name
+          value: hmac
+        index: 0
+        then:
+          implies: hmac
+          operation: mac
+      - in:
+        - HMAC
+        - hmac
+        index: 0
+        then:
+          implies: hmac
+          operation: mac
+      - in:
+        - HMAC-SHA1
+        - hmac-sha1
+        - hmac-sha-1
+        index: 0
+        then:
+          implies: hmac?hash=sha-1
+          operation: mac
+      - in:
+        - HMAC-SHA224
+        - hmac-sha224
+        - hmac-sha-224
+        index: 0
+        then:
+          implies: hmac?hash=sha-224
+          operation: mac
+      - in:
+        - HMAC-SHA256
+        - hmac-sha256
+        - hmac-sha-256
+        index: 0
+        then:
+          implies: hmac?hash=sha-256
+          operation: mac
+      - in:
+        - HMAC-SHA384
+        - hmac-sha384
+        - hmac-sha-384
+        index: 0
+        then:
+          implies: hmac?hash=sha-384
+          operation: mac
+      - in:
+        - HMAC-SHA512
+        - hmac-sha512
+        - hmac-sha-512
+        index: 0
+        then:
+          implies: hmac?hash=sha-512
+          operation: mac
+      - field_equals:
+          field: name
+          value: ML-DSA-44
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-44
+      - in:
+        - ML-DSA-44
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-44
+      - field_equals:
+          field: name
+          value: ML-DSA-65
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-65
+      - in:
+        - ML-DSA-65
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-65
+      - field_equals:
+          field: name
+          value: ML-DSA-87
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-87
+      - in:
+        - ML-DSA-87
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-87
+    webcrypto.SubtleCrypto.unwrapKey:
+      operation: key_unwrap
+      params:
+      - index: 1
+        meaning: data_in
+      - index: 2
+        meaning: key
+      - index: 3
+        meaning: algorithm
+        fields:
+        - path: name
+          meaning: algorithm
+        - path: iv
+          meaning: iv
+        - path: tagLength
+          meaning: tag_length
+      returns:
+        binds: key
+      symbols:
+      - webcrypto.SubtleCrypto.unwrapKey
+      - node:crypto.webcrypto.subtle.unwrapKey
+      - crypto.webcrypto.subtle.unwrapKey
+      - node:crypto.subtle.unwrapKey
+      - node:crypto.subtleCrypto.unwrapKey
+      - crypto.subtle.unwrapKey
+      - globalThis.crypto.subtle.unwrapKey
+      - subtle.unwrapKey
+      - subtleCrypto.unwrapKey
+    webcrypto.SubtleCrypto.verify:
+      operation: verify
+      params:
+      - index: 0
+        meaning: algorithm
+        fields:
+        - path: name
+          meaning: algorithm
+        - path: hash
+          meaning: hash
+        - path: hash.name
+          meaning: hash
+      - index: 1
+        meaning: key
+      - index: 2
+        meaning: signature
+      - index: 3
+        meaning: data_in
+      symbols:
+      - webcrypto.SubtleCrypto.verify
+      - node:crypto.webcrypto.subtle.verify
+      - crypto.webcrypto.subtle.verify
+      - node:crypto.subtle.verify
+      - node:crypto.subtleCrypto.verify
+      - crypto.subtle.verify
+      - globalThis.crypto.subtle.verify
+      - window.crypto.subtle.verify
+      - subtle.verify
+      - subtleCrypto.verify
+      when_arg:
+      - field_equals:
+          field: name
+          value: HMAC
+        index: 0
+        then:
+          implies: hmac
+          operation: mac_verify
+      - field_equals:
+          field: name
+          value: hmac
+        index: 0
+        then:
+          implies: hmac
+          operation: mac_verify
+      - in:
+        - HMAC
+        - hmac
+        index: 0
+        then:
+          implies: hmac
+          operation: mac_verify
+      - in:
+        - HMAC-SHA1
+        - hmac-sha1
+        - hmac-sha-1
+        index: 0
+        then:
+          implies: hmac?hash=sha-1
+          operation: mac_verify
+      - in:
+        - HMAC-SHA224
+        - hmac-sha224
+        - hmac-sha-224
+        index: 0
+        then:
+          implies: hmac?hash=sha-224
+          operation: mac_verify
+      - in:
+        - HMAC-SHA256
+        - hmac-sha256
+        - hmac-sha-256
+        index: 0
+        then:
+          implies: hmac?hash=sha-256
+          operation: mac_verify
+      - in:
+        - HMAC-SHA384
+        - hmac-sha384
+        - hmac-sha-384
+        index: 0
+        then:
+          implies: hmac?hash=sha-384
+          operation: mac_verify
+      - in:
+        - HMAC-SHA512
+        - hmac-sha512
+        - hmac-sha-512
+        index: 0
+        then:
+          implies: hmac?hash=sha-512
+          operation: mac_verify
+      - field_equals:
+          field: name
+          value: ML-DSA-44
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-44
+      - in:
+        - ML-DSA-44
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-44
+      - field_equals:
+          field: name
+          value: ML-DSA-65
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-65
+      - in:
+        - ML-DSA-65
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-65
+      - field_equals:
+          field: name
+          value: ML-DSA-87
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-87
+      - in:
+        - ML-DSA-87
+        index: 0
+        then:
+          implies: ml-dsa@ML-DSA-87
+    webcrypto.SubtleCrypto.wrapKey:
+      operation: key_wrap
+      params:
+      - index: 1
+        kind: key
+        meaning: data_in
+      - index: 2
+        meaning: key
+      - index: 3
+        meaning: algorithm
+        fields:
+        - path: name
+          meaning: algorithm
+        - path: iv
+          meaning: iv
+        - path: tagLength
+          meaning: tag_length
+      returns:
+        binds: data_out
+      symbols:
+      - webcrypto.SubtleCrypto.wrapKey
+      - node:crypto.webcrypto.subtle.wrapKey
+      - crypto.webcrypto.subtle.wrapKey
+      - node:crypto.subtle.wrapKey
+      - node:crypto.subtleCrypto.wrapKey
+      - crypto.subtle.wrapKey
+      - globalThis.crypto.subtle.wrapKey
+      - subtle.wrapKey
+      - subtleCrypto.wrapKey
+    webcrypto.getRandomValues:
+      implies: csprng
+      operation: random
+      symbols:
+      - webcrypto.getRandomValues
+      - node:crypto.webcrypto.getRandomValues
+      - crypto.webcrypto.getRandomValues
+      - crypto.getRandomValues
+      - globalThis.crypto.getRandomValues
+      - window.crypto.getRandomValues
+      - self.crypto.getRandomValues
+      - getRandomValues
+    webcrypto.randomUUID:
+      implies: csprng
+      operation: random
+      symbols:
+      - webcrypto.randomUUID
+  tests:
+  - commit: 17cbd0b0c9fad101aa03fe0a45035e98e917640c
+    expected_algorithm: hmac
+    expected_operation: key_load
+    source_sha256: sha256:799203593e71f7658d2a6aa7863ac082eee1b725024630e300669c7770378628
+    path: src/webcrypto.ts
+    repo: https://github.com/paulmillr/noble-hashes
+    span: L144-L150
+    symbol: webcrypto.SubtleCrypto.importKey
+  - commit: 17cbd0b0c9fad101aa03fe0a45035e98e917640c
+    expected_algorithm: hmac
+    expected_operation: mac
+    source_sha256: sha256:799203593e71f7658d2a6aa7863ac082eee1b725024630e300669c7770378628
+    path: src/webcrypto.ts
+    repo: https://github.com/paulmillr/noble-hashes
+    span: L152-L152
+    symbol: webcrypto.SubtleCrypto.sign
+  - commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    expected_algorithm: hmac
+    expected_operation: mac_verify
+    source_sha256: sha256:d76326ac8aa5867238398245eca61c4f543d0e453bf8f634d7694a99151fc8ec
+    path: src/lib/content_encryption.ts
+    repo: https://github.com/panva/jose
+    span: L116-L116
+    symbol: webcrypto.SubtleCrypto.verify
+  - commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    expected_algorithm: hmac
+    expected_operation: key_generation
+    source_sha256: sha256:d76326ac8aa5867238398245eca61c4f543d0e453bf8f634d7694a99151fc8ec
+    path: src/lib/content_encryption.ts
+    repo: https://github.com/panva/jose
+    span: L113-L113
+    symbol: webcrypto.SubtleCrypto.generateKey
+  - commit: a1a16a5a7780488c7449feece410033f445d0b31
+    expected_algorithm: sha-256
+    expected_operation: hash
+    source_sha256: sha256:32e8d82a68fad7f0f8d09411d16fcd565ed23e5976725f1d5404688159105072
+    path: packages/core/src/lib/utils/web.ts
+    repo: https://github.com/nextauthjs/next-auth
+    span: L102-L102
+    symbol: webcrypto.SubtleCrypto.digest
+  - commit: a1a16a5a7780488c7449feece410033f445d0b31
+    expected_algorithm: csprng
+    expected_operation: random
+    source_sha256: sha256:32e8d82a68fad7f0f8d09411d16fcd565ed23e5976725f1d5404688159105072
+    path: packages/core/src/lib/utils/web.ts
+    repo: https://github.com/nextauthjs/next-auth
+    span: L113-L113
+    symbol: webcrypto.getRandomValues
+  - commit: 439932687856694de61d7270b69a0958ee7207cf
+    expected_algorithm: csprng
+    expected_operation: random
+    source_sha256: sha256:e46cd5776632254cba16280e31dbe12a86c4be489b6ad873d9c384d58dba5004
+    path: koenig/koenig-lexical/src/utils/dataSrcToFile.ts
+    repo: https://github.com/TryGhost/Ghost
+    span: L11-L11
+    symbol: webcrypto.randomUUID
+  - commit: 439932687856694de61d7270b69a0958ee7207cf
+    expected_algorithm: csprng
+    expected_operation: random
+    source_sha256: sha256:e46cd5776632254cba16280e31dbe12a86c4be489b6ad873d9c384d58dba5004
+    path: koenig/koenig-lexical/src/utils/dataSrcToFile.ts
+    repo: https://github.com/TryGhost/Ghost
+    span: L13-L13
+    symbol: window.crypto.getRandomValues
+  - commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    expected_operation: encrypt
+    source_sha256: sha256:22acc0f35a8c046787ad2ceb7fd577dcdf790e1908e256e81f2857558a706f68
+    path: packages/loot-core/src/server/encryption/encryption-internals.ts
+    repo: https://github.com/actualbudget/actual
+    span: L20-L28
+    symbol: webcrypto.SubtleCrypto.encrypt
+  - commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    expected_operation: decrypt
+    source_sha256: sha256:22acc0f35a8c046787ad2ceb7fd577dcdf790e1908e256e81f2857558a706f68
+    path: packages/loot-core/src/server/encryption/encryption-internals.ts
+    repo: https://github.com/actualbudget/actual
+    span: L50-L58
+    symbol: webcrypto.SubtleCrypto.decrypt
+  - commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    expected_operation: key_load
+    source_sha256: sha256:22acc0f35a8c046787ad2ceb7fd577dcdf790e1908e256e81f2857558a706f68
+    path: packages/loot-core/src/server/encryption/encryption-internals.ts
+    repo: https://github.com/actualbudget/actual
+    span: L67-L73
+    symbol: webcrypto.SubtleCrypto.importKey
+  - commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    expected_operation: key_derivation
+    source_sha256: sha256:22acc0f35a8c046787ad2ceb7fd577dcdf790e1908e256e81f2857558a706f68
+    path: packages/loot-core/src/server/encryption/encryption-internals.ts
+    repo: https://github.com/actualbudget/actual
+    span: L75-L86
+    symbol: webcrypto.SubtleCrypto.deriveKey
+  - commit: 2add1b4513b3a151c39e0162c0b3a683ece79142
+    expected_operation: unknown
+    source_sha256: sha256:22acc0f35a8c046787ad2ceb7fd577dcdf790e1908e256e81f2857558a706f68
+    path: packages/loot-core/src/server/encryption/encryption-internals.ts
+    repo: https://github.com/actualbudget/actual
+    span: L88-L88
+    symbol: webcrypto.SubtleCrypto.exportKey
+  - commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    expected_operation: key_wrap
+    source_sha256: sha256:eaaaad9cac7fdf7478f57de3bd921622a30fc1b7a296e31a7403db0c6a539e87
+    path: src/lib/key_management.ts
+    repo: https://github.com/panva/jose
+    span: L58-L58
+    symbol: webcrypto.SubtleCrypto.wrapKey
+  - commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    expected_operation: key_unwrap
+    source_sha256: sha256:eaaaad9cac7fdf7478f57de3bd921622a30fc1b7a296e31a7403db0c6a539e87
+    path: src/lib/key_management.ts
+    repo: https://github.com/panva/jose
+    span: L69-L77
+    symbol: webcrypto.SubtleCrypto.unwrapKey
+  - commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    expected_operation: key_derivation
+    source_sha256: sha256:eaaaad9cac7fdf7478f57de3bd921622a30fc1b7a296e31a7403db0c6a539e87
+    path: src/lib/key_management.ts
+    repo: https://github.com/panva/jose
+    span: L118-L118
+    symbol: webcrypto.SubtleCrypto.deriveBits
+  - commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    expected_operation: key_generation
+    source_sha256: sha256:eaaaad9cac7fdf7478f57de3bd921622a30fc1b7a296e31a7403db0c6a539e87
+    path: src/lib/key_management.ts
+    repo: https://github.com/panva/jose
+    span: L408-L408
+    symbol: webcrypto.SubtleCrypto.generateKey
+  - commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    expected_operation: key_load
+    source_sha256: sha256:eaaaad9cac7fdf7478f57de3bd921622a30fc1b7a296e31a7403db0c6a539e87
+    path: src/lib/key_management.ts
+    repo: https://github.com/panva/jose
+    span: L417-L417
+    symbol: webcrypto.SubtleCrypto.getPublicKey
+  - commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    expected_algorithm: rsaes-oaep
+    expected_operation: key_transport
+    source_sha256: sha256:eaaaad9cac7fdf7478f57de3bd921622a30fc1b7a296e31a7403db0c6a539e87
+    path: src/lib/key_management.ts
+    repo: https://github.com/panva/jose
+    span: L317-L317
+    symbol: webcrypto.SubtleCrypto.decrypt
+  - commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    expected_algorithm: rsaes-oaep
+    expected_operation: key_transport
+    source_sha256: sha256:eaaaad9cac7fdf7478f57de3bd921622a30fc1b7a296e31a7403db0c6a539e87
+    path: src/lib/key_management.ts
+    repo: https://github.com/panva/jose
+    span: L444-L444
+    symbol: webcrypto.SubtleCrypto.encrypt
+  - commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    expected_operation: sign
+    source_sha256: sha256:6a5c88b4ae370e291a33241935fb7adbf597a0f6472e30f27e2176c3dcc01d7d
+    path: src/lib/jws_sign.ts
+    repo: https://github.com/panva/jose
+    span: L99-L103
+    symbol: webcrypto.SubtleCrypto.sign
+  - commit: d1e200f22d2bc66cd2ed6cc48fc622b6f1765cc5
+    expected_operation: verify
+    source_sha256: sha256:94e9a76fbadc1e9cd6bf811076482f49d353b9959a6810267802ac2983a643ce
+    path: src/lib/jws_verify.ts
+    repo: https://github.com/panva/jose
+    span: L179-L184
+    symbol: webcrypto.SubtleCrypto.verify
+  - commit: 9b72b88f4c4565687e3a8c4d8e1232f63a501e15
+    expected_algorithm: sha-512
+    expected_operation: hash
+    source_sha256: sha256:bf22f2a843c6631d8831045120f289e26d395da75a542db8422881f2a902fd51
+    path: test/parallel/test-webcrypto-digest.js
+    repo: https://github.com/nodejs/node
+    span: L33-L33
+    symbol: webcrypto.SubtleCrypto.digest
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-webcrypto-encrypt-decrypt-chacha20-poly1305.js
+    span: L14-L17
+    symbol: webcrypto.SubtleCrypto.generateKey
+    expected_operation: key_generation
+    expected_algorithm: chacha20-poly1305
+    source_sha256: sha256:2d519b9361d2d82d66353ddc237e5fdf8092630241cddd1258b1e95d83bddb35
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-webcrypto-encrypt-decrypt-chacha20-poly1305.js
+    span: L33-L33
+    symbol: webcrypto.SubtleCrypto.encrypt
+    expected_operation: encrypt
+    expected_algorithm: chacha20-poly1305
+    source_sha256: sha256:2d519b9361d2d82d66353ddc237e5fdf8092630241cddd1258b1e95d83bddb35
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-webcrypto-encrypt-decrypt-chacha20-poly1305.js
+    span: L42-L42
+    symbol: webcrypto.SubtleCrypto.decrypt
+    expected_operation: decrypt
+    expected_algorithm: chacha20-poly1305
+    source_sha256: sha256:2d519b9361d2d82d66353ddc237e5fdf8092630241cddd1258b1e95d83bddb35
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-webcrypto-sign-verify-ml-dsa.js
+    span: L173-L173
+    symbol: webcrypto.SubtleCrypto.sign
+    expected_operation: sign
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:537dd79bf369c1efe9a43f65488ad76d3304c6e0769978ca199e8affc1a5347b
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-webcrypto-sign-verify-ml-dsa.js
+    span: L61-L61
+    symbol: webcrypto.SubtleCrypto.verify
+    expected_operation: verify
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:537dd79bf369c1efe9a43f65488ad76d3304c6e0769978ca199e8affc1a5347b
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-webcrypto-derivebits-argon2.js
+    span: L78-L78
+    symbol: webcrypto.SubtleCrypto.importKey
+    expected_operation: key_load
+    expected_algorithm: argon2
+    source_sha256: sha256:f8eabd690707e0fa6c7861a78bf3dc44a01520c6c02e7c43d7140d981dec0ef6
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-webcrypto-derivebits-argon2.js
+    span: L80-L80
+    symbol: webcrypto.SubtleCrypto.deriveBits
+    expected_operation: key_derivation
+    expected_algorithm: argon2
+    source_sha256: sha256:f8eabd690707e0fa6c7861a78bf3dc44a01520c6c02e7c43d7140d981dec0ef6
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-webcrypto-digest-turboshake.js
+    span: L109-L109
+    symbol: webcrypto.SubtleCrypto.digest
+    expected_operation: hash
+    expected_algorithm: turboshake128
+    source_sha256: sha256:04552e21c5aa01bce88bd71588e51c8db4839992846586f6f21e16ef7287f2ff
+- model: js.webcrypto.kem
+  library:
+    ecosystem: js
+    purl: pkg:generic/w3c-webcrypto
+    versions: '>=24.7.0'
+  maturity: stable
+  refs:
+  - https://nodejs.org/api/webcrypto.html#subtleencapsulatekeyencapsulationalgorithm-encapsulationkey-sharedkeyalgorithm-extractable-keyusages
+  functions:
+    webcrypto.SubtleCrypto.decapsulateBits:
+      implies: ml-kem
+      operation: decapsulate
+      params:
+      - index: 0
+        meaning: algorithm
+        fields:
+        - path: name
+          meaning: algorithm
+      - index: 1
+        meaning: private_key
+      - index: 2
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - webcrypto.SubtleCrypto.decapsulateBits
+      - node:crypto.webcrypto.subtle.decapsulateBits
+      - crypto.webcrypto.subtle.decapsulateBits
+      - node:crypto.subtle.decapsulateBits
+      - node:crypto.subtleCrypto.decapsulateBits
+      - crypto.subtle.decapsulateBits
+      - globalThis.crypto.subtle.decapsulateBits
+      - window.crypto.subtle.decapsulateBits
+      - subtle.decapsulateBits
+      - subtleCrypto.decapsulateBits
+    webcrypto.SubtleCrypto.decapsulateKey:
+      implies: ml-kem
+      operation: decapsulate
+      params:
+      - index: 0
+        meaning: algorithm
+        fields:
+        - path: name
+          meaning: algorithm
+      - index: 1
+        meaning: private_key
+      - index: 2
+        meaning: data_in
+      returns:
+        binds: key
+      symbols:
+      - webcrypto.SubtleCrypto.decapsulateKey
+      - node:crypto.webcrypto.subtle.decapsulateKey
+      - crypto.webcrypto.subtle.decapsulateKey
+      - node:crypto.subtle.decapsulateKey
+      - node:crypto.subtleCrypto.decapsulateKey
+      - crypto.subtle.decapsulateKey
+      - globalThis.crypto.subtle.decapsulateKey
+      - window.crypto.subtle.decapsulateKey
+      - subtle.decapsulateKey
+      - subtleCrypto.decapsulateKey
+    webcrypto.SubtleCrypto.encapsulateBits:
+      implies: ml-kem
+      operation: encapsulate
+      params:
+      - index: 0
+        meaning: algorithm
+        fields:
+        - path: name
+          meaning: algorithm
+      - index: 1
+        meaning: public_key
+      returns:
+        binds: data_out
+      symbols:
+      - webcrypto.SubtleCrypto.encapsulateBits
+      - node:crypto.webcrypto.subtle.encapsulateBits
+      - crypto.webcrypto.subtle.encapsulateBits
+      - node:crypto.subtle.encapsulateBits
+      - node:crypto.subtleCrypto.encapsulateBits
+      - crypto.subtle.encapsulateBits
+      - globalThis.crypto.subtle.encapsulateBits
+      - window.crypto.subtle.encapsulateBits
+      - subtle.encapsulateBits
+      - subtleCrypto.encapsulateBits
+    webcrypto.SubtleCrypto.encapsulateKey:
+      implies: ml-kem
+      operation: encapsulate
+      params:
+      - index: 0
+        meaning: algorithm
+        fields:
+        - path: name
+          meaning: algorithm
+      - index: 1
+        meaning: public_key
+      returns:
+        binds: key
+      symbols:
+      - webcrypto.SubtleCrypto.encapsulateKey
+      - node:crypto.webcrypto.subtle.encapsulateKey
+      - crypto.webcrypto.subtle.encapsulateKey
+      - node:crypto.subtle.encapsulateKey
+      - node:crypto.subtleCrypto.encapsulateKey
+      - crypto.subtle.encapsulateKey
+      - globalThis.crypto.subtle.encapsulateKey
+      - window.crypto.subtle.encapsulateKey
+      - subtle.encapsulateKey
+      - subtleCrypto.encapsulateKey
+  tests:
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-webcrypto-encap-decap-ml-kem.js
+    span: L40-L46
+    symbol: webcrypto.SubtleCrypto.encapsulateKey
+    expected_operation: encapsulate
+    expected_algorithm: ml-kem
+    source_sha256: sha256:274ba714a1d3169607058dd3ead6cba6e558a5db6b5aefe645c5805db25d5a62
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-webcrypto-encap-decap-ml-kem.js
+    span: L114-L114
+    symbol: webcrypto.SubtleCrypto.encapsulateBits
+    expected_operation: encapsulate
+    expected_algorithm: ml-kem
+    source_sha256: sha256:274ba714a1d3169607058dd3ead6cba6e558a5db6b5aefe645c5805db25d5a62
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-webcrypto-encap-decap-ml-kem.js
+    span: L160-L167
+    symbol: webcrypto.SubtleCrypto.decapsulateKey
+    expected_operation: decapsulate
+    expected_algorithm: ml-kem
+    source_sha256: sha256:274ba714a1d3169607058dd3ead6cba6e558a5db6b5aefe645c5805db25d5a62
+  - repo: https://github.com/nodejs/node
+    commit: a24a9e0336ce688e73e94e570c47c229e99eaf27
+    path: test/parallel/test-webcrypto-encap-decap-ml-kem.js
+    span: L246-L250
+    symbol: webcrypto.SubtleCrypto.decapsulateBits
+    expected_operation: decapsulate
+    expected_algorithm: ml-kem
+    source_sha256: sha256:274ba714a1d3169607058dd3ead6cba6e558a5db6b5aefe645c5805db25d5a62

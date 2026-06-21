@@ -1,0 +1,80 @@
+# Breadcrumb: qlens-kb / models/python/bcrypt.yaml
+- model: python.bcrypt
+  library:
+    ecosystem: python
+    purl: pkg:pypi/bcrypt
+  maturity: stable
+  refs:
+  - https://pypi.org/project/bcrypt/
+  functions:
+    BcryptGensalt:
+      implies: csprng
+      operation: random
+      symbols:
+      - bcrypt.gensalt
+    BcryptKdf:
+      implies: bcrypt-pbkdf
+      operation: key_derivation
+      params:
+      - index: 0
+        keyword: password
+        meaning: password
+      - index: 1
+        keyword: salt
+        meaning: salt
+      - index: 2
+        keyword: desired_key_bytes
+        meaning: output_length
+      - index: 3
+        keyword: rounds
+        meaning: iterations
+      lifecycle: one_shot
+      symbols:
+      - bcrypt.kdf
+    BcryptPasswordHash:
+      implies: bcrypt
+      operation: password_hash
+      symbols:
+      - bcrypt.hashpw
+      - bcrypt.checkpw
+  tests:
+  - repo: https://github.com/pyca/bcrypt
+    commit: d69b5026582f014cccbfe1cb3ba9e513fe540973
+    path: tests/test_bcrypt.py
+    span: L214-L214
+    symbol: bcrypt.hashpw
+    expected_operation: password_hash
+    expected_algorithm: bcrypt
+    source_sha256: sha256:18e7bda18b4b4ea5489dfc478de186cd292c05c1df7cf34228237e05cb541773
+  - repo: https://github.com/pyca/bcrypt
+    commit: d69b5026582f014cccbfe1cb3ba9e513fe540973
+    path: tests/test_bcrypt.py
+    span: L160-L160
+    symbol: bcrypt.gensalt
+    expected_operation: random
+    expected_algorithm: csprng
+    source_sha256: sha256:18e7bda18b4b4ea5489dfc478de186cd292c05c1df7cf34228237e05cb541773
+  - repo: https://github.com/pyca/cryptography
+    commit: 07a35477718643c67b1e9eed914ed982b5b334d5
+    path: src/cryptography/hazmat/primitives/serialization/ssh.py
+    span: L199-L201
+    symbol: bcrypt.kdf
+    expected_operation: key_derivation
+    expected_algorithm: bcrypt-pbkdf
+    source_sha256: sha256:b01d1b8c833108619e39c1714eb178ad159d65a463f7d95c89dd36b8b5f9f9fd
+  - repo: https://github.com/paramiko/paramiko
+    commit: 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+    path: paramiko/pkey.py
+    span: L713-L721
+    symbol: bcrypt.kdf
+    expected_operation: key_derivation
+    expected_algorithm: bcrypt-pbkdf
+    source_sha256: sha256:e4fab624de858065ce25a8f85337c44cd84a8af3c2149775b11159eda7736df7
+  - repo: https://github.com/mitmproxy/mitmproxy
+    commit: c491986978a6280c29977482cb18698d6523a662
+    path: mitmproxy/utils/htpasswd.py
+    span: L81-L81
+    symbol: bcrypt.checkpw
+    expected_operation: password_hash
+    expected_algorithm: bcrypt
+    source_sha256: sha256:f093872218e76720de7425a746774fc7e7bf17eb740e3e9ab193e37bba4a4812

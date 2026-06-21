@@ -1,0 +1,42 @@
+# Breadcrumb: qlens-kb / models/go/zcrypto-dsa.yaml
+- model: go.zcrypto.dsa
+  library:
+    ecosystem: go
+    purl: pkg:golang/github.com/zmap/zcrypto
+  maturity: stable
+  precedence: 100
+  refs:
+  - https://pkg.go.dev/github.com/zmap/zcrypto/dsa
+  functions:
+    github.com/zmap/zcrypto/dsa.Verify:
+      implies: dsa
+      operation: verify
+      params:
+      - index: 0
+        meaning: public_key
+      - index: 1
+        meaning: data_in
+      lifecycle: one_shot
+      symbols:
+      - github.com/zmap/zcrypto/dsa.Verify
+    github.com/zmap/zcrypto/x509.ParseCertificate:
+      lifecycle: key_load
+      operation: key_load
+      symbols:
+      - github.com/zmap/zcrypto/x509.ParseCertificate
+  tests:
+  - repo: https://github.com/cloudflare/cfssl
+    commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    path: vendor/github.com/zmap/zcrypto/x509/x509.go
+    span: L1094-L1094
+    symbol: github.com/zmap/zcrypto/dsa.Verify
+    expected_operation: verify
+    expected_algorithm: dsa
+    source_sha256: sha256:3ca05f993a0a5a996493aaed7cab94f532022832b8c5c80e01ea00edf7e5d886
+  - commit: e67926cc38c87f38a7c11a2d77d6d46b72163b3b
+    expected_operation: key_load
+    source_sha256: sha256:282557f37cc81733a199039951bfdedcc2509641dbe633758a30302ae01ee305
+    path: signer/local/local.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L177-L177
+    symbol: github.com/zmap/zcrypto/x509.ParseCertificate

@@ -1,0 +1,64 @@
+name: Community KB
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Load pinned tooling configuration
+        run: grep -vE '^[[:space:]]*(#|$)' .github/tools.env >> "$GITHUB_ENV"
+      - name: Cache xtask Cargo target
+        if: env.XTASK_RELEASE_URL == ''
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/cargo-target
+          key: xtask-${{ runner.os }}-${{ env.QLENS_COMMIT }}-${{ env.RUST_VERSION }}
+      - name: Prepare verified xtask
+        run: |
+          set -eu
+          bin_dir="$RUNNER_TEMP/xtask-bin"
+          mkdir -p "$bin_dir"
+          if [ -n "${XTASK_RELEASE_URL:-}" ] || [ -n "${XTASK_SHA256:-}" ]; then
+            test -n "${XTASK_RELEASE_URL:-}" && test -n "${XTASK_SHA256:-}"
+            curl -fsSL --proto '=https' --tlsv1.2 "$XTASK_RELEASE_URL" -o "$bin_dir/xtask"
+            echo "${XTASK_SHA256}  ${bin_dir}/xtask" | sha256sum -c -
+            chmod 0755 "$bin_dir/xtask"
+          else
+            src_dir="$RUNNER_TEMP/qlens-src"
+            git init "$src_dir"
+            git -C "$src_dir" remote add origin "$QLENS_REPO"
+            git -C "$src_dir" fetch --depth 1 origin "$QLENS_COMMIT"
+            git -C "$src_dir" checkout --detach FETCH_HEAD
+            rustup toolchain list | grep -q "^${RUST_VERSION}" || rustup toolchain install "$RUST_VERSION" --profile minimal
+            CARGO_TARGET_DIR="$RUNNER_TEMP/cargo-target" \
+              cargo "+${RUST_VERSION}" build --manifest-path "$src_dir/Cargo.toml" --locked --release -p qlens-kb-tool --bin xtask
+            install -m 0755 "$RUNNER_TEMP/cargo-target/release/xtask" "$bin_dir/xtask"
+          fi
+          echo "XTASK=$bin_dir/xtask" >> "$GITHUB_ENV"
+      - name: Bundle reproducibly and run unit tests
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/kb-out"
+          mkdir -p "$out"
+          "$XTASK" kb-info .
+          "$XTASK" kb-fmt --check --kb-dir .
+          "$XTASK" kb-bundle --kb-dir . --out "$out/base.tar"
+          "$XTASK" kb-bundle --kb-dir . --out "$out/repeat.tar"
+          cmp "$out/base.tar" "$out/repeat.tar"
+          "$XTASK" kb-verify --allow-unsigned "$out/base.tar"
+          base_sha256="sha256:$(sha256sum "$out/base.tar" | awk '{print $1}')"
+          QLENS_KB_BUNDLE="$out/base.tar" QLENS_KB_BUNDLE_SHA256="$base_sha256" XTASK="$XTASK" python3 -IB -m unittest discover -s tests

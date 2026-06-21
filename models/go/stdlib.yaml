@@ -1,0 +1,3848 @@
+# Breadcrumb: qlens-kb / models/go/stdlib.yaml
+- model: go.stdlib
+  library:
+    ecosystem: go
+    purl: pkg:golang/stdlib
+  maturity: stable
+  precedence: 100
+  module_aliases:
+    ed25519: crypto/ed25519
+    fips140: crypto/fips140
+    hkdf: crypto/hkdf
+    pbkdf2: crypto/pbkdf2
+    sha256: crypto/sha256
+    sha3: crypto/sha3
+    tls: crypto/tls
+    x509: crypto/x509
+  refs:
+  - https://pkg.go.dev/crypto/aes
+  - https://pkg.go.dev/crypto/ecdh
+  - https://pkg.go.dev/crypto/mldsa
+  - https://pkg.go.dev/crypto/tls
+  - https://pkg.go.dev/crypto/rsa
+  - https://pkg.go.dev/crypto/ecdsa
+  - https://pkg.go.dev/crypto/rand
+  - https://pkg.go.dev/crypto/x509
+  - https://pkg.go.dev/math/rand/v2
+  - https://pkg.go.dev/net/http
+  types:
+    crypto/cipher.AEAD:
+      methods:
+        Open:
+          operation: decrypt
+          params:
+          - index: 1
+            meaning: nonce
+          - index: 2
+            meaning: data_in
+          returns:
+            binds: data_out
+          lifecycle: one_shot
+          symbols:
+          - crypto/cipher.AEAD.Open
+          - cipher.AEAD.Open
+          - AEAD.Open
+        Seal:
+          operation: encrypt
+          params:
+          - index: 1
+            meaning: nonce
+          - index: 2
+            meaning: data_in
+          returns:
+            binds: data_out
+          lifecycle: one_shot
+          symbols:
+          - crypto/cipher.AEAD.Seal
+          - cipher.AEAD.Seal
+          - AEAD.Seal
+    crypto/ecdh.Curve:
+      methods:
+        GenerateKey:
+          operation: key_generation
+          params:
+          - index: 0
+            meaning: rng
+          returns:
+            type: crypto/ecdh.PrivateKey
+          lifecycle: one_shot
+          symbols:
+          - crypto/ecdh.Curve.GenerateKey
+          - (crypto/ecdh.Curve).GenerateKey
+          - ecdh.Curve.GenerateKey
+    crypto/ecdh.PrivateKey:
+      methods:
+        ECDH:
+          operation: key_agreement
+          params:
+          - index: 0
+            meaning: public_key
+          returns:
+            binds: data_out
+          lifecycle: one_shot
+          symbols:
+          - (*crypto/ecdh.PrivateKey).ECDH
+          - crypto/ecdh.(*PrivateKey).ECDH
+          - crypto/ecdh.PrivateKey.ECDH
+          - (*ecdh.PrivateKey).ECDH
+          - ecdh.PrivateKey.ECDH
+    crypto/ecdsa.PrivateKey:
+      key_object: true
+      fields:
+        PublicKey:
+          meaning: public_key
+      implies: ecdsa
+      methods:
+        Sign:
+          implies: ecdsa
+          operation: sign
+          params:
+          - index: 0
+            meaning: rng
+          - index: 1
+            meaning: data_in
+          - index: 2
+            meaning: hash
+          lifecycle: terminal
+          symbols:
+          - (*crypto/ecdsa.PrivateKey).Sign
+          - crypto/ecdsa.PrivateKey.Sign
+          - (*ecdsa.PrivateKey).Sign
+          - ecdsa.PrivateKey.Sign
+    crypto/ecdsa.PublicKey:
+      key_object: true
+      implies: ecdsa
+    crypto/ed25519.PrivateKey:
+      key_object: true
+      implies: ed25519
+      methods:
+        Sign:
+          implies: ed25519
+          operation: sign
+          params:
+          - index: 0
+            meaning: rng
+          - index: 1
+            meaning: data_in
+          - index: 2
+            meaning: hash
+          lifecycle: terminal
+          symbols:
+          - (*crypto/ed25519.PrivateKey).Sign
+          - crypto/ed25519.PrivateKey.Sign
+          - (*ed25519.PrivateKey).Sign
+          - ed25519.PrivateKey.Sign
+    crypto/ed25519.PublicKey:
+      key_object: true
+      implies: ed25519
+    crypto/elliptic.Curve:
+      default_lifecycle: parameter_descriptor
+    crypto/rsa.PrivateKey:
+      key_object: true
+      fields:
+        PublicKey:
+          meaning: public_key
+      implies: rsa
+      methods:
+        Sign:
+          implies: rsa
+          operation: sign
+          params:
+          - index: 0
+            meaning: rng
+          - index: 1
+            meaning: data_in
+          - index: 2
+            meaning: hash
+          lifecycle: terminal
+          symbols:
+          - (*crypto/rsa.PrivateKey).Sign
+          - crypto/rsa.PrivateKey.Sign
+          - (*rsa.PrivateKey).Sign
+          - rsa.PrivateKey.Sign
+    crypto/rsa.PublicKey:
+      key_object: true
+      implies: rsa
+    crypto/tls.Config:
+      factory:
+      - anchor_kind: composite_literal
+        lifecycle: factory
+        symbol: crypto/tls.Config
+      - anchor_kind: composite_literal
+        lifecycle: factory
+        symbol: tls.Config
+      fields:
+        Certificates:
+          meaning: certificate
+        CipherSuites:
+          meaning: cipher_suites
+        ClientAuth:
+          constants:
+            NoClientCert: 0
+            RequestClientCert: 1
+            RequireAndVerifyClientCert: 4
+            RequireAnyClientCert: 2
+            VerifyClientCertIfGiven: 3
+            crypto/tls.NoClientCert: 0
+            crypto/tls.RequestClientCert: 1
+            crypto/tls.RequireAndVerifyClientCert: 4
+            crypto/tls.RequireAnyClientCert: 2
+            crypto/tls.VerifyClientCertIfGiven: 3
+            tls.NoClientCert: 0
+            tls.RequestClientCert: 1
+            tls.RequireAndVerifyClientCert: 4
+            tls.RequireAnyClientCert: 2
+            tls.VerifyClientCertIfGiven: 3
+          enum_map:
+            '0': NoClientCert
+            '1': RequestClientCert
+            '2': RequireAnyClientCert
+            '3': VerifyClientCertIfGiven
+            '4': RequireAndVerifyClientCert
+          meaning: client_auth
+        ClientCAs:
+          kind: descriptor_object
+          meaning: client_cas
+        CurvePreferences:
+          constants:
+            CurveP256: 23
+            CurveP384: 24
+            CurveP521: 25
+            SecP256r1MLKEM768: 4587
+            SecP384r1MLKEM1024: 4589
+            X25519: 29
+            X25519MLKEM768: 4588
+            crypto/tls.CurveP256: 23
+            crypto/tls.CurveP384: 24
+            crypto/tls.CurveP521: 25
+            crypto/tls.SecP256r1MLKEM768: 4587
+            crypto/tls.SecP384r1MLKEM1024: 4589
+            crypto/tls.X25519: 29
+            crypto/tls.X25519MLKEM768: 4588
+            tls.CurveP256: 23
+            tls.CurveP384: 24
+            tls.CurveP521: 25
+            tls.SecP256r1MLKEM768: 4587
+            tls.SecP384r1MLKEM1024: 4589
+            tls.X25519: 29
+            tls.X25519MLKEM768: 4588
+          enum_map:
+            '23': secp256r1
+            '24': secp384r1
+            '25': secp521r1
+            '29': x25519
+            '4587': secp256r1mlkem768
+            '4588': x25519mlkem768
+            '4589': secp384r1mlkem1024
+          meaning: key_exchange
+        InsecureSkipVerify:
+          meaning: tls_insecure_skip_verify
+        MaxVersion:
+          constants:
+            VersionSSL30: 768
+            VersionTLS10: 769
+            VersionTLS11: 770
+            VersionTLS12: 771
+            VersionTLS13: 772
+            crypto/tls.VersionSSL30: 768
+            crypto/tls.VersionTLS10: 769
+            crypto/tls.VersionTLS11: 770
+            crypto/tls.VersionTLS12: 771
+            crypto/tls.VersionTLS13: 772
+            tls.VersionSSL30: 768
+            tls.VersionTLS10: 769
+            tls.VersionTLS11: 770
+            tls.VersionTLS12: 771
+            tls.VersionTLS13: 772
+          enum_map:
+            '768': SSLv3
+            '769': TLSv1
+            '770': TLSv1.1
+            '771': TLSv1.2
+            '772': TLSv1.3
+          meaning: max_protocol_version
+        MinVersion:
+          constants:
+            VersionSSL30: 768
+            VersionTLS10: 769
+            VersionTLS11: 770
+            VersionTLS12: 771
+            VersionTLS13: 772
+            crypto/tls.VersionSSL30: 768
+            crypto/tls.VersionTLS10: 769
+            crypto/tls.VersionTLS11: 770
+            crypto/tls.VersionTLS12: 771
+            crypto/tls.VersionTLS13: 772
+            tls.VersionSSL30: 768
+            tls.VersionTLS10: 769
+            tls.VersionTLS11: 770
+            tls.VersionTLS12: 771
+            tls.VersionTLS13: 772
+          enum_map:
+            '768': SSLv3
+            '769': TLSv1
+            '770': TLSv1.1
+            '771': TLSv1.2
+            '772': TLSv1.3
+          meaning: min_protocol_version
+        NextProtos:
+          meaning: alpn_protocols
+        RootCAs:
+          kind: descriptor_object
+          meaning: root_cas
+        ServerName:
+          meaning: server_name
+      implies: tls
+      methods:
+        BuildNameToCertificate:
+          lifecycle: configure
+          symbols:
+          - crypto/tls.Config.BuildNameToCertificate
+          - tls.Config.BuildNameToCertificate
+        Clone:
+          returns:
+            type: crypto/tls.Config
+          lifecycle: configure
+          symbols:
+          - crypto/tls.Config.Clone
+          - tls.Config.Clone
+      operation: protocol_config
+    crypto/tls.Conn:
+      methods:
+        Handshake:
+          implies: tls
+          operation: protocol_config
+          lifecycle: one_shot
+          symbols:
+          - crypto/tls.Conn.Handshake
+          - tls.Conn.Handshake
+    crypto/x509.CertPool:
+      default_lifecycle: parameter_descriptor
+      factory:
+      - lifecycle: factory
+        symbol: crypto/x509.NewCertPool
+      - lifecycle: factory
+        symbol: x509.NewCertPool
+      methods:
+        AddCert:
+          operation: key_load
+          params:
+          - index: 0
+            keyword: cert
+            meaning: certificate
+          lifecycle: one_shot
+          symbols:
+          - crypto/x509.CertPool.AddCert
+          - x509.CertPool.AddCert
+        AppendCertsFromPEM:
+          operation: key_load
+          params:
+          - index: 0
+            meaning: data_in
+          lifecycle: one_shot
+          symbols:
+          - crypto/x509.CertPool.AppendCertsFromPEM
+          - x509.CertPool.AppendCertsFromPEM
+    crypto/x509.Certificate:
+      methods:
+        CheckSignature:
+          operation: verify
+          params:
+          - index: 0
+            keyword: algo
+            meaning: algorithm
+          - index: 1
+            keyword: signed
+            meaning: data_in
+          - index: 2
+            keyword: signature
+            meaning: signature
+          lifecycle: one_shot
+          symbols:
+          - crypto/x509.Certificate.CheckSignature
+          - x509.Certificate.CheckSignature
+        CheckSignatureFrom:
+          operation: verify
+          params:
+          - index: 0
+            keyword: parent
+            meaning: ca_certificate
+          lifecycle: one_shot
+          symbols:
+          - crypto/x509.Certificate.CheckSignatureFrom
+          - x509.Certificate.CheckSignatureFrom
+        Verify:
+          operation: certificate_validation
+          lifecycle: one_shot
+          symbols:
+          - crypto/x509.Certificate.Verify
+          - x509.Certificate.Verify
+        VerifyHostname:
+          operation: certificate_validation
+          lifecycle: one_shot
+          symbols:
+          - crypto/x509.Certificate.VerifyHostname
+          - x509.Certificate.VerifyHostname
+    ecdsa.PrivateKey:
+      key_object: true
+      implies: ecdsa
+    ecdsa.PublicKey:
+      key_object: true
+      implies: ecdsa
+    ed25519.PrivateKey:
+      key_object: true
+      implies: ed25519
+    ed25519.PublicKey:
+      key_object: true
+      implies: ed25519
+    math/rand/v2.ChaCha8:
+      methods:
+        Read:
+          implies: prng
+          operation: random
+          params:
+          - index: 0
+            keyword: p
+            meaning: data_out
+          lifecycle: terminal
+          symbols:
+          - math/rand/v2.ChaCha8.Read
+          - (*math/rand/v2.ChaCha8).Read
+        Uint64:
+          implies: prng
+          operation: random
+          lifecycle: terminal
+          symbols:
+          - math/rand/v2.ChaCha8.Uint64
+          - (*math/rand/v2.ChaCha8).Uint64
+    math/rand/v2.PCG:
+      methods:
+        Uint64:
+          implies: lcg
+          operation: random
+          lifecycle: terminal
+          symbols:
+          - math/rand/v2.PCG.Uint64
+          - (*math/rand/v2.PCG).Uint64
+    math/rand/v2.Rand:
+      methods:
+        N:
+          implies: prng
+          operation: random
+          lifecycle: terminal
+          symbols:
+          - math/rand/v2.Rand.N
+          - (*math/rand/v2.Rand).N
+          - math/rand/v2.Rand.Int
+          - (*math/rand/v2.Rand).Int
+          - math/rand/v2.Rand.IntN
+          - (*math/rand/v2.Rand).IntN
+          - math/rand/v2.Rand.Int32
+          - math/rand/v2.Rand.Int32N
+          - math/rand/v2.Rand.Int64
+          - math/rand/v2.Rand.Int64N
+          - math/rand/v2.Rand.Uint
+          - math/rand/v2.Rand.UintN
+          - math/rand/v2.Rand.Uint32
+          - math/rand/v2.Rand.Uint32N
+          - math/rand/v2.Rand.Uint64
+          - math/rand/v2.Rand.Uint64N
+          - math/rand/v2.Rand.Float32
+          - math/rand/v2.Rand.Float64
+    net/http.Client:
+      config_consumer: true
+      fields:
+        Transport:
+          meaning: protocol_config
+      methods:
+        Do:
+          lifecycle: configure
+          symbols:
+          - net/http.Client.Do
+          - http.Client.Do
+        Get:
+          lifecycle: configure
+          symbols:
+          - net/http.Client.Get
+          - http.Client.Get
+        Head:
+          lifecycle: configure
+          symbols:
+          - net/http.Client.Head
+          - http.Client.Head
+        Post:
+          lifecycle: configure
+          symbols:
+          - net/http.Client.Post
+          - http.Client.Post
+        PostForm:
+          lifecycle: configure
+          symbols:
+          - net/http.Client.PostForm
+          - http.Client.PostForm
+    net/http.Transport:
+      fields:
+        TLSClientConfig:
+          meaning: protocol_config
+    rsa.PublicKey:
+      key_object: true
+      implies: rsa
+  functions:
+    crypto.Hash.New:
+      lifecycle: unknown
+      symbols:
+      - crypto.Hash.New
+    crypto.MD5.New:
+      implies: md5
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto.MD5.New
+    crypto.SHA1.New:
+      implies: sha-1
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto.SHA1.New
+    crypto.SHA224.New:
+      implies: sha-224
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto.SHA224.New
+    crypto.SHA256.New:
+      implies: sha-256
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto.SHA256.New
+      - crypto.SHA256.New224
+    crypto.SHA384.New:
+      implies: sha-384
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto.SHA384.New
+    crypto.SHA3_224.New:
+      implies: sha3-224
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto.SHA3_224.New
+    crypto.SHA3_256.New:
+      implies: sha3-256
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto.SHA3_256.New
+    crypto.SHA3_384.New:
+      implies: sha3-384
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto.SHA3_384.New
+    crypto.SHA3_512.New:
+      implies: sha3-512
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto.SHA3_512.New
+    crypto.SHA512.New:
+      implies: sha-512
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto.SHA512.New
+      - crypto.SHA512_224.New
+      - crypto.SHA512_256.New
+    crypto/aes.NewCipher:
+      implies: aes
+      params:
+      - index: 0
+        keyword: key
+        meaning: encryption_key
+      return_consumers:
+        crypto/cipher.Block.Decrypt:
+          operation: decrypt
+        crypto/cipher.Block.Encrypt:
+          operation: encrypt
+      returns:
+        type: crypto/cipher.Block
+      lifecycle: factory
+      symbols:
+      - crypto/aes.NewCipher
+    crypto/cipher.NewCBCDecrypter:
+      operation: decrypt
+      params:
+      - enum_map:
+          3des: 3des?mode=cbc
+          aes: aes?mode=cbc
+          des: des?mode=cbc
+        index: 0
+        meaning: cipher_block
+      return_consumers:
+        crypto/cipher.Stream.XORKeyStream:
+          operation: decrypt
+      returns:
+        type: crypto/cipher.Stream
+      lifecycle: factory
+      symbols:
+      - crypto/cipher.NewCBCDecrypter
+    crypto/cipher.NewCBCEncrypter:
+      operation: encrypt
+      params:
+      - enum_map:
+          3des: 3des?mode=cbc
+          aes: aes?mode=cbc
+          des: des?mode=cbc
+        index: 0
+        meaning: cipher_block
+      return_consumers:
+        crypto/cipher.Stream.XORKeyStream:
+          operation: encrypt
+      returns:
+        type: crypto/cipher.Stream
+      lifecycle: factory
+      symbols:
+      - crypto/cipher.NewCBCEncrypter
+    crypto/cipher.NewCTR:
+      operation: encrypt
+      params:
+      - enum_map:
+          3des: 3des?mode=ctr
+          aes: aes?mode=ctr
+          des: des?mode=ctr
+        index: 0
+        meaning: cipher_block
+      return_consumers:
+        crypto/cipher.Stream.XORKeyStream:
+          operation: encrypt
+      returns:
+        type: crypto/cipher.Stream
+      lifecycle: factory
+      symbols:
+      - crypto/cipher.NewCTR
+    crypto/cipher.NewOFB:
+      operation: encrypt
+      params:
+      - enum_map:
+          3des: 3des?mode=ofb
+          aes: aes?mode=ofb
+          des: des?mode=ofb
+        index: 0
+        meaning: cipher_block
+      return_consumers:
+        crypto/cipher.Stream.XORKeyStream:
+          operation: encrypt
+      returns:
+        type: crypto/cipher.Stream
+      lifecycle: factory
+      symbols:
+      - crypto/cipher.NewOFB
+    crypto/cipher.NewCFBDecrypter:
+      operation: decrypt
+      params:
+      - enum_map:
+          3des: 3des?mode=cfb
+          aes: aes?mode=cfb
+          des: des?mode=cfb
+        index: 0
+        meaning: cipher_block
+      return_consumers:
+        crypto/cipher.Stream.XORKeyStream:
+          operation: decrypt
+      returns:
+        type: crypto/cipher.Stream
+      lifecycle: factory
+      symbols:
+      - crypto/cipher.NewCFBDecrypter
+    crypto/cipher.NewCFBEncrypter:
+      operation: encrypt
+      params:
+      - enum_map:
+          3des: 3des?mode=cfb
+          aes: aes?mode=cfb
+          des: des?mode=cfb
+        index: 0
+        meaning: cipher_block
+      return_consumers:
+        crypto/cipher.Stream.XORKeyStream:
+          operation: encrypt
+      returns:
+        type: crypto/cipher.Stream
+      lifecycle: factory
+      symbols:
+      - crypto/cipher.NewCFBEncrypter
+    crypto/cipher.NewGCM:
+      params:
+      - enum_map:
+          aes: aes?mode=gcm
+        index: 0
+        meaning: cipher_block
+      returns:
+        type: crypto/cipher.AEAD
+      lifecycle: factory
+      symbols:
+      - crypto/cipher.NewGCM
+      - crypto/cipher.NewGCMWithNonceSize
+      - crypto/cipher.NewGCMWithTagSize
+      - crypto/cipher.NewGCMWithRandomNonce
+    crypto/des.NewCipher:
+      implies: des
+      params:
+      - index: 0
+        meaning: encryption_key
+      return_consumers:
+        crypto/cipher.Block.Decrypt:
+          operation: decrypt
+        crypto/cipher.Block.Encrypt:
+          operation: encrypt
+      returns:
+        type: crypto/cipher.Block
+      lifecycle: factory
+      symbols:
+      - crypto/des.NewCipher
+    crypto/des.NewTripleDESCipher:
+      implies: 3des
+      params:
+      - index: 0
+        meaning: encryption_key
+      return_consumers:
+        crypto/cipher.Block.Decrypt:
+          operation: decrypt
+        crypto/cipher.Block.Encrypt:
+          operation: encrypt
+      returns:
+        type: crypto/cipher.Block
+      lifecycle: factory
+      symbols:
+      - crypto/des.NewTripleDESCipher
+    crypto/dsa.GenerateKey:
+      implies: dsa
+      operation: key_generation
+      symbols:
+      - crypto/dsa.GenerateKey
+      - dsa.GenerateKey
+    crypto/dsa.Sign:
+      implies: dsa
+      operation: sign
+      symbols:
+      - crypto/dsa.Sign
+      - dsa.Sign
+    crypto/dsa.Verify:
+      implies: dsa
+      operation: verify
+      symbols:
+      - crypto/dsa.Verify
+      - dsa.Verify
+    crypto/ecdh.P256:
+      implies: ecdh?curve=secp256r1
+      operation: key_agreement
+      returns:
+        type: crypto/ecdh.Curve
+      symbols:
+      - crypto/ecdh.P256
+      - ecdh.P256
+    crypto/ecdh.P384:
+      implies: ecdh?curve=secp384r1
+      operation: key_agreement
+      returns:
+        type: crypto/ecdh.Curve
+      symbols:
+      - crypto/ecdh.P384
+      - ecdh.P384
+    crypto/ecdh.P521:
+      implies: ecdh?curve=secp521r1
+      operation: key_agreement
+      returns:
+        type: crypto/ecdh.Curve
+      symbols:
+      - crypto/ecdh.P521
+      - ecdh.P521
+    crypto/ecdh.X25519:
+      implies: x25519
+      operation: key_agreement
+      returns:
+        type: crypto/ecdh.Curve
+      symbols:
+      - crypto/ecdh.X25519
+      - ecdh.X25519
+    crypto/ecdsa.GenerateKey:
+      implies: ec
+      operation: key_generation
+      params:
+      - index: 0
+        meaning: curve
+      - index: 1
+        meaning: rng
+      returns:
+        type: crypto/ecdsa.PrivateKey
+      symbols:
+      - crypto/ecdsa.GenerateKey
+      - ecdsa.GenerateKey
+    crypto/ecdsa.Sign:
+      implies: ecdsa
+      operation: sign
+      symbols:
+      - crypto/ecdsa.Sign
+      - crypto/ecdsa.SignASN1
+      - ecdsa.Sign
+      - ecdsa.SignASN1
+    crypto/ecdsa.Verify:
+      implies: ecdsa
+      operation: verify
+      symbols:
+      - crypto/ecdsa.Verify
+      - crypto/ecdsa.VerifyASN1
+      - ecdsa.Verify
+      - ecdsa.VerifyASN1
+    crypto/ed25519.GenerateKey:
+      implies: ed25519
+      operation: key_generation
+      symbols:
+      - crypto/ed25519.GenerateKey
+      - crypto/ed25519.NewKeyFromSeed
+      - ed25519.GenerateKey
+      - ed25519.NewKeyFromSeed
+    crypto/ed25519.Sign:
+      implies: ed25519
+      operation: sign
+      symbols:
+      - crypto/ed25519.Sign
+      - ed25519.Sign
+    crypto/ed25519.Verify:
+      implies: ed25519
+      operation: verify
+      symbols:
+      - crypto/ed25519.Verify
+      - crypto/ed25519.VerifyWithOptions
+      - ed25519.Verify
+      - ed25519.VerifyWithOptions
+    crypto/elliptic.P224:
+      implies: ec?curve=secp224r1
+      returns:
+        type: crypto/elliptic.Curve
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/elliptic.P224
+      - elliptic.P224
+    crypto/elliptic.P256:
+      implies: ec?curve=secp256r1
+      returns:
+        type: crypto/elliptic.Curve
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/elliptic.P256
+      - elliptic.P256
+    crypto/elliptic.P384:
+      implies: ec?curve=secp384r1
+      returns:
+        type: crypto/elliptic.Curve
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/elliptic.P384
+      - elliptic.P384
+    crypto/elliptic.P521:
+      implies: ec?curve=secp521r1
+      returns:
+        type: crypto/elliptic.Curve
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/elliptic.P521
+      - elliptic.P521
+    crypto/hmac.Equal:
+      implies: hmac
+      operation: mac_verify
+      symbols:
+      - crypto/hmac.Equal
+    crypto/hmac.New:
+      implies: hmac
+      params:
+      - index: 0
+        kind: hash_constructor
+        meaning: hash
+      - index: 1
+        meaning: key
+      return_consumers:
+        hash.Hash.Sum:
+          operation: mac
+        hash.Hash.Write:
+          operation: mac
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: factory
+      symbols:
+      - crypto/hmac.New
+    crypto/md5.New:
+      implies: md5
+      operation: hash
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: factory
+      symbols:
+      - crypto/md5.New
+    crypto/md5.Sum:
+      implies: md5
+      operation: hash
+      params:
+      - index: 0
+        meaning: data_in
+      lifecycle: one_shot
+      symbols:
+      - crypto/md5.Sum
+    crypto/mldsa.GenerateKey:
+      implies: ml-dsa
+      operation: key_generation
+      symbols:
+      - crypto/mldsa.GenerateKey
+      - mldsa.GenerateKey
+    crypto/mldsa.MLDSA44:
+      implies: ml-dsa@ML-DSA-44
+      returns:
+        type: crypto/mldsa.Parameters
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/mldsa.MLDSA44
+      - mldsa.MLDSA44
+    crypto/mldsa.MLDSA65:
+      implies: ml-dsa@ML-DSA-65
+      returns:
+        type: crypto/mldsa.Parameters
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/mldsa.MLDSA65
+      - mldsa.MLDSA65
+    crypto/mldsa.MLDSA87:
+      implies: ml-dsa@ML-DSA-87
+      returns:
+        type: crypto/mldsa.Parameters
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/mldsa.MLDSA87
+      - mldsa.MLDSA87
+    crypto/mlkem.DecapsulationKey1024.Decapsulate:
+      implies: ml-kem@ML-KEM-1024
+      operation: decapsulate
+      params:
+      - index: 0
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - crypto/mlkem.DecapsulationKey1024.Decapsulate
+      - mlkem.DecapsulationKey1024.Decapsulate
+      - DecapsulationKey1024.Decapsulate
+    crypto/mlkem.DecapsulationKey768.Decapsulate:
+      implies: ml-kem@ML-KEM-768
+      operation: decapsulate
+      params:
+      - index: 0
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - crypto/mlkem.DecapsulationKey768.Decapsulate
+      - mlkem.DecapsulationKey768.Decapsulate
+      - DecapsulationKey768.Decapsulate
+    crypto/mlkem.EncapsulationKey1024.Encapsulate:
+      implies: ml-kem@ML-KEM-1024
+      operation: encapsulate
+      returns:
+        binds: data_out
+      symbols:
+      - crypto/mlkem.EncapsulationKey1024.Encapsulate
+      - mlkem.EncapsulationKey1024.Encapsulate
+      - EncapsulationKey1024.Encapsulate
+    crypto/mlkem.EncapsulationKey768.Encapsulate:
+      implies: ml-kem@ML-KEM-768
+      operation: encapsulate
+      returns:
+        binds: data_out
+      symbols:
+      - crypto/mlkem.EncapsulationKey768.Encapsulate
+      - mlkem.EncapsulationKey768.Encapsulate
+      - EncapsulationKey768.Encapsulate
+    crypto/mlkem.GenerateKey1024:
+      implies: ml-kem@ML-KEM-1024
+      operation: key_generation
+      symbols:
+      - crypto/mlkem.GenerateKey1024
+      - mlkem.GenerateKey1024
+    crypto/mlkem.GenerateKey768:
+      implies: ml-kem@ML-KEM-768
+      operation: key_generation
+      symbols:
+      - crypto/mlkem.GenerateKey768
+      - mlkem.GenerateKey768
+    crypto/mlkem.NewDecapsulationKey1024:
+      implies: ml-kem@ML-KEM-1024
+      operation: key_load
+      params:
+      - index: 0
+        meaning: private_key
+      returns:
+        type: crypto/mlkem.DecapsulationKey1024
+      symbols:
+      - crypto/mlkem.NewDecapsulationKey1024
+      - mlkem.NewDecapsulationKey1024
+    crypto/mlkem.NewDecapsulationKey768:
+      implies: ml-kem@ML-KEM-768
+      operation: key_load
+      params:
+      - index: 0
+        meaning: private_key
+      returns:
+        type: crypto/mlkem.DecapsulationKey768
+      symbols:
+      - crypto/mlkem.NewDecapsulationKey768
+      - mlkem.NewDecapsulationKey768
+    crypto/mlkem.NewEncapsulationKey1024:
+      implies: ml-kem@ML-KEM-1024
+      operation: key_load
+      params:
+      - index: 0
+        meaning: public_key
+      returns:
+        type: crypto/mlkem.EncapsulationKey1024
+      symbols:
+      - crypto/mlkem.NewEncapsulationKey1024
+      - mlkem.NewEncapsulationKey1024
+    crypto/mlkem.NewEncapsulationKey768:
+      implies: ml-kem@ML-KEM-768
+      operation: key_load
+      params:
+      - index: 0
+        meaning: public_key
+      returns:
+        type: crypto/mlkem.EncapsulationKey768
+      symbols:
+      - crypto/mlkem.NewEncapsulationKey768
+      - mlkem.NewEncapsulationKey768
+    crypto/rand.Int:
+      operation: random
+      params:
+      - index: 0
+        meaning: rng
+      symbols:
+      - crypto/rand.Int
+      - crypto/rand.Prime
+    crypto/rand.Read:
+      implies: csprng
+      operation: random
+      params:
+      - index: 0
+        meaning: data_out
+      symbols:
+      - crypto/rand.Read
+      hints:
+        combiner:
+          phase: csprng_fill
+          dest_arg: 0
+          clears_dest: true
+    crypto/rand.Reader:
+      implies: csprng
+      return_consumers:
+        crypto/rand.Int:
+          argument: 0
+          operation: random
+        crypto/rand.Prime:
+          argument: 0
+          operation: random
+        io.ReadAtLeast:
+          argument: 0
+          minimum: 2
+          operation: random
+          output_buffer: 1
+        io.ReadFull:
+          argument: 0
+          operation: random
+          output_buffer: 1
+        io.Reader.Read:
+          operation: random
+          output_buffer: 0
+      returns:
+        type: io.Reader
+      lifecycle: factory
+      symbols:
+      - crypto/rand.Reader
+    crypto/rand.Text:
+      implies: csprng
+      operation: random
+      symbols:
+      - crypto/rand.Text
+    crypto/rc4.NewCipher:
+      implies: rc4
+      operation: encrypt
+      symbols:
+      - crypto/rc4.NewCipher
+      - rc4.NewCipher
+    crypto/rsa.DecryptOAEP:
+      implies: rsaes-oaep
+      operation: decrypt
+      params:
+      - index: 0
+        kind: hash_instance
+        meaning: hash
+      - index: 0
+        kind: hash_instance
+        meaning: mgf_hash
+      - index: 3
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - crypto/rsa.DecryptOAEP
+      - rsa.DecryptOAEP
+    crypto/rsa.DecryptPKCS1v15:
+      implies: rsa
+      operation: decrypt
+      params:
+      - index: 2
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - crypto/rsa.DecryptPKCS1v15
+      - rsa.DecryptPKCS1v15
+    crypto/rsa.DecryptPKCS1v15SessionKey:
+      implies: rsa
+      operation: key_unwrap
+      params:
+      - index: 2
+        meaning: data_in
+      - index: 3
+        meaning: data_out
+      returns:
+        binds: data_out
+      symbols:
+      - crypto/rsa.DecryptPKCS1v15SessionKey
+      - rsa.DecryptPKCS1v15SessionKey
+    crypto/rsa.EncryptOAEP:
+      implies: rsaes-oaep
+      operation: encrypt
+      params:
+      - index: 0
+        kind: hash_instance
+        meaning: hash
+      - index: 0
+        kind: hash_instance
+        meaning: mgf_hash
+      - index: 3
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - crypto/rsa.EncryptOAEP
+      - rsa.EncryptOAEP
+    crypto/rsa.EncryptPKCS1v15:
+      implies: rsa
+      operation: encrypt
+      params:
+      - index: 2
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - crypto/rsa.EncryptPKCS1v15
+      - rsa.EncryptPKCS1v15
+    crypto/rsa.GenerateKey:
+      implies: rsa
+      operation: key_generation
+      params:
+      - index: 1
+        meaning: key_size
+      returns:
+        type: crypto/rsa.PrivateKey
+      symbols:
+      - crypto/rsa.GenerateKey
+      - rsa.GenerateKey
+    crypto/rsa.GenerateMultiPrimeKey:
+      implies: rsa
+      operation: key_generation
+      params:
+      - index: 2
+        meaning: key_size
+      symbols:
+      - crypto/rsa.GenerateMultiPrimeKey
+      - rsa.GenerateMultiPrimeKey
+    crypto/rsa.SignPKCS1v15:
+      implies: rsassa-pkcs1-v1-5?padding=pkcs1v15
+      operation: sign
+      params:
+      - index: 0
+        optional: true
+        meaning: rng
+      - index: 1
+        optional: true
+        meaning: private_key
+      - enum_map:
+          crypto.MD5: md5
+          crypto.SHA1: sha-1
+          crypto.SHA256: sha-256
+          crypto.SHA384: sha-384
+          crypto.SHA512: sha-512
+        index: 2
+        kind: hash_constructor
+        optional: true
+        meaning: hash
+      lifecycle: one_shot
+      symbols:
+      - crypto/rsa.SignPKCS1v15
+      - rsa.SignPKCS1v15
+    crypto/rsa.SignPSS:
+      implies: rsassa-pss
+      operation: sign
+      symbols:
+      - crypto/rsa.SignPSS
+      - rsa.SignPSS
+    crypto/rsa.VerifyPKCS1v15:
+      implies: rsassa-pkcs1-v1-5?padding=pkcs1v15
+      operation: verify
+      params:
+      - index: 0
+        optional: true
+        meaning: public_key
+      - enum_map:
+          crypto.MD5: md5
+          crypto.SHA1: sha-1
+          crypto.SHA256: sha-256
+          crypto.SHA384: sha-384
+          crypto.SHA512: sha-512
+        index: 1
+        kind: hash_constructor
+        optional: true
+        meaning: hash
+      lifecycle: one_shot
+      symbols:
+      - crypto/rsa.VerifyPKCS1v15
+      - rsa.VerifyPKCS1v15
+    crypto/rsa.VerifyPSS:
+      implies: rsassa-pss
+      operation: verify
+      symbols:
+      - crypto/rsa.VerifyPSS
+      - rsa.VerifyPSS
+    crypto/sha1.New:
+      implies: sha-1
+      operation: hash
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: factory
+      symbols:
+      - crypto/sha1.New
+    crypto/sha1.Sum:
+      implies: sha-1
+      operation: hash
+      params:
+      - index: 0
+        meaning: data_in
+      lifecycle: one_shot
+      symbols:
+      - crypto/sha1.Sum
+    crypto/sha256.New:
+      implies: sha-256
+      operation: hash
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+        io.Copy:
+          argument: 0
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: factory
+      symbols:
+      - crypto/sha256.New
+    crypto/sha256.New224:
+      implies: sha-224
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: factory
+      symbols:
+      - crypto/sha256.New224
+      - sha256.New224
+    crypto/sha256.Sum224:
+      implies: sha-224
+      operation: hash
+      lifecycle: one_shot
+      symbols:
+      - crypto/sha256.Sum224
+      - sha256.Sum224
+    crypto/sha256.Sum256:
+      implies: sha-256
+      operation: hash
+      params:
+      - index: 0
+        meaning: data_in
+      lifecycle: one_shot
+      symbols:
+      - crypto/sha256.Sum256
+    crypto/sha3.New224:
+      implies: sha3-224
+      operation: hash
+      symbols:
+      - crypto/sha3.New224
+      - crypto/sha3.Sum224
+      - sha3.New224
+      - sha3.Sum224
+    crypto/sha3.New256:
+      implies: sha3-256
+      operation: hash
+      symbols:
+      - crypto/sha3.New256
+      - crypto/sha3.Sum256
+      - sha3.New256
+      - sha3.Sum256
+    crypto/sha3.New384:
+      implies: sha3-384
+      operation: hash
+      symbols:
+      - crypto/sha3.New384
+      - crypto/sha3.Sum384
+      - sha3.New384
+      - sha3.Sum384
+    crypto/sha3.New512:
+      implies: sha3-512
+      operation: hash
+      symbols:
+      - crypto/sha3.New512
+      - crypto/sha3.Sum512
+      - sha3.New512
+      - sha3.Sum512
+    crypto/sha512.New:
+      implies: sha-512
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: factory
+      symbols:
+      - crypto/sha512.New
+      - sha512.New
+    crypto/sha512.New384:
+      implies: sha-384
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: factory
+      symbols:
+      - crypto/sha512.New384
+      - sha512.New384
+    crypto/sha512.New512_224:
+      implies: sha-512-224
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: factory
+      symbols:
+      - crypto/sha512.New512_224
+      - sha512.New512_224
+    crypto/sha512.New512_256:
+      implies: sha-512-256
+      return_consumers:
+        hash.Hash.Sum:
+          operation: hash
+        hash.Hash.Write:
+          operation: hash
+          lifecycle: update
+      returns:
+        type: hash.Hash
+      lifecycle: factory
+      symbols:
+      - crypto/sha512.New512_256
+      - sha512.New512_256
+    crypto/sha512.Sum384:
+      implies: sha-384
+      operation: hash
+      lifecycle: one_shot
+      symbols:
+      - crypto/sha512.Sum384
+      - sha512.Sum384
+    crypto/sha512.Sum512:
+      implies: sha-512
+      operation: hash
+      lifecycle: one_shot
+      symbols:
+      - crypto/sha512.Sum512
+      - sha512.Sum512
+    crypto/sha512.Sum512_224:
+      implies: sha-512-224
+      operation: hash
+      lifecycle: one_shot
+      symbols:
+      - crypto/sha512.Sum512_224
+      - sha512.Sum512_224
+    crypto/sha512.Sum512_256:
+      implies: sha-512-256
+      operation: hash
+      lifecycle: one_shot
+      symbols:
+      - crypto/sha512.Sum512_256
+      - sha512.Sum512_256
+    crypto/subtle.ConstantTimeCompare:
+      params:
+      - index: 0
+        meaning: data_in
+      - index: 1
+        meaning: data_in
+      lifecycle: unknown
+      symbols:
+      - crypto/subtle.ConstantTimeCompare
+      - subtle.ConstantTimeCompare
+    crypto/tls.Client:
+      config_consumer: true
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 1
+        keyword: config
+        meaning: protocol_config
+      symbols:
+      - crypto/tls.Client
+      - tls.Client
+    crypto/tls.ConnectionState.ExportKeyingMaterial:
+      implies: tls-prf
+      operation: key_derivation
+      symbols:
+      - crypto/tls.ConnectionState.ExportKeyingMaterial
+      - tls.ConnectionState.ExportKeyingMaterial
+      - ConnectionState.ExportKeyingMaterial
+    crypto/tls.Dial:
+      config_consumer: true
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 0
+        keyword: network
+        meaning: network
+      - index: 1
+        keyword: addr
+        meaning: address
+      - index: 2
+        keyword: config
+        meaning: protocol_config
+      symbols:
+      - crypto/tls.Dial
+      - tls.Dial
+    crypto/tls.DialWithDialer:
+      config_consumer: true
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 1
+        keyword: network
+        meaning: network
+      - index: 2
+        keyword: addr
+        meaning: address
+      - index: 3
+        keyword: config
+        meaning: protocol_config
+      symbols:
+      - crypto/tls.DialWithDialer
+      - tls.DialWithDialer
+    crypto/tls.Listen:
+      config_consumer: true
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 0
+        keyword: network
+        meaning: network
+      - index: 1
+        keyword: laddr
+        meaning: address
+      - index: 2
+        keyword: config
+        meaning: protocol_config
+      symbols:
+      - crypto/tls.Listen
+      - tls.Listen
+    crypto/tls.LoadX509KeyPair:
+      operation: key_load
+      returns:
+        type: crypto/tls.Certificate
+      lifecycle: key_load
+      symbols:
+      - crypto/tls.LoadX509KeyPair
+      - tls.LoadX509KeyPair
+    crypto/tls.NewListener:
+      config_consumer: true
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 1
+        keyword: config
+        meaning: protocol_config
+      symbols:
+      - crypto/tls.NewListener
+      - tls.NewListener
+    crypto/tls.Server:
+      config_consumer: true
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 1
+        keyword: config
+        meaning: protocol_config
+      symbols:
+      - crypto/tls.Server
+      - tls.Server
+    crypto/tls.X509KeyPair:
+      operation: key_load
+      params:
+      - index: 1
+        meaning: private_key
+      returns:
+        type: crypto/tls.Certificate
+      lifecycle: key_load
+      symbols:
+      - crypto/tls.X509KeyPair
+      - tls.X509KeyPair
+    crypto/x509.Certificate.CheckCRLSignature:
+      operation: verify
+      lifecycle: one_shot
+      symbols:
+      - crypto/x509.Certificate.CheckCRLSignature
+      - x509.Certificate.CheckCRLSignature
+    crypto/x509.CreateCertificate:
+      operation: sign
+      params:
+      - index: 4
+        meaning: private_key
+      symbols:
+      - crypto/x509.CreateCertificate
+      - x509.CreateCertificate
+    crypto/x509.CreateCertificateRequest:
+      operation: sign
+      params:
+      - index: 2
+        meaning: private_key
+      symbols:
+      - crypto/x509.CreateCertificateRequest
+      - x509.CreateCertificateRequest
+    crypto/x509.CreateRevocationList:
+      operation: sign
+      params:
+      - index: 3
+        meaning: private_key
+      symbols:
+      - crypto/x509.CreateRevocationList
+      - x509.CreateRevocationList
+    crypto/x509.ParseECPrivateKey:
+      implies: ec
+      operation: key_load
+      symbols:
+      - crypto/x509.ParseECPrivateKey
+      - x509.ParseECPrivateKey
+    crypto/x509.ParseCertificates:
+      operation: key_load
+      lifecycle: key_load
+      symbols:
+      - crypto/x509.ParseCertificates
+      - crypto/x509.ParseCertificateRequest
+      - crypto/x509.ParsePKIXPublicKey
+      - x509.ParseCertificates
+      - x509.ParseCertificateRequest
+      - x509.ParsePKIXPublicKey
+    crypto/x509.ParseCertificate:
+      operation: key_load
+      returns:
+        type: crypto/x509.Certificate
+      lifecycle: key_load
+      symbols:
+      - crypto/x509.ParseCertificate
+      - x509.ParseCertificate
+    crypto/x509.ParsePKCS8PrivateKey:
+      operation: key_load
+      params:
+      - index: 0
+        meaning: private_key
+      lifecycle: key_load
+      symbols:
+      - crypto/x509.ParsePKCS8PrivateKey
+      - x509.ParsePKCS8PrivateKey
+    crypto/x509.ParsePKCS1PrivateKey:
+      implies: rsa
+      operation: key_load
+      symbols:
+      - crypto/x509.ParsePKCS1PrivateKey
+      - x509.ParsePKCS1PrivateKey
+      - crypto/x509.ParsePKCS1PublicKey
+      - x509.ParsePKCS1PublicKey
+    io.MultiWriter:
+      return_consumers:
+        io.MultiWriter.Write:
+          operation: unknown
+          lifecycle: update
+      returns:
+        type: io.MultiWriter
+      lifecycle: unknown
+      symbols:
+      - io.MultiWriter
+    math/rand/v2.New:
+      params:
+      - index: 0
+        keyword: src
+        meaning: algorithm_params
+      returns:
+        type: math/rand/v2.Rand
+      lifecycle: factory
+      symbols:
+      - math/rand/v2.New
+    math/rand/v2.NewChaCha8:
+      implies: chacha20
+      params:
+      - index: 0
+        keyword: seed
+        meaning: seed
+      returns:
+        type: math/rand/v2.ChaCha8
+      lifecycle: factory
+      symbols:
+      - math/rand/v2.NewChaCha8
+    math/rand/v2.NewPCG:
+      implies: lcg
+      returns:
+        type: math/rand/v2.PCG
+      lifecycle: factory
+      symbols:
+      - math/rand/v2.NewPCG
+    net/http.ListenAndServeTLS:
+      implies: tls
+      operation: protocol_config
+      symbols:
+      - net/http.ListenAndServeTLS
+      - http.ListenAndServeTLS
+      - net/http.Server.ListenAndServeTLS
+      - http.Server.ListenAndServeTLS
+      - net/http.ServeTLS
+      - http.ServeTLS
+      - net/http.Server.ServeTLS
+      - http.Server.ServeTLS
+    net/http/httptest.NewTLSServer:
+      implies: tls
+      operation: protocol_config
+      lifecycle: one_shot
+      symbols:
+      - net/http/httptest.NewTLSServer
+      - httptest.NewTLSServer
+  tests:
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: aes
+    expected_operation: unknown
+    source_sha256: sha256:31beefeef728acaaf87efea669cf2dcc1b7b9094d6eab628e8a965ad0413c7b3
+    path: modules/secret/secret.go
+    repo: https://github.com/go-gitea/gitea
+    span: L21-L21
+    symbol: crypto/aes.NewCipher
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: sha-256
+    expected_operation: hash
+    source_sha256: sha256:31beefeef728acaaf87efea669cf2dcc1b7b9094d6eab628e8a965ad0413c7b3
+    path: modules/secret/secret.go
+    repo: https://github.com/go-gitea/gitea
+    span: L59-L59
+    symbol: crypto/sha256.Sum256
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: hmac
+    expected_operation: unknown
+    source_sha256: sha256:39850d755d00753fa41523290c698b794499a0573f363ea14449ff9f28c14c26
+    path: services/webhook/deliver.go
+    repo: https://github.com/go-gitea/gitea
+    span: L101-L101
+    symbol: crypto/hmac.New
+  - commit: 16618f454ca6f78f37dfd85a90573d8ffd43c1c8
+    expected_algorithm: sha-1
+    expected_operation: hash
+    source_sha256: sha256:ca23d372ca1f0661fb56b5575ea00d2809da785e365a80f3b85d5bb716c458b7
+    path: caddytest/integration/reverseproxy_test.go
+    repo: https://github.com/caddyserver/caddy
+    span: L1288-L1288
+    symbol: crypto/sha1.Sum
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: md5
+    expected_operation: hash
+    source_sha256: sha256:f17c29aa479a3f2ca01ba5d6ef33a2fc209c1725fac4d37d0c7002b702d4dcd5
+    path: physical/gcs/gcs.go
+    repo: https://github.com/hashicorp/vault
+    span: L194-L194
+    symbol: crypto/md5.Sum
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: sha-1
+    expected_operation: hash
+    source_sha256: sha256:dd888165786c9d998de02cf265831f0f1d066887c0988402e1c174d58247f52a
+    path: services/webhook/matrix.go
+    repo: https://github.com/go-gitea/gitea
+    span: L288-L288
+    symbol: crypto/sha1.New
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: sha-256
+    expected_operation: hash
+    source_sha256: sha256:8d839c8236071d5462cc9fe964bcd8b48e902020468022f4d2e37fbc40528b80
+    path: modules/util/keypair_test.go
+    repo: https://github.com/go-gitea/gitea
+    span: L47-L47
+    symbol: crypto/sha256.New
+  - commit: 16618f454ca6f78f37dfd85a90573d8ffd43c1c8
+    expected_algorithm: md5
+    expected_operation: hash
+    source_sha256: sha256:bd3abdae82cfa6b5a669f71a79b76f385a8c37b6d8e8ce88e59bb7edc884960b
+    path: modules/caddyhttp/reverseproxy/fastcgi/client_test.go
+    repo: https://github.com/caddyserver/caddy
+    span: L70-L70
+    symbol: crypto/md5.New
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: sha-256
+    expected_operation: hash
+    source_sha256: sha256:31beefeef728acaaf87efea669cf2dcc1b7b9094d6eab628e8a965ad0413c7b3
+    path: modules/secret/secret.go
+    repo: https://github.com/go-gitea/gitea
+    span: L70-L70
+    symbol: crypto/sha256.Sum256
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: csprng
+    expected_operation: unknown
+    source_sha256: sha256:31beefeef728acaaf87efea669cf2dcc1b7b9094d6eab628e8a965ad0413c7b3
+    path: modules/secret/secret.go
+    repo: https://github.com/go-gitea/gitea
+    span: L28-L28
+    symbol: crypto/rand.Reader
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: aes
+    expected_operation: unknown
+    source_sha256: sha256:31beefeef728acaaf87efea669cf2dcc1b7b9094d6eab628e8a965ad0413c7b3
+    path: modules/secret/secret.go
+    repo: https://github.com/go-gitea/gitea
+    span: L39-L39
+    symbol: crypto/aes.NewCipher
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: aes
+    expected_operation: encrypt
+    source_sha256: sha256:31beefeef728acaaf87efea669cf2dcc1b7b9094d6eab628e8a965ad0413c7b3
+    path: modules/secret/secret.go
+    repo: https://github.com/go-gitea/gitea
+    span: L31-L31
+    symbol: crypto/cipher.NewCFBEncrypter
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: aes
+    expected_operation: decrypt
+    source_sha256: sha256:31beefeef728acaaf87efea669cf2dcc1b7b9094d6eab628e8a965ad0413c7b3
+    path: modules/secret/secret.go
+    repo: https://github.com/go-gitea/gitea
+    span: L48-L48
+    symbol: crypto/cipher.NewCFBDecrypter
+  - commit: 0f09c3a9b4626d9fe9979cf4d0521d6ae32ab646
+    expected_operation: unknown
+    source_sha256: sha256:be38ef38614d2b9488d0e73ff2f8b432fc61cc90f4b7e071d0bbf78d898464c1
+    path: auth.go
+    repo: https://github.com/gin-gonic/gin
+    span: L37-L37
+    symbol: crypto/subtle.ConstantTimeCompare
+  - commit: 16618f454ca6f78f37dfd85a90573d8ffd43c1c8
+    expected_operation: unknown
+    source_sha256: sha256:b060f18a45fc25796d4ba8c18f2b85d9ef49332cad68c811bf2081b274842c95
+    path: listeners.go
+    repo: https://github.com/caddyserver/caddy
+    span: L489-L492
+    symbol: crypto/tls.Config
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: rsa
+    expected_operation: key_generation
+    source_sha256: sha256:628f88f7f1271087b3f11fd107fe4c26a6c904659bae0fede8326f7bc955bb6f
+    path: cmd/cert.go
+    repo: https://github.com/go-gitea/gitea
+    span: L111-L111
+    symbol: crypto/rsa.GenerateKey
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: ec
+    expected_operation: key_generation
+    source_sha256: sha256:628f88f7f1271087b3f11fd107fe4c26a6c904659bae0fede8326f7bc955bb6f
+    path: cmd/cert.go
+    repo: https://github.com/go-gitea/gitea
+    span: L113-L113
+    symbol: crypto/ecdsa.GenerateKey
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: csprng
+    expected_operation: random
+    source_sha256: sha256:0de1b87afe3a252fb8a8881e45ed45d8e0d5eb2acd08205261a75208c7ecaf53
+    path: modules/generate/generate.go
+    repo: https://github.com/go-gitea/gitea
+    span: L67-L67
+    symbol: crypto/rand.Read
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: ec
+    expected_operation: key_generation
+    source_sha256: sha256:0de1b87afe3a252fb8a8881e45ed45d8e0d5eb2acd08205261a75208c7ecaf53
+    path: modules/generate/generate.go
+    repo: https://github.com/go-gitea/gitea
+    span: L128-L128
+    symbol: crypto/ecdsa.GenerateKey
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: hmac
+    expected_operation: unknown
+    source_sha256: sha256:39850d755d00753fa41523290c698b794499a0573f363ea14449ff9f28c14c26
+    path: services/webhook/deliver.go
+    repo: https://github.com/go-gitea/gitea
+    span: L100-L100
+    symbol: crypto/hmac.New
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: hmac
+    expected_operation: mac
+    source_sha256: sha256:39850d755d00753fa41523290c698b794499a0573f363ea14449ff9f28c14c26
+    path: services/webhook/deliver.go
+    repo: https://github.com/go-gitea/gitea
+    span: L107-L107
+    symbol: hash.Hash.Sum
+  - commit: 7ad6530c37d9ee23993421420cbcca659ecc9d45
+    expected_algorithm: sha-512
+    expected_operation: unknown
+    source_sha256: sha256:850879818fe872a88368d69fb5e2fbadac3398627795f01330e36048be1e78a8
+    path: pkg/signature/kms/cliplugin/signer_program_test.go
+    repo: https://github.com/sigstore/sigstore
+    span: L226-L226
+    symbol: crypto.SHA512.New
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_algorithm: ed25519
+    expected_operation: sign
+    source_sha256: sha256:951e30e4378528298b158ffd4af213af48381536e3949ce2dc7b79d2d66b5652
+    path: src/crypto/ed25519/ed25519_test.go
+    repo: https://github.com/golang/go
+    span: L126-L126
+    symbol: crypto/ed25519.PrivateKey.Sign
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:2855d98afa90812fd3b10288e41b96a3437883b47b04a9e49105090962eaf93e
+    path: src/math/rand/v2/chacha8_test.go
+    repo: https://github.com/golang/go
+    span: L38-L38
+    symbol: math/rand/v2.ChaCha8.Read
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:2855d98afa90812fd3b10288e41b96a3437883b47b04a9e49105090962eaf93e
+    path: src/math/rand/v2/chacha8_test.go
+    repo: https://github.com/golang/go
+    span: L20-L20
+    symbol: math/rand/v2.ChaCha8.Uint64
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_algorithm: lcg
+    expected_operation: random
+    source_sha256: sha256:5df0d332d8ae9fcc3a53e2b634f1db823e9bcda62947a5fe458f8aa46d5dbe06
+    path: src/math/rand/v2/pcg_test.go
+    repo: https://github.com/golang/go
+    span: L82-L82
+    symbol: math/rand/v2.PCG.Uint64
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_algorithm: hmac
+    expected_operation: mac_verify
+    source_sha256: sha256:c0e739a31c0709d6b1df5044424f6091e5e2f45071a39531bfa937b45a710757
+    path: age.go
+    repo: https://github.com/FiloSottile/age
+    span: L371-L371
+    symbol: crypto/hmac.Equal
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: rsaes-oaep
+    expected_operation: encrypt
+    source_sha256: sha256:c0e424b183251aa46bba41e744c9a0dff412a73ca8bd40b8de1a2c9ed1fcefee
+    path: sdk/helper/keysutil/policy.go
+    repo: https://github.com/hashicorp/vault
+    span: L2141-L2141
+    symbol: crypto/rsa.EncryptOAEP
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: rsaes-oaep
+    expected_operation: decrypt
+    source_sha256: sha256:c0e424b183251aa46bba41e744c9a0dff412a73ca8bd40b8de1a2c9ed1fcefee
+    path: sdk/helper/keysutil/policy.go
+    repo: https://github.com/hashicorp/vault
+    span: L1045-L1045
+    symbol: crypto/rsa.DecryptOAEP
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_operation: encrypt
+    source_sha256: sha256:bd2937750b8eac620d8f656c094f7686e4c09fa352dd2e87eaeedf98dde433da
+    path: modules/util/legacy.go
+    repo: https://github.com/go-gitea/gitea
+    span: L61-L61
+    symbol: crypto/cipher.AEAD.Seal
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_operation: decrypt
+    source_sha256: sha256:bd2937750b8eac620d8f656c094f7686e4c09fa352dd2e87eaeedf98dde433da
+    path: modules/util/legacy.go
+    repo: https://github.com/go-gitea/gitea
+    span: L85-L85
+    symbol: crypto/cipher.AEAD.Open
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_operation: verify
+    source_sha256: sha256:36c8efe90fac34e23c9af1df561308b8da0ea5149de8e2cd6c0a0933bf7761f0
+    path: builtin/logical/pki/acme_challenges.go
+    repo: https://github.com/hashicorp/vault
+    span: L312-L312
+    symbol: crypto/x509.Certificate.CheckSignature
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_operation: verify
+    source_sha256: sha256:7d1af4fa78772920b5139459a082c174f33c56b4b49851a8b080ee9e812f0680
+    path: builtin/logical/pki/backend_test.go
+    repo: https://github.com/hashicorp/vault
+    span: L1813-L1813
+    symbol: crypto/x509.Certificate.CheckSignatureFrom
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_operation: key_load
+    source_sha256: sha256:52aea95a0e979252d4ef9b0c7d55dfe60c9e0a9477bd83cfd43351c8abe3193f
+    path: api/plugin_helpers.go
+    repo: https://github.com/hashicorp/vault
+    span: L197-L197
+    symbol: crypto/x509.CertPool.AddCert
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: tls
+    expected_operation: protocol_config
+    source_sha256: sha256:44397bab5d19e69020d87c3bd58128cd3ac7ed6155f2cbdbd24961e4dda103e4
+    path: command/server/listener_test.go
+    repo: https://github.com/hashicorp/vault
+    span: L30-L30
+    symbol: crypto/tls.Conn.Handshake
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_operation: random
+    source_sha256: sha256:14ba64ddc365b62010b077b7d66172d579f900bba8edd728e8903d658a421bf7
+    path: sdk/helper/certutil/helpers.go
+    repo: https://github.com/hashicorp/vault
+    span: L429-L429
+    symbol: crypto/rand.Int
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: ed25519
+    expected_operation: key_generation
+    source_sha256: sha256:0de1b87afe3a252fb8a8881e45ed45d8e0d5eb2acd08205261a75208c7ecaf53
+    path: modules/generate/generate.go
+    repo: https://github.com/go-gitea/gitea
+    span: L118-L118
+    symbol: crypto/ed25519.GenerateKey
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_operation: unknown
+    source_sha256: sha256:39850d755d00753fa41523290c698b794499a0573f363ea14449ff9f28c14c26
+    path: services/webhook/deliver.go
+    repo: https://github.com/go-gitea/gitea
+    span: L102-L102
+    symbol: io.MultiWriter
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_algorithm: x25519
+    expected_operation: key_agreement
+    source_sha256: sha256:81a72988f64b700125a63ea900ef1fcff917db3d22890733ced33100cf03d8fc
+    path: plugin/encode.go
+    repo: https://github.com/FiloSottile/age
+    span: L89-L89
+    symbol: crypto/ecdh.X25519
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_algorithm: ecdh
+    expected_operation: key_agreement
+    source_sha256: sha256:bf02e73642324524fc08c86e604b5cb885fb1b895c7f4e79384c7c7b6039e346
+    path: tag/tag.go
+    repo: https://github.com/FiloSottile/age
+    span: L78-L78
+    symbol: crypto/ecdh.P256
+  - commit: 16618f454ca6f78f37dfd85a90573d8ffd43c1c8
+    expected_operation: key_load
+    source_sha256: sha256:39399eccb023698a165e3943ca5d7ba84f3471faf044e6f02925d57cf1e58ce8
+    path: admin.go
+    repo: https://github.com/caddyserver/caddy
+    span: L1459-L1459
+    symbol: crypto/x509.ParseCertificate
+  - commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    expected_operation: unknown
+    source_sha256: sha256:553fd87981b48f08bf2d6fdf26b3c8f51dd662b19d95b8dc93c582df8882197e
+    path: ca/client.go
+    repo: https://github.com/smallstep/certificates
+    span: L801-L801
+    symbol: net/http.Client.Do
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_operation: key_load
+    source_sha256: sha256:655f924bd4b4b529930619166468aa0cb5e4abd93e01e40e6a4effce95795757
+    path: api/client.go
+    repo: https://github.com/hashicorp/vault
+    span: L315-L315
+    symbol: crypto/tls.LoadX509KeyPair
+  - commit: 0f09c3a9b4626d9fe9979cf4d0521d6ae32ab646
+    expected_operation: unknown
+    source_sha256: sha256:fd7aab0f86df698b1d5a57418252a7761de39d9c55db5257803253ce942c0276
+    path: gin_test.go
+    repo: https://github.com/gin-gonic/gin
+    span: L114-L114
+    symbol: net/http.Client.Get
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_operation: sign
+    source_sha256: sha256:628f88f7f1271087b3f11fd107fe4c26a6c904659bae0fede8326f7bc955bb6f
+    path: cmd/cert.go
+    repo: https://github.com/go-gitea/gitea
+    span: L173-L173
+    symbol: crypto/x509.CreateCertificate
+  - commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    expected_operation: unknown
+    source_sha256: sha256:201511fc826a157290079a2134f85eb150bd1fb780dbf36d2bbaedac273ae63c
+    path: ca/bootstrap_test.go
+    repo: https://github.com/smallstep/certificates
+    span: L441-L441
+    symbol: net/http.Client.Post
+  - commit: 0f09c3a9b4626d9fe9979cf4d0521d6ae32ab646
+    expected_algorithm: tls
+    expected_operation: protocol_config
+    source_sha256: sha256:fd7aab0f86df698b1d5a57418252a7761de39d9c55db5257803253ce942c0276
+    path: gin_test.go
+    repo: https://github.com/gin-gonic/gin
+    span: L57-L57
+    symbol: net/http/httptest.NewTLSServer
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_operation: certificate_validation
+    source_sha256: sha256:44255cd5ba7b6c9f58e5d33c1c0576bcec13aa71ce6550b7af298a01207cecc2
+    path: helper/pkcs7/verify.go
+    repo: https://github.com/hashicorp/vault
+    span: L304-L304
+    symbol: crypto/x509.Certificate.Verify
+  - commit: e67926cc38c87f38a7c11a2d77d6d46b72163b3b
+    expected_operation: sign
+    source_sha256: sha256:a80e32e4edd4f911b0a8285c58a82b99117a1b9a436e890c6206a58cac2e86c0
+    path: csr/csr.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L442-L442
+    symbol: crypto/x509.CreateCertificateRequest
+  - commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    expected_operation: key_load
+    source_sha256: sha256:bb3e81386e449b790aa4cde89a7427fd0b84519071699a842dfb52f76488b773
+    path: api/api.go
+    repo: https://github.com/smallstep/certificates
+    span: L193-L193
+    symbol: crypto/x509.ParseCertificateRequest
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_operation: random
+    source_sha256: sha256:628f88f7f1271087b3f11fd107fe4c26a6c904659bae0fede8326f7bc955bb6f
+    path: cmd/cert.go
+    repo: https://github.com/go-gitea/gitea
+    span: L140-L140
+    symbol: crypto/rand.Int
+  - commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    expected_operation: key_load
+    source_sha256: sha256:9a66e92e8a99a39951e48cabb6df5e3daa015fc4da143bbfe0b3507a7af2b426
+    path: ca/tls.go
+    repo: https://github.com/smallstep/certificates
+    span: L279-L279
+    symbol: crypto/tls.X509KeyPair
+  - commit: e67926cc38c87f38a7c11a2d77d6d46b72163b3b
+    expected_operation: key_load
+    source_sha256: sha256:9488856f937421b7ee9d0234f0982414e383f2b5debe627818f1dce3ae78e8b5
+    path: helpers/helpers.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L292-L292
+    symbol: crypto/x509.ParseCertificates
+  - commit: e67926cc38c87f38a7c11a2d77d6d46b72163b3b
+    expected_algorithm: ml-dsa
+    expected_operation: key_generation
+    source_sha256: sha256:a80e32e4edd4f911b0a8285c58a82b99117a1b9a436e890c6206a58cac2e86c0
+    path: csr/csr.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L105-L105
+    symbol: crypto/mldsa.GenerateKey
+  - commit: e67926cc38c87f38a7c11a2d77d6d46b72163b3b
+    expected_algorithm: ml-dsa
+    expected_operation: unknown
+    source_sha256: sha256:a80e32e4edd4f911b0a8285c58a82b99117a1b9a436e890c6206a58cac2e86c0
+    path: csr/csr.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L105-L105
+    symbol: crypto/mldsa.MLDSA44
+  - commit: e67926cc38c87f38a7c11a2d77d6d46b72163b3b
+    expected_algorithm: ml-dsa
+    expected_operation: unknown
+    source_sha256: sha256:a80e32e4edd4f911b0a8285c58a82b99117a1b9a436e890c6206a58cac2e86c0
+    path: csr/csr.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L107-L107
+    symbol: crypto/mldsa.MLDSA65
+  - commit: e67926cc38c87f38a7c11a2d77d6d46b72163b3b
+    expected_algorithm: ml-dsa
+    expected_operation: unknown
+    source_sha256: sha256:a80e32e4edd4f911b0a8285c58a82b99117a1b9a436e890c6206a58cac2e86c0
+    path: csr/csr.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L109-L109
+    symbol: crypto/mldsa.MLDSA87
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_operation: key_load
+    source_sha256: sha256:902fca84ea8ace177475ed6108c4638658fa7b871bd9ea5103c204512f1fe9c0
+    path: services/oauth2_provider/jwtsigningkey.go
+    repo: https://github.com/go-gitea/gitea
+    span: L412-L412
+    symbol: crypto/x509.ParsePKCS8PrivateKey
+  - commit: 0f09c3a9b4626d9fe9979cf4d0521d6ae32ab646
+    expected_algorithm: tls
+    expected_operation: protocol_config
+    source_sha256: sha256:cf06a70af410c92214369dd0a87d8c82903af661d369b8840242c439838f40c8
+    path: gin.go
+    repo: https://github.com/gin-gonic/gin
+    span: L602-L602
+    symbol: net/http.Server.ListenAndServeTLS
+  - commit: e67926cc38c87f38a7c11a2d77d6d46b72163b3b
+    expected_algorithm: tls
+    expected_operation: protocol_config
+    source_sha256: sha256:607ca18a1bf17bc6f76177f117ec8544fef3b1f23f16cb0ab661cfaa5cc02937
+    path: cmd/multirootca/ca.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L110-L110
+    symbol: net/http.ListenAndServeTLS
+  - commit: e67926cc38c87f38a7c11a2d77d6d46b72163b3b
+    expected_algorithm: ed25519
+    expected_operation: key_generation
+    source_sha256: sha256:a80e32e4edd4f911b0a8285c58a82b99117a1b9a436e890c6206a58cac2e86c0
+    path: csr/csr.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L103-L103
+    symbol: crypto/ed25519.NewKeyFromSeed
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: rsa
+    expected_operation: key_load
+    source_sha256: sha256:8d839c8236071d5462cc9fe964bcd8b48e902020468022f4d2e37fbc40528b80
+    path: modules/util/keypair_test.go
+    repo: https://github.com/go-gitea/gitea
+    span: L34-L34
+    symbol: crypto/x509.ParsePKCS1PrivateKey
+  - commit: 0743bfcff5f81ec49ffcea2f61b98938f6ba70ec
+    expected_algorithm: ec
+    expected_operation: key_load
+    source_sha256: sha256:e21141492adcf624b5b2e5be7163f58f3a6b321627379739129dd8593b60d731
+    path: pkg/cosign/keys.go
+    repo: https://github.com/sigstore/cosign
+    span: L161-L161
+    symbol: crypto/x509.ParseECPrivateKey
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_operation: unknown
+    source_sha256: sha256:bd2937750b8eac620d8f656c094f7686e4c09fa352dd2e87eaeedf98dde433da
+    path: modules/util/legacy.go
+    repo: https://github.com/go-gitea/gitea
+    span: L51-L51
+    symbol: crypto/cipher.NewGCM
+  - commit: e67926cc38c87f38a7c11a2d77d6d46b72163b3b
+    expected_algorithm: sha-1
+    expected_operation: unknown
+    source_sha256: sha256:a4ab94f6de53fd077dcc9741fb2e7a640fbab169081a94381469b2f76bee2599
+    path: scan/crypto/rsa/pss_test.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L131-L131
+    symbol: crypto.SHA1.New
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: sha-256
+    expected_operation: unknown
+    source_sha256: sha256:0aed5134fc6e67e02fd40eca62a70547dee4d9317dffb3eff0e35052b5c39661
+    path: ssh/kex.go
+    repo: https://github.com/golang/crypto
+    span: L512-L512
+    symbol: crypto.SHA256.New
+  - commit: e67926cc38c87f38a7c11a2d77d6d46b72163b3b
+    expected_algorithm: md5
+    expected_operation: unknown
+    source_sha256: sha256:a4ab94f6de53fd077dcc9741fb2e7a640fbab169081a94381469b2f76bee2599
+    path: scan/crypto/rsa/pss_test.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L215-L215
+    symbol: crypto.MD5.New
+  - commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    expected_operation: random
+    source_sha256: sha256:2ad06e2e0b23386476ea677cd831dc4bd493a6b1f092de97c68ed65cc6a379ad
+    path: scan/crypto/rsa/rsa.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L237-L237
+    symbol: crypto/rand.Prime
+  - commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    expected_algorithm: rc4
+    expected_operation: encrypt
+    source_sha256: sha256:895dc27b2912d3caf7352043ff716e53453d0b588fca5c4bfe3726817615999b
+    path: scan/crypto/tls/cipher_suites.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L98-L98
+    symbol: crypto/rc4.NewCipher
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: 3des
+    expected_operation: unknown
+    source_sha256: sha256:4f078f0cf198c35f5b58d41a18d5442b4119372beaf54a5a85a7a18ebdd9f422
+    path: helper/pkcs7/decrypt.go
+    repo: https://github.com/hashicorp/vault
+    span: L94-L94
+    symbol: crypto/des.NewTripleDESCipher
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_operation: decrypt
+    source_sha256: sha256:4f078f0cf198c35f5b58d41a18d5442b4119372beaf54a5a85a7a18ebdd9f422
+    path: helper/pkcs7/decrypt.go
+    repo: https://github.com/hashicorp/vault
+    span: L138-L138
+    symbol: crypto/cipher.NewCBCDecrypter
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_operation: encrypt
+    source_sha256: sha256:efcff001eef891d207a42abc6bf6aba256a96c03b01344c7d6b1f3f56d06ed35
+    path: helper/pkcs7/encrypt.go
+    repo: https://github.com/hashicorp/vault
+    span: L173-L173
+    symbol: crypto/cipher.NewCBCEncrypter
+  - commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    expected_algorithm: sha-512
+    expected_operation: hash
+    source_sha256: sha256:06a0df96191f5c090ce467fbda5d28327961c33b2f3d6e8e5ae480b74ba01b3d
+    path: scan/crypto/tls/common.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L380-L380
+    symbol: crypto/sha512.Sum512
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: ecdsa
+    expected_operation: verify
+    source_sha256: sha256:c0e424b183251aa46bba41e744c9a0dff412a73ca8bd40b8de1a2c9ed1fcefee
+    path: sdk/helper/keysutil/policy.go
+    repo: https://github.com/hashicorp/vault
+    span: L1433-L1433
+    symbol: crypto/ecdsa.Verify
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: rsa
+    expected_operation: encrypt
+    source_sha256: sha256:efcff001eef891d207a42abc6bf6aba256a96c03b01344c7d6b1f3f56d06ed35
+    path: helper/pkcs7/encrypt.go
+    repo: https://github.com/hashicorp/vault
+    span: L384-L384
+    symbol: crypto/rsa.EncryptPKCS1v15
+  - commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    expected_operation: encrypt
+    source_sha256: sha256:afb96bb03533754d08779d012498b3f6aaaab73312fcb5a8504829c5f4853413
+    path: scan/crypto/tls/ticket.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L152-L152
+    symbol: crypto/cipher.NewCTR
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_operation: key_load
+    source_sha256: sha256:8d839c8236071d5462cc9fe964bcd8b48e902020468022f4d2e37fbc40528b80
+    path: modules/util/keypair_test.go
+    repo: https://github.com/go-gitea/gitea
+    span: L42-L42
+    symbol: crypto/x509.ParsePKIXPublicKey
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: dsa
+    expected_operation: verify
+    source_sha256: sha256:44255cd5ba7b6c9f58e5d33c1c0576bcec13aa71ce6550b7af298a01207cecc2
+    path: helper/pkcs7/verify.go
+    repo: https://github.com/hashicorp/vault
+    span: L158-L158
+    symbol: crypto/dsa.Verify
+  - commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    expected_algorithm: ecdsa
+    expected_operation: sign
+    source_sha256: sha256:a3e89b956ae25cb15870daa1f2e94ec8c29f087ad3a6d185e42ce9fc4a69968c
+    path: acme/api/revoke_test.go
+    repo: https://github.com/smallstep/certificates
+    span: L175-L175
+    symbol: crypto/ecdsa.Sign
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: rsassa-pss
+    expected_operation: verify
+    source_sha256: sha256:c0e424b183251aa46bba41e744c9a0dff412a73ca8bd40b8de1a2c9ed1fcefee
+    path: sdk/helper/keysutil/policy.go
+    repo: https://github.com/hashicorp/vault
+    span: L1485-L1485
+    symbol: crypto/rsa.VerifyPSS
+  - commit: 0743bfcff5f81ec49ffcea2f61b98938f6ba70ec
+    expected_algorithm: sha-384
+    expected_operation: hash
+    source_sha256: sha256:e284d3e60e6fd339ed3b0230d76fada3f6103a2215460b17fb1d8e64e752d0d5
+    path: pkg/signature/keys_test.go
+    repo: https://github.com/sigstore/cosign
+    span: L190-L190
+    symbol: crypto/sha512.Sum384
+  - commit: 61a53ab338d5f1657c6fe5d856d24528bfdd731d
+    expected_algorithm: ed25519
+    expected_operation: sign
+    source_sha256: sha256:8817c6abacb746ba1910149646a91ccd73fda9db2de4a88bfc187cbaafb6247e
+    path: ed25519_test.go
+    repo: https://github.com/golang-fips/openssl
+    span: L51-L51
+    symbol: crypto/ed25519.Sign
+  - commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    expected_algorithm: ed25519
+    expected_operation: verify
+    source_sha256: sha256:8d360f1ad4631da450df5d7e4c2c1bf8a30411ac13294a8b64d1d05613ba6279
+    path: acme/challenge.go
+    repo: https://github.com/smallstep/certificates
+    span: L1809-L1809
+    symbol: crypto/ed25519.Verify
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: dsa
+    expected_operation: sign
+    source_sha256: sha256:cb7927c4d1a464d403440309ba4c76385d7dfaf1cd99fcf565a07665312f0369
+    path: helper/pkcs7/sign.go
+    repo: https://github.com/hashicorp/vault
+    span: L220-L220
+    symbol: crypto/dsa.Sign
+  - commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    expected_algorithm: ecdsa
+    expected_operation: sign
+    source_sha256: sha256:0c12eff7cac7ee21db9acb4411de458dad42f22fd98929bac3256c11ab326ee1
+    path: acme/challenge_test.go
+    repo: https://github.com/smallstep/certificates
+    span: L152-L152
+    symbol: crypto/ecdsa.PrivateKey.Sign
+  - commit: 0743bfcff5f81ec49ffcea2f61b98938f6ba70ec
+    expected_algorithm: ed25519
+    expected_operation: verify
+    source_sha256: sha256:03d20f49c58b4bd31eb0270da1e68886557f47bf92565a8bac20b55f06f68edf
+    path: cmd/cosign/cli/sign/sign_blob_test.go
+    repo: https://github.com/sigstore/cosign
+    span: L177-L177
+    symbol: crypto/ed25519.VerifyWithOptions
+  - commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    expected_algorithm: ecdsa
+    expected_operation: verify
+    source_sha256: sha256:8d360f1ad4631da450df5d7e4c2c1bf8a30411ac13294a8b64d1d05613ba6279
+    path: acme/challenge.go
+    repo: https://github.com/smallstep/certificates
+    span: L1800-L1800
+    symbol: crypto/ecdsa.VerifyASN1
+  - commit: 0743bfcff5f81ec49ffcea2f61b98938f6ba70ec
+    expected_algorithm: ecdsa
+    expected_operation: sign
+    source_sha256: sha256:e284d3e60e6fd339ed3b0230d76fada3f6103a2215460b17fb1d8e64e752d0d5
+    path: pkg/signature/keys_test.go
+    repo: https://github.com/sigstore/cosign
+    span: L221-L221
+    symbol: crypto/ecdsa.SignASN1
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: chacha20
+    expected_operation: unknown
+    source_sha256: sha256:265a253285d64b5ff8748b916632251dc067105ce56d9292f996c5545624d09d
+    path: modules/util/util.go
+    repo: https://github.com/go-gitea/gitea
+    span: L105-L105
+    symbol: math/rand/v2.NewChaCha8
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: prng
+    expected_operation: random
+    source_sha256: sha256:265a253285d64b5ff8748b916632251dc067105ce56d9292f996c5545624d09d
+    path: modules/util/util.go
+    repo: https://github.com/go-gitea/gitea
+    span: L117-L117
+    symbol: math/rand/v2.ChaCha8.Read
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_algorithm: prng
+    expected_operation: random
+    source_sha256: sha256:265a253285d64b5ff8748b916632251dc067105ce56d9292f996c5545624d09d
+    path: modules/util/util.go
+    repo: https://github.com/go-gitea/gitea
+    span: L140-L140
+    symbol: math/rand/v2.Rand.N
+  - commit: 16618f454ca6f78f37dfd85a90573d8ffd43c1c8
+    expected_operation: key_generation
+    source_sha256: sha256:ef16d85377630e97446371df22aaceafab903195b5ba385dbf83a0d88aa898c5
+    path: caddytest/integration/ech_test.go
+    repo: https://github.com/caddyserver/caddy
+    span: L107-L107
+    symbol: crypto/ecdh.Curve.GenerateKey
+  - commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    expected_operation: key_agreement
+    source_sha256: sha256:a7845c5dfd241e64776fee66586431b5234873ca59f6b1ff3d8910a22fe0fc0f
+    path: vendor/golang.org/x/crypto/curve25519/curve25519_go120.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L21-L21
+    symbol: crypto/ecdh.PrivateKey.ECDH
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_operation: unknown
+    source_sha256: sha256:265a253285d64b5ff8748b916632251dc067105ce56d9292f996c5545624d09d
+    path: modules/util/util.go
+    repo: https://github.com/go-gitea/gitea
+    span: L140-L140
+    symbol: math/rand/v2.New
+  - commit: 61a53ab338d5f1657c6fe5d856d24528bfdd731d
+    expected_operation: unknown
+    source_sha256: sha256:4547f785c7485089bbb2eef4da58567b7cdc317e3e62663f94937e540ef6b0ff
+    path: cipher.go
+    repo: https://github.com/golang-fips/openssl
+    span: L359-L359
+    symbol: crypto/cipher.NewGCMWithNonceSize
+  - commit: 61a53ab338d5f1657c6fe5d856d24528bfdd731d
+    expected_operation: unknown
+    source_sha256: sha256:4547f785c7485089bbb2eef4da58567b7cdc317e3e62663f94937e540ef6b0ff
+    path: cipher.go
+    repo: https://github.com/golang-fips/openssl
+    span: L362-L362
+    symbol: crypto/cipher.NewGCMWithTagSize
+  - commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    expected_algorithm: dsa
+    expected_operation: key_generation
+    source_sha256: sha256:8fddde87187a295edf202c9bb95fce183d9ca7ef5999ba42f26aaacd9c94c5c4
+    path: api/api_test.go
+    repo: https://github.com/smallstep/certificates
+    span: L1485-L1485
+    symbol: crypto/dsa.GenerateKey
+  - commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    expected_algorithm: rsa
+    expected_operation: sign
+    source_sha256: sha256:fcb25af5b9b9c9d6d0d303072253d4a6414b901003775b420e80b126bcf6142f
+    path: authority/provisioner/utils_test.go
+    repo: https://github.com/smallstep/certificates
+    span: L455-L455
+    symbol: crypto/rsa.PrivateKey.Sign
+  - commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    expected_operation: unknown
+    source_sha256: sha256:a813beba6b77d077d76f8e415d30d1bade4099996e12c056f014e4b4e870d989
+    path: ca/ca.go
+    repo: https://github.com/smallstep/certificates
+    span: L648-L648
+    symbol: crypto/tls.Config.Clone
+  - commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    expected_operation: sign
+    source_sha256: sha256:ed291f084112487142f80830b2b3a4a40324a953a66bf6f68373629b1cf72b09
+    path: cas/softcas/softcas.go
+    repo: https://github.com/smallstep/certificates
+    span: L154-L154
+    symbol: crypto/x509.CreateRevocationList
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_operation: verify
+    source_sha256: sha256:98516039c226f34db4308064a5a93db8f8e2a86141fcca855d7d4496b687ee84
+    path: builtin/logical/pki/chain_test.go
+    repo: https://github.com/hashicorp/vault
+    span: L345-L345
+    symbol: crypto/x509.Certificate.CheckCRLSignature
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: rsa
+    expected_operation: decrypt
+    source_sha256: sha256:4f078f0cf198c35f5b58d41a18d5442b4119372beaf54a5a85a7a18ebdd9f422
+    path: helper/pkcs7/decrypt.go
+    repo: https://github.com/hashicorp/vault
+    span: L36-L36
+    symbol: crypto/rsa.DecryptPKCS1v15
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: des
+    expected_operation: unknown
+    source_sha256: sha256:4f078f0cf198c35f5b58d41a18d5442b4119372beaf54a5a85a7a18ebdd9f422
+    path: helper/pkcs7/decrypt.go
+    repo: https://github.com/hashicorp/vault
+    span: L92-L92
+    symbol: crypto/des.NewCipher
+  - commit: f479e5c85462477c9334564bc8f69531cdb03b65
+    expected_algorithm: rsassa-pss
+    expected_operation: sign
+    source_sha256: sha256:c0e424b183251aa46bba41e744c9a0dff412a73ca8bd40b8de1a2c9ed1fcefee
+    path: sdk/helper/keysutil/policy.go
+    repo: https://github.com/hashicorp/vault
+    span: L1285-L1285
+    symbol: crypto/rsa.SignPSS
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: encrypt
+    source_sha256: sha256:84eb51522bbbab4d9912ed78b3a9835908c8c33047542edcfc9b9b4c66e6da74
+    path: src/crypto/cipher/ofb_test.go
+    repo: https://github.com/golang/go
+    span: L83-L83
+    symbol: crypto/cipher.NewOFB
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: unknown
+    source_sha256: sha256:f8afe78cb7dbc28d35d1cbd64ff77dcf353365da4f33a985ed72ccb012dc7ab7
+    path: src/crypto/cipher/gcm_test.go
+    repo: https://github.com/golang/go
+    span: L733-L733
+    symbol: crypto/cipher.NewGCMWithRandomNonce
+  - commit: 73de0d40e4c029b58240bf5c64b480d44cdc8587
+    expected_algorithm: ecdh
+    expected_operation: key_agreement
+    source_sha256: sha256:450d965426711b2512da852cfa1017d9bd9f439e0bff355aeae4b98a723bce96
+    path: hpke_test.go
+    repo: https://github.com/FiloSottile/hpke
+    span: L378-L378
+    symbol: crypto/ecdh.P384
+  - commit: 73de0d40e4c029b58240bf5c64b480d44cdc8587
+    expected_algorithm: ecdh
+    expected_operation: key_agreement
+    source_sha256: sha256:450d965426711b2512da852cfa1017d9bd9f439e0bff355aeae4b98a723bce96
+    path: hpke_test.go
+    repo: https://github.com/FiloSottile/hpke
+    span: L378-L378
+    symbol: crypto/ecdh.P521
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: sha3-224
+    expected_operation: hash
+    source_sha256: sha256:ee3a3940020475dea7cd93e4d67cf9092c846ce3a141901835cc70595cb34893
+    path: sha3/hashes.go
+    repo: https://github.com/golang/crypto
+    span: L25-L25
+    symbol: crypto/sha3.New224
+  - commit: 73de0d40e4c029b58240bf5c64b480d44cdc8587
+    expected_algorithm: sha3-256
+    expected_operation: hash
+    source_sha256: sha256:4374d21225817aac3a91343c83efa1348051e79e20a231fef4f9519418256836
+    path: pq.go
+    repo: https://github.com/FiloSottile/hpke
+    span: L113-L113
+    symbol: crypto/sha3.New256
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: sha3-384
+    expected_operation: hash
+    source_sha256: sha256:ee3a3940020475dea7cd93e4d67cf9092c846ce3a141901835cc70595cb34893
+    path: sha3/hashes.go
+    repo: https://github.com/golang/crypto
+    span: L47-L47
+    symbol: crypto/sha3.New384
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: sha3-512
+    expected_operation: hash
+    source_sha256: sha256:ee3a3940020475dea7cd93e4d67cf9092c846ce3a141901835cc70595cb34893
+    path: sha3/hashes.go
+    repo: https://github.com/golang/crypto
+    span: L58-L58
+    symbol: crypto/sha3.New512
+  - commit: 73de0d40e4c029b58240bf5c64b480d44cdc8587
+    expected_algorithm: ml-kem
+    expected_operation: key_load
+    source_sha256: sha256:4374d21225817aac3a91343c83efa1348051e79e20a231fef4f9519418256836
+    path: pq.go
+    repo: https://github.com/FiloSottile/hpke
+    span: L31-L31
+    symbol: crypto/mlkem.NewEncapsulationKey768
+  - commit: 73de0d40e4c029b58240bf5c64b480d44cdc8587
+    expected_algorithm: ml-kem
+    expected_operation: key_load
+    source_sha256: sha256:4374d21225817aac3a91343c83efa1348051e79e20a231fef4f9519418256836
+    path: pq.go
+    repo: https://github.com/FiloSottile/hpke
+    span: L34-L34
+    symbol: crypto/mlkem.NewDecapsulationKey768
+  - commit: 73de0d40e4c029b58240bf5c64b480d44cdc8587
+    expected_algorithm: ml-kem
+    expected_operation: key_load
+    source_sha256: sha256:4374d21225817aac3a91343c83efa1348051e79e20a231fef4f9519418256836
+    path: pq.go
+    repo: https://github.com/FiloSottile/hpke
+    span: L78-L78
+    symbol: crypto/mlkem.NewEncapsulationKey1024
+  - commit: 73de0d40e4c029b58240bf5c64b480d44cdc8587
+    expected_algorithm: ml-kem
+    expected_operation: key_load
+    source_sha256: sha256:4374d21225817aac3a91343c83efa1348051e79e20a231fef4f9519418256836
+    path: pq.go
+    repo: https://github.com/FiloSottile/hpke
+    span: L81-L81
+    symbol: crypto/mlkem.NewDecapsulationKey1024
+  - commit: 73de0d40e4c029b58240bf5c64b480d44cdc8587
+    expected_algorithm: ml-kem
+    expected_operation: key_generation
+    source_sha256: sha256:4374d21225817aac3a91343c83efa1348051e79e20a231fef4f9519418256836
+    path: pq.go
+    repo: https://github.com/FiloSottile/hpke
+    span: L351-L351
+    symbol: crypto/mlkem.GenerateKey768
+  - commit: 73de0d40e4c029b58240bf5c64b480d44cdc8587
+    expected_algorithm: ml-kem
+    expected_operation: key_generation
+    source_sha256: sha256:4374d21225817aac3a91343c83efa1348051e79e20a231fef4f9519418256836
+    path: pq.go
+    repo: https://github.com/FiloSottile/hpke
+    span: L370-L370
+    symbol: crypto/mlkem.GenerateKey1024
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_algorithm: rsa
+    expected_operation: key_generation
+    source_sha256: sha256:123aad946b21d25ccc6d2c91bcd401dbc12366c05310c32052bd7dba78770ef1
+    path: src/crypto/internal/fips140only/fips140only_test.go
+    repo: https://github.com/golang/go
+    span: L215-L215
+    symbol: crypto/rsa.GenerateMultiPrimeKey
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: ml-kem
+    expected_operation: decapsulate
+    source_sha256: sha256:0e78c5f3f901d309aab76b40d83d3dc473908d42b4ddf16d67ea72a5e3fd2c35
+    path: ssh/mlkem.go
+    repo: https://github.com/golang/crypto
+    span: L59-L59
+    symbol: crypto/mlkem.DecapsulationKey768.Decapsulate
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: ml-kem
+    expected_operation: encapsulate
+    source_sha256: sha256:0e78c5f3f901d309aab76b40d83d3dc473908d42b4ddf16d67ea72a5e3fd2c35
+    path: ssh/mlkem.go
+    repo: https://github.com/golang/crypto
+    span: L114-L114
+    symbol: crypto/mlkem.EncapsulationKey768.Encapsulate
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_algorithm: csprng
+    expected_operation: random
+    source_sha256: sha256:b7eca07e44f7c57255afe88e559276c640f90499776225444aeec89b0a000ede
+    path: src/crypto/rand/text_test.go
+    repo: https://github.com/golang/go
+    span: L26-L26
+    symbol: crypto/rand.Text
+  - commit: 3c8a86c0b60170109f319d96b05da1e77cc8dbb4
+    expected_algorithm: rsa
+    expected_operation: key_unwrap
+    source_sha256: sha256:38dec175acae55c72d9e8e7245ad1036d9fe0f8cb66e930b48ddb0945c0a9bcd
+    path: asymmetric.go
+    repo: https://github.com/go-jose/go-jose
+    span: L249-L249
+    symbol: crypto/rsa.DecryptPKCS1v15SessionKey
+  - commit: 26ecf5d02cf6226f49e703bdddcae54dcf5ae0da
+    expected_algorithm: rsa
+    expected_operation: key_load
+    source_sha256: sha256:c319ffd67ea5e6bb682daae97cefe32a963575054193229cb530292c5f40d721
+    path: jwk/jwk.go
+    repo: https://github.com/lestrrat-go/jwx
+    span: L347-L347
+    symbol: crypto/x509.ParsePKCS1PublicKey
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_algorithm: sha-224
+    expected_operation: hash
+    source_sha256: sha256:55c06381b5b666ed6882a70de1872392425724ea8b2c728a285a239b31d3edbd
+    path: src/crypto/x509/cert_pool.go
+    repo: https://github.com/golang/go
+    span: L180-L180
+    symbol: crypto/sha256.Sum224
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_algorithm: sha-512-224
+    expected_operation: hash
+    source_sha256: sha256:a8e9bfb60efaf583654b267f21a5fe1fdf5cb0d0e7d9ffe0e2239bf0c9e5dcde
+    path: src/crypto/sha512/sha512_test.go
+    repo: https://github.com/golang/go
+    span: L695-L695
+    symbol: crypto/sha512.Sum512_224
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_algorithm: sha-512-256
+    expected_operation: hash
+    source_sha256: sha256:a8e9bfb60efaf583654b267f21a5fe1fdf5cb0d0e7d9ffe0e2239bf0c9e5dcde
+    path: src/crypto/sha512/sha512_test.go
+    repo: https://github.com/golang/go
+    span: L701-L701
+    symbol: crypto/sha512.Sum512_256
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_operation: unknown
+    source_sha256: sha256:6cdba2b84e13a801fb89a229d29211acad521291d827f6ba8cdc3b1add194a35
+    path: pkcs12/pkcs12_test.go
+    repo: https://github.com/golang/crypto
+    span: L55-L55
+    symbol: crypto/tls.Config.BuildNameToCertificate
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_algorithm: tls-prf
+    expected_operation: key_derivation
+    source_sha256: sha256:0b31f5d581ee7a61f9a243d93beb475e38853106ffbc09418753e2dbd951dcee
+    path: src/crypto/tls/handshake_client_test.go
+    repo: https://github.com/golang/go
+    span: L1486-L1486
+    symbol: crypto/tls.ConnectionState.ExportKeyingMaterial
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_algorithm: ml-kem
+    expected_operation: encapsulate
+    source_sha256: sha256:49372e9e0b9e865384a8e0ccf33e2b2dd160542e95dc9fc5c52252292bc23594
+    path: src/crypto/tls/key_schedule.go
+    repo: https://github.com/golang/go
+    span: L132-L132
+    symbol: crypto/mlkem.EncapsulationKey1024.Encapsulate
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:1962b9394fb390cdbbba401ca7bb6c0e10b8597d095890ec6421811d18ff2f23
+    path: src/math/rand/v2/exp.go
+    repo: https://github.com/golang/go
+    span: L32-L32
+    symbol: math/rand/v2.Rand.Uint64
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:1962b9394fb390cdbbba401ca7bb6c0e10b8597d095890ec6421811d18ff2f23
+    path: src/math/rand/v2/exp.go
+    repo: https://github.com/golang/go
+    span: L40-L40
+    symbol: math/rand/v2.Rand.Float64
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:8b097f91d5db88095c9ce8d52b0b5192827ede1ed3fbd1ed3aa0dfa5a717d558
+    path: src/math/rand/v2/rand.go
+    repo: https://github.com/golang/go
+    span: L229-L229
+    symbol: math/rand/v2.Rand.Uint32
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:8b097f91d5db88095c9ce8d52b0b5192827ede1ed3fbd1ed3aa0dfa5a717d558
+    path: src/math/rand/v2/rand.go
+    repo: https://github.com/golang/go
+    span: L283-L283
+    symbol: math/rand/v2.Rand.Int64
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:8b097f91d5db88095c9ce8d52b0b5192827ede1ed3fbd1ed3aa0dfa5a717d558
+    path: src/math/rand/v2/rand.go
+    repo: https://github.com/golang/go
+    span: L292-L292
+    symbol: math/rand/v2.Rand.Uint64N
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:8b097f91d5db88095c9ce8d52b0b5192827ede1ed3fbd1ed3aa0dfa5a717d558
+    path: src/math/rand/v2/rand.go
+    repo: https://github.com/golang/go
+    span: L297-L297
+    symbol: math/rand/v2.Rand.Uint32N
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:8b097f91d5db88095c9ce8d52b0b5192827ede1ed3fbd1ed3aa0dfa5a717d558
+    path: src/math/rand/v2/rand.go
+    repo: https://github.com/golang/go
+    span: L305-L305
+    symbol: math/rand/v2.Rand.Int32
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:8b097f91d5db88095c9ce8d52b0b5192827ede1ed3fbd1ed3aa0dfa5a717d558
+    path: src/math/rand/v2/rand.go
+    repo: https://github.com/golang/go
+    span: L308-L308
+    symbol: math/rand/v2.Rand.Int
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:8b097f91d5db88095c9ce8d52b0b5192827ede1ed3fbd1ed3aa0dfa5a717d558
+    path: src/math/rand/v2/rand.go
+    repo: https://github.com/golang/go
+    span: L311-L311
+    symbol: math/rand/v2.Rand.Uint
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:8b097f91d5db88095c9ce8d52b0b5192827ede1ed3fbd1ed3aa0dfa5a717d558
+    path: src/math/rand/v2/rand.go
+    repo: https://github.com/golang/go
+    span: L316-L316
+    symbol: math/rand/v2.Rand.Int64N
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:8b097f91d5db88095c9ce8d52b0b5192827ede1ed3fbd1ed3aa0dfa5a717d558
+    path: src/math/rand/v2/rand.go
+    repo: https://github.com/golang/go
+    span: L321-L321
+    symbol: math/rand/v2.Rand.Int32N
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:8b097f91d5db88095c9ce8d52b0b5192827ede1ed3fbd1ed3aa0dfa5a717d558
+    path: src/math/rand/v2/rand.go
+    repo: https://github.com/golang/go
+    span: L326-L326
+    symbol: math/rand/v2.Rand.IntN
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:8b097f91d5db88095c9ce8d52b0b5192827ede1ed3fbd1ed3aa0dfa5a717d558
+    path: src/math/rand/v2/rand.go
+    repo: https://github.com/golang/go
+    span: L331-L331
+    symbol: math/rand/v2.Rand.UintN
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: random
+    source_sha256: sha256:8b097f91d5db88095c9ce8d52b0b5192827ede1ed3fbd1ed3aa0dfa5a717d558
+    path: src/math/rand/v2/rand.go
+    repo: https://github.com/golang/go
+    span: L351-L351
+    symbol: math/rand/v2.Rand.Float32
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: unknown
+    source_sha256: sha256:ced3428a85206de8de79c10de38d34951e0b9823c0ccb68ff51329d048a1f7b9
+    path: src/net/http/client.go
+    repo: https://github.com/golang/go
+    span: L912-L912
+    symbol: net/http.Client.PostForm
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_operation: unknown
+    source_sha256: sha256:ced3428a85206de8de79c10de38d34951e0b9823c0ccb68ff51329d048a1f7b9
+    path: src/net/http/client.go
+    repo: https://github.com/golang/go
+    span: L948-L948
+    symbol: net/http.Client.Head
+  - commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    expected_algorithm: tls
+    expected_operation: protocol_config
+    source_sha256: sha256:10c0a1fa7cc5224c949f57b7054e025bede1a6d0662fef90473d799ee95e405b
+    path: src/net/http/server.go
+    repo: https://github.com/golang/go
+    span: L3059-L3059
+    symbol: net/http.Server.ServeTLS
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: sha3-224
+    expected_operation: hash
+    source_sha256: sha256:ee3a3940020475dea7cd93e4d67cf9092c846ce3a141901835cc70595cb34893
+    path: sha3/hashes.go
+    repo: https://github.com/golang/crypto
+    span: L67-L67
+    symbol: crypto/sha3.Sum224
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: sha3-256
+    expected_operation: hash
+    source_sha256: sha256:ee3a3940020475dea7cd93e4d67cf9092c846ce3a141901835cc70595cb34893
+    path: sha3/hashes.go
+    repo: https://github.com/golang/crypto
+    span: L76-L76
+    symbol: crypto/sha3.Sum256
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: sha3-384
+    expected_operation: hash
+    source_sha256: sha256:ee3a3940020475dea7cd93e4d67cf9092c846ce3a141901835cc70595cb34893
+    path: sha3/hashes.go
+    repo: https://github.com/golang/crypto
+    span: L85-L85
+    symbol: crypto/sha3.Sum384
+  - commit: f44d03d253a1503e51b059ca880867c51d878242
+    expected_algorithm: sha3-512
+    expected_operation: hash
+    source_sha256: sha256:ee3a3940020475dea7cd93e4d67cf9092c846ce3a141901835cc70595cb34893
+    path: sha3/hashes.go
+    repo: https://github.com/golang/crypto
+    span: L94-L94
+    symbol: crypto/sha3.Sum512
+  - commit: c9ab42cdb0a2b3e7b9d5510ebbc999638ee41eb7
+    expected_algorithm: lcg
+    expected_operation: unknown
+    source_sha256: sha256:697f993e59ec7cc8e2f24663ad31f511b45fb49e709e3b6f775faa2eccd66bcd
+    path: internal/wrr/wrr_test.go
+    repo: https://github.com/grpc/grpc-go
+    span: L191-L191
+    symbol: math/rand/v2.NewPCG
+  - commit: c3c5be122050b78df50791ef909b62ac9c762bf0
+    expected_algorithm: tls
+    expected_operation: protocol_config
+    source_sha256: sha256:e5062c84aa213549bcc718e05fde828f65337ab42e074c3287534090501240b7
+    path: net/tlsdial/tlsdial_test.go
+    repo: https://github.com/tailscale/tailscale
+    span: L77-L77
+    symbol: net/http.ServeTLS
+  - commit: 37a4c64f9007b54664e46db0c445b71d88a99a97
+    expected_algorithm: sha-224
+    expected_operation: unknown
+    source_sha256: sha256:6bc17bb471aa385a9a1c02165291639ab8914bed4b1d127d3080e7cb7e75bd2d
+    path: libcalico-go/lib/hash/unique_id.go
+    repo: https://github.com/projectcalico/calico
+    span: L30-L30
+    symbol: crypto.SHA224.New
+  - commit: a6acbaedf02548df635375a63dc1ab60d8fc9542
+    expected_algorithm: sha-384
+    expected_operation: unknown
+    source_sha256: sha256:54551df4d1d69cfed68b1555b36b869f89a857a9c5c720e9fbf8f71aa7b7c5c9
+    path: pkg/common/plugin/x509pop/x509pop_test.go
+    repo: https://github.com/spiffe/spire
+    span: L484-L484
+    symbol: crypto.SHA384.New
+  - commit: 1d1ffb84d7698f985b36c1e1dc27f60190ba71c7
+    expected_algorithm: sha3-256
+    expected_operation: unknown
+    source_sha256: sha256:60df7b9691da8df5c182f64377d11e7729f438d4219c9df7d847c263e5b6ef77
+    path: util/files.go
+    repo: https://github.com/openpubkey/openpubkey
+    span: L77-L77
+    symbol: crypto.SHA3_256.New
+  - commit: e28914be5f682fd5c435b42bd2bf500455a252ee
+    expected_algorithm: sha3-384
+    expected_operation: unknown
+    source_sha256: sha256:120ac0cacb933029bfd899fead34103a86f8a29575f03a702aec1e2ce7ed94a9
+    path: store/store_download.go
+    repo: https://github.com/canonical/snapd
+    span: L244-L244
+    symbol: crypto.SHA3_384.New
+  - commit: 55de54f7e8a9e6558b0c3a9306da27a41047a066
+    expected_algorithm: sha-512-224
+    expected_operation: hash
+    source_sha256: sha256:5b77e606cf399c47c2df41c63adea4a21cfc8f88f375153f7c3905c42127d8ee
+    path: src/crypto/sha512/example.go
+    repo: https://github.com/zc2638/go-standard
+    span: L90-L90
+    symbol: crypto/sha512.Sum512_224
+  - commit: 55de54f7e8a9e6558b0c3a9306da27a41047a066
+    expected_algorithm: sha-512-256
+    expected_operation: hash
+    source_sha256: sha256:5b77e606cf399c47c2df41c63adea4a21cfc8f88f375153f7c3905c42127d8ee
+    path: src/crypto/sha512/example.go
+    repo: https://github.com/zc2638/go-standard
+    span: L115-L115
+    symbol: crypto/sha512.Sum512_256
+  - commit: 6f79f8c03bf3ab14442c433f194caadd26aed05c
+    expected_operation: certificate_validation
+    source_sha256: sha256:49ac2f94be7dc46dc1d314243d49fe952ed2b903d86ea8bdce422bd60e53964a
+    path: pkg/tls/certificate.go
+    repo: https://github.com/traefik/traefik
+    span: L195-L195
+    symbol: crypto/x509.Certificate.VerifyHostname
+  - commit: 6f79f8c03bf3ab14442c433f194caadd26aed05c
+    expected_operation: unknown
+    source_sha256: sha256:41aea55d02fbf154420e114f46fc2072f52b924142162d0eb278e673b0eb3848
+    path: pkg/server/service/transport.go
+    repo: https://github.com/traefik/traefik
+    span: L364-L364
+    symbol: crypto/x509.NewCertPool
+  - commit: 6f79f8c03bf3ab14442c433f194caadd26aed05c
+    expected_operation: key_load
+    source_sha256: sha256:41aea55d02fbf154420e114f46fc2072f52b924142162d0eb278e673b0eb3848
+    path: pkg/server/service/transport.go
+    repo: https://github.com/traefik/traefik
+    span: L372-L372
+    symbol: crypto/x509.CertPool.AppendCertsFromPEM
+  - commit: 0743bfcff5f81ec49ffcea2f61b98938f6ba70ec
+    expected_algorithm: sha-256
+    expected_operation: hash
+    source_sha256: sha256:446acda6a233c23505ee5a89c2779dc2eec4aca63a135a4f6bdbd8d1d27b3f6c
+    path: pkg/cosign/pivkey/pivkey.go
+    repo: https://github.com/sigstore/cosign
+    span: L274-L275
+    symbol: crypto/sha256.New
+- model: go.stdlib.sha3_xof
+  library:
+    ecosystem: go
+    purl: pkg:golang/stdlib
+    versions: '>=1.24.0'
+  maturity: stable
+  precedence: 100
+  refs:
+  - https://pkg.go.dev/crypto/sha3
+  types:
+    crypto/sha3.SHAKE:
+      methods:
+        Read:
+          operation: hash
+          params:
+          - index: 0
+            meaning: data_out
+          lifecycle: terminal
+          symbols:
+          - (*crypto/sha3.SHAKE).Read
+          - crypto/sha3.SHAKE.Read
+          - (*sha3.SHAKE).Read
+          - sha3.SHAKE.Read
+        Write:
+          params:
+          - index: 0
+            meaning: data_in
+          lifecycle: update
+          symbols:
+          - (*crypto/sha3.SHAKE).Write
+          - crypto/sha3.SHAKE.Write
+          - (*sha3.SHAKE).Write
+          - sha3.SHAKE.Write
+  functions:
+    crypto/sha3.NewCSHAKE128:
+      implies: cshake128
+      operation: hash
+      returns:
+        type: crypto/sha3.SHAKE
+      lifecycle: factory
+      symbols:
+      - crypto/sha3.NewCSHAKE128
+      - sha3.NewCSHAKE128
+    crypto/sha3.NewCSHAKE256:
+      implies: cshake256
+      operation: hash
+      returns:
+        type: crypto/sha3.SHAKE
+      lifecycle: factory
+      symbols:
+      - crypto/sha3.NewCSHAKE256
+      - sha3.NewCSHAKE256
+    crypto/sha3.NewSHAKE128:
+      implies: shake128
+      operation: hash
+      returns:
+        type: crypto/sha3.SHAKE
+      lifecycle: factory
+      symbols:
+      - crypto/sha3.NewSHAKE128
+      - sha3.NewSHAKE128
+    crypto/sha3.NewSHAKE256:
+      implies: shake256
+      operation: hash
+      returns:
+        type: crypto/sha3.SHAKE
+      lifecycle: factory
+      symbols:
+      - crypto/sha3.NewSHAKE256
+      - sha3.NewSHAKE256
+    crypto/sha3.SumSHAKE128:
+      implies: shake128
+      operation: hash
+      params:
+      - index: 0
+        meaning: data_in
+      - index: 1
+        meaning: output_length
+      lifecycle: one_shot
+      symbols:
+      - crypto/sha3.SumSHAKE128
+      - sha3.SumSHAKE128
+    crypto/sha3.SumSHAKE256:
+      implies: shake256
+      operation: hash
+      params:
+      - index: 0
+        meaning: data_in
+      - index: 1
+        meaning: output_length
+      lifecycle: one_shot
+      symbols:
+      - crypto/sha3.SumSHAKE256
+      - sha3.SumSHAKE256
+  tests:
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/sha3/sha3_test.go
+    span: L245-L245
+    symbol: crypto/sha3.NewSHAKE128
+    expected_operation: hash
+    expected_algorithm: shake128
+    source_sha256: sha256:4ae0c36107f1b40a1324e529d0efdf03f16ed3cadd8a9f9fe8aedf7fe650c073
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/sha3/sha3_test.go
+    span: L247-L247
+    symbol: crypto/sha3.SHAKE.Write
+    expected_operation: unknown
+    source_sha256: sha256:4ae0c36107f1b40a1324e529d0efdf03f16ed3cadd8a9f9fe8aedf7fe650c073
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/sha3/sha3_test.go
+    span: L249-L249
+    symbol: crypto/sha3.SHAKE.Read
+    expected_operation: hash
+    source_sha256: sha256:4ae0c36107f1b40a1324e529d0efdf03f16ed3cadd8a9f9fe8aedf7fe650c073
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/sha3/sha3_test.go
+    span: L424-L424
+    symbol: crypto/sha3.NewSHAKE256
+    expected_operation: hash
+    expected_algorithm: shake256
+    source_sha256: sha256:4ae0c36107f1b40a1324e529d0efdf03f16ed3cadd8a9f9fe8aedf7fe650c073
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/sha3/sha3_test.go
+    span: L267-L267
+    symbol: crypto/sha3.SumSHAKE128
+    expected_operation: hash
+    expected_algorithm: shake128
+    source_sha256: sha256:4ae0c36107f1b40a1324e529d0efdf03f16ed3cadd8a9f9fe8aedf7fe650c073
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/sha3/sha3.go
+    span: L100-L117
+    symbol: crypto/sha3.SumSHAKE256
+    expected_operation: hash
+    expected_algorithm: shake256
+    source_sha256: sha256:92e4d77cf1daaee2020c77606818f464c600d3c9ff985566493b2c6c127ccd38
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/sha3/sha3_test.go
+    span: L397-L397
+    symbol: crypto/sha3.NewCSHAKE128
+    expected_operation: hash
+    expected_algorithm: cshake128
+    source_sha256: sha256:4ae0c36107f1b40a1324e529d0efdf03f16ed3cadd8a9f9fe8aedf7fe650c073
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/sha3/sha3_test.go
+    span: L426-L426
+    symbol: crypto/sha3.NewCSHAKE256
+    expected_operation: hash
+    expected_algorithm: cshake256
+    source_sha256: sha256:4ae0c36107f1b40a1324e529d0efdf03f16ed3cadd8a9f9fe8aedf7fe650c073
+- model: go.stdlib.hpke
+  library:
+    ecosystem: go
+    purl: pkg:golang/stdlib
+    versions: '>=1.26.0'
+  maturity: stable
+  precedence: 100
+  refs:
+  - https://pkg.go.dev/crypto/hpke
+  types:
+    crypto/hpke.Recipient:
+      methods:
+        Open:
+          implies: hpke
+          operation: decrypt
+          params:
+          - index: 1
+            meaning: data_in
+          returns:
+            binds: data_out
+          symbols:
+          - (*crypto/hpke.Recipient).Open
+          - crypto/hpke.Recipient.Open
+    crypto/hpke.Sender:
+      methods:
+        Seal:
+          implies: hpke
+          operation: encrypt
+          params:
+          - index: 1
+            meaning: data_in
+          returns:
+            binds: data_out
+          symbols:
+          - (*crypto/hpke.Sender).Seal
+          - crypto/hpke.Sender.Seal
+  functions:
+    crypto/hpke.AES128GCM:
+      implies: aes?mode=gcm
+      returns:
+        type: crypto/hpke.AEAD
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/hpke.AES128GCM
+    crypto/hpke.AES256GCM:
+      implies: aes?mode=gcm
+      returns:
+        type: crypto/hpke.AEAD
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/hpke.AES256GCM
+    crypto/hpke.ChaCha20Poly1305:
+      implies: chacha20-poly1305
+      returns:
+        type: crypto/hpke.AEAD
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/hpke.ChaCha20Poly1305
+    crypto/hpke.DHKEM:
+      implies: dhkem
+      params:
+      - index: 0
+        meaning: curve
+      returns:
+        type: crypto/hpke.KEM
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/hpke.DHKEM
+    crypto/hpke.HKDFSHA256:
+      implies: hkdf
+      returns:
+        type: crypto/hpke.KDF
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/hpke.HKDFSHA256
+    crypto/hpke.HKDFSHA384:
+      implies: hkdf
+      returns:
+        type: crypto/hpke.KDF
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/hpke.HKDFSHA384
+    crypto/hpke.HKDFSHA512:
+      implies: hkdf
+      returns:
+        type: crypto/hpke.KDF
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/hpke.HKDFSHA512
+    crypto/hpke.MLKEM1024:
+      implies: ml-kem@ML-KEM-1024
+      returns:
+        type: crypto/hpke.KEM
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/hpke.MLKEM1024
+    crypto/hpke.MLKEM1024P384:
+      implies: secp384r1mlkem1024
+      returns:
+        type: crypto/hpke.KEM
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/hpke.MLKEM1024P384
+    crypto/hpke.MLKEM768:
+      implies: ml-kem@ML-KEM-768
+      returns:
+        type: crypto/hpke.KEM
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/hpke.MLKEM768
+    crypto/hpke.MLKEM768P256:
+      implies: secp256r1mlkem768
+      returns:
+        type: crypto/hpke.KEM
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/hpke.MLKEM768P256
+    crypto/hpke.MLKEM768X25519:
+      implies: x25519mlkem768
+      returns:
+        type: crypto/hpke.KEM
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/hpke.MLKEM768X25519
+    crypto/hpke.NewRecipient:
+      implies: hpke
+      operation: decapsulate
+      params:
+      - index: 0
+        meaning: data_in
+      - index: 1
+        meaning: private_key
+      returns:
+        type: crypto/hpke.Recipient
+      symbols:
+      - crypto/hpke.NewRecipient
+    crypto/hpke.NewSender:
+      implies: hpke
+      operation: encapsulate
+      params:
+      - index: 0
+        meaning: public_key
+      returns:
+        type: crypto/hpke.Sender
+      symbols:
+      - crypto/hpke.NewSender
+    crypto/hpke.Open:
+      implies: hpke
+      operation: decrypt
+      params:
+      - index: 0
+        meaning: private_key
+      - index: 4
+        meaning: data_in
+      returns:
+        binds: data_out
+      lifecycle: one_shot
+      symbols:
+      - crypto/hpke.Open
+    crypto/hpke.SHAKE128:
+      implies: shake128
+      returns:
+        type: crypto/hpke.KDF
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/hpke.SHAKE128
+    crypto/hpke.SHAKE256:
+      implies: shake256
+      returns:
+        type: crypto/hpke.KDF
+      lifecycle: parameter_descriptor
+      symbols:
+      - crypto/hpke.SHAKE256
+    crypto/hpke.Seal:
+      implies: hpke
+      operation: encrypt
+      params:
+      - index: 0
+        meaning: public_key
+      - index: 4
+        meaning: data_in
+      returns:
+        binds: data_out
+      lifecycle: one_shot
+      symbols:
+      - crypto/hpke.Seal
+  tests:
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L52-L52
+    symbol: crypto/hpke.Seal
+    expected_operation: encrypt
+    expected_algorithm: hpke
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L62-L62
+    symbol: crypto/hpke.Open
+    expected_operation: decrypt
+    expected_algorithm: hpke
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L214-L214
+    symbol: crypto/hpke.NewSender
+    expected_operation: encapsulate
+    expected_algorithm: hpke
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L222-L222
+    symbol: crypto/hpke.Sender.Seal
+    expected_operation: encrypt
+    expected_algorithm: hpke
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L231-L231
+    symbol: crypto/hpke.NewRecipient
+    expected_operation: decapsulate
+    expected_algorithm: hpke
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L240-L240
+    symbol: crypto/hpke.Recipient.Open
+    expected_operation: decrypt
+    expected_algorithm: hpke
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L75-L75
+    symbol: crypto/hpke.DHKEM
+    expected_operation: unknown
+    expected_algorithm: dhkem
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L79-L79
+    symbol: crypto/hpke.MLKEM768
+    expected_operation: unknown
+    expected_algorithm: ml-kem
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L80-L80
+    symbol: crypto/hpke.MLKEM1024
+    expected_operation: unknown
+    expected_algorithm: ml-kem
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L81-L81
+    symbol: crypto/hpke.MLKEM768P256
+    expected_operation: unknown
+    expected_algorithm: secp256r1mlkem768
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L82-L82
+    symbol: crypto/hpke.MLKEM1024P384
+    expected_operation: unknown
+    expected_algorithm: secp384r1mlkem1024
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L83-L83
+    symbol: crypto/hpke.MLKEM768X25519
+    expected_operation: unknown
+    expected_algorithm: x25519mlkem768
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L86-L86
+    symbol: crypto/hpke.HKDFSHA256
+    expected_operation: unknown
+    expected_algorithm: hkdf
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L87-L87
+    symbol: crypto/hpke.HKDFSHA384
+    expected_operation: unknown
+    expected_algorithm: hkdf
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L88-L88
+    symbol: crypto/hpke.HKDFSHA512
+    expected_operation: unknown
+    expected_algorithm: hkdf
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L89-L89
+    symbol: crypto/hpke.SHAKE128
+    expected_operation: unknown
+    expected_algorithm: shake128
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L90-L90
+    symbol: crypto/hpke.SHAKE256
+    expected_operation: unknown
+    expected_algorithm: shake256
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L93-L93
+    symbol: crypto/hpke.AES128GCM
+    expected_operation: unknown
+    expected_algorithm: aes?mode=gcm
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L94-L94
+    symbol: crypto/hpke.AES256GCM
+    expected_operation: unknown
+    expected_algorithm: aes?mode=gcm
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hpke/hpke_test.go
+    span: L95-L95
+    symbol: crypto/hpke.ChaCha20Poly1305
+    expected_operation: unknown
+    expected_algorithm: chacha20-poly1305
+    source_sha256: sha256:ddffd954c50dd272eb3e94acf5d3315808a48670e7fd0fce5bfac324a5d44f36
+- model: go.stdlib.mldsa
+  library:
+    ecosystem: go
+    purl: pkg:golang/stdlib
+    versions: '>=1.27.0'
+  maturity: stable
+  precedence: 100
+  refs:
+  - https://pkg.go.dev/crypto/mldsa
+  types:
+    crypto/mldsa.PrivateKey:
+      implies: ml-dsa
+      methods:
+        PublicKey:
+          returns:
+            type: crypto/mldsa.PublicKey
+          lifecycle: unknown
+          symbols:
+          - (*crypto/mldsa.PrivateKey).PublicKey
+          - crypto/mldsa.PrivateKey.PublicKey
+          - (*mldsa.PrivateKey).PublicKey
+          - mldsa.PrivateKey.PublicKey
+        Sign:
+          implies: ml-dsa
+          operation: sign
+          params:
+          - index: 0
+            meaning: rng
+          - index: 1
+            meaning: data_in
+          - index: 2
+            meaning: options
+          lifecycle: terminal
+          symbols:
+          - (*crypto/mldsa.PrivateKey).Sign
+          - crypto/mldsa.PrivateKey.Sign
+          - (*mldsa.PrivateKey).Sign
+          - mldsa.PrivateKey.Sign
+        SignDeterministic:
+          implies: ml-dsa
+          operation: sign
+          params:
+          - index: 0
+            meaning: data_in
+          - index: 1
+            meaning: options
+          lifecycle: terminal
+          symbols:
+          - (*crypto/mldsa.PrivateKey).SignDeterministic
+          - crypto/mldsa.PrivateKey.SignDeterministic
+          - (*mldsa.PrivateKey).SignDeterministic
+          - mldsa.PrivateKey.SignDeterministic
+    crypto/mldsa.PublicKey:
+      implies: ml-dsa
+  functions:
+    crypto/mldsa.NewPrivateKey:
+      implies: ml-dsa
+      operation: key_load
+      params:
+      - index: 0
+        meaning: algorithm_params
+      - index: 1
+        meaning: seed
+      returns:
+        type: crypto/mldsa.PrivateKey
+      symbols:
+      - crypto/mldsa.NewPrivateKey
+      - mldsa.NewPrivateKey
+    crypto/mldsa.NewPublicKey:
+      implies: ml-dsa
+      operation: key_load
+      params:
+      - index: 0
+        meaning: algorithm_params
+      - index: 1
+        meaning: public_key
+      returns:
+        type: crypto/mldsa.PublicKey
+      symbols:
+      - crypto/mldsa.NewPublicKey
+      - mldsa.NewPublicKey
+    crypto/mldsa.Verify:
+      implies: ml-dsa
+      operation: verify
+      params:
+      - index: 0
+        meaning: public_key
+      - index: 1
+        meaning: data_in
+      - index: 2
+        meaning: signature
+      - index: 3
+        meaning: options
+      symbols:
+      - crypto/mldsa.Verify
+      - mldsa.Verify
+  tests:
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/mldsa/example_test.go
+    span: L23-L23
+    symbol: crypto/mldsa.PrivateKey.PublicKey
+    expected_operation: unknown
+    source_sha256: sha256:922dbe4cfde9d0386ca594c54baf8d6eecbc4cb1191e3d82c61580d4823d9bde
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/mldsa/example_test.go
+    span: L28-L28
+    symbol: crypto/mldsa.PrivateKey.Sign
+    expected_operation: sign
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:922dbe4cfde9d0386ca594c54baf8d6eecbc4cb1191e3d82c61580d4823d9bde
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/mldsa/example_test.go
+    span: L36-L36
+    symbol: crypto/mldsa.NewPublicKey
+    expected_operation: key_load
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:922dbe4cfde9d0386ca594c54baf8d6eecbc4cb1191e3d82c61580d4823d9bde
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/mldsa/example_test.go
+    span: L40-L40
+    symbol: crypto/mldsa.Verify
+    expected_operation: verify
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:922dbe4cfde9d0386ca594c54baf8d6eecbc4cb1191e3d82c61580d4823d9bde
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/mldsa/mldsa_test.go
+    span: L93-L93
+    symbol: crypto/mldsa.NewPrivateKey
+    expected_operation: key_load
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:687e2d2624686fe941adad4c831acc86d057d38e70d88ab0bf93881f10acb9ce
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/mldsa/mldsa_test.go
+    span: L99-L99
+    symbol: crypto/mldsa.PrivateKey.SignDeterministic
+    expected_operation: sign
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:687e2d2624686fe941adad4c831acc86d057d38e70d88ab0bf93881f10acb9ce
+- model: go.stdlib.kdf
+  library:
+    ecosystem: go
+    purl: pkg:golang/stdlib
+    versions: '>=1.24.0'
+  maturity: stable
+  precedence: 100
+  refs:
+  - https://pkg.go.dev/crypto/hkdf
+  - https://pkg.go.dev/crypto/pbkdf2
+  functions:
+    crypto/hkdf.Expand:
+      implies: hkdf
+      operation: key_derivation
+      params:
+      - index: 0
+        kind: hash_constructor
+        keyword: h
+        meaning: hash
+      - index: 1
+        keyword: pseudorandomKey
+        meaning: key
+      - index: 3
+        keyword: keyLength
+        meaning: output_length
+      returns:
+        binds: data_out
+      lifecycle: one_shot
+      symbols:
+      - crypto/hkdf.Expand
+    crypto/hkdf.Extract:
+      implies: hkdf
+      operation: key_derivation
+      params:
+      - index: 0
+        kind: hash_constructor
+        keyword: h
+        meaning: hash
+      - index: 1
+        keyword: secret
+        meaning: key
+      - index: 2
+        keyword: salt
+        meaning: salt
+      returns:
+        binds: data_out
+      lifecycle: one_shot
+      symbols:
+      - crypto/hkdf.Extract
+    crypto/hkdf.Key:
+      implies: hkdf
+      operation: key_derivation
+      params:
+      - index: 0
+        kind: hash_constructor
+        keyword: h
+        meaning: hash
+      - index: 1
+        keyword: secret
+        meaning: key
+      - index: 2
+        keyword: salt
+        meaning: salt
+      - index: 4
+        keyword: keyLength
+        meaning: output_length
+      returns:
+        binds: data_out
+      lifecycle: one_shot
+      symbols:
+      - crypto/hkdf.Key
+    crypto/pbkdf2.Key:
+      implies: pbkdf2
+      operation: key_derivation
+      params:
+      - index: 0
+        kind: hash_constructor
+        keyword: h
+        meaning: hash
+      - index: 1
+        keyword: password
+        meaning: password
+      - index: 2
+        keyword: salt
+        meaning: salt
+      - index: 3
+        keyword: iter
+        meaning: iterations
+      - index: 4
+        keyword: keyLength
+        meaning: output_length
+      returns:
+        binds: data_out
+      lifecycle: one_shot
+      symbols:
+      - crypto/pbkdf2.Key
+  tests:
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hkdf/hkdf_test.go
+    span: L301-L301
+    symbol: crypto/hkdf.Extract
+    expected_operation: key_derivation
+    expected_algorithm: hkdf
+    source_sha256: sha256:0a75813b5416de712402028bc41cec85ce1a5d31a6992f74f0223c5629c58dfc
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hkdf/hkdf_test.go
+    span: L309-L309
+    symbol: crypto/hkdf.Key
+    expected_operation: key_derivation
+    expected_algorithm: hkdf
+    source_sha256: sha256:0a75813b5416de712402028bc41cec85ce1a5d31a6992f74f0223c5629c58dfc
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/hkdf/hkdf_test.go
+    span: L318-L318
+    symbol: crypto/hkdf.Expand
+    expected_operation: key_derivation
+    expected_algorithm: hkdf
+    source_sha256: sha256:0a75813b5416de712402028bc41cec85ce1a5d31a6992f74f0223c5629c58dfc
+  - repo: https://github.com/golang/go
+    commit: 0066243b4935ff7770fb5f9d519495a2cebe15ef
+    path: src/crypto/pbkdf2/pbkdf2_test.go
+    span: L147-L147
+    symbol: crypto/pbkdf2.Key
+    expected_operation: key_derivation
+    expected_algorithm: pbkdf2
+    source_sha256: sha256:d40f0987072a6f45bb098dd5c1cd8fa472269d569ec0a18217cf422fb0c7f28a
+  - repo: https://github.com/golang/go
+    commit: 7b2881024c95a11ddb86663a616340aa3a88b67f
+    path: src/crypto/hkdf/example_test.go
+    span: L39-L39
+    symbol: crypto/hkdf.Key
+    expected_operation: key_derivation
+    expected_algorithm: hkdf
+    source_sha256: sha256:512e84f07d3bf792199a8607fded3d19de7a2c168f1f77eb95d2a571763ccc18
+  - repo: https://github.com/FiloSottile/hpke
+    commit: 73de0d40e4c029b58240bf5c64b480d44cdc8587
+    path: kdf.go
+    span: L102-L102
+    symbol: crypto/hkdf.Expand
+    expected_operation: key_derivation
+    expected_algorithm: hkdf
+    source_sha256: sha256:2ef7fa904ba282ae975eec62fb0ae9308147dd2cfba359be19e271944498d125
+  - repo: https://github.com/go-jose/go-jose
+    commit: 3c8a86c0b60170109f319d96b05da1e77cc8dbb4
+    path: symmetric.go
+    span: L332-L332
+    symbol: crypto/pbkdf2.Key
+    expected_operation: key_derivation
+    expected_algorithm: pbkdf2
+    source_sha256: sha256:082a23ba6e711f003092a43fa53bab47c744fddfcace6888ddf8a01f85cbd00d
+  - repo: https://github.com/FiloSottile/age
+    commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    path: tag/tag.go
+    span: L122-L122
+    symbol: crypto/hkdf.Extract
+    expected_operation: key_derivation
+    expected_algorithm: hkdf
+    source_sha256: sha256:bf02e73642324524fc08c86e604b5cb885fb1b895c7f4e79384c7c7b6039e346
+- model: go.stdlib.fips140
+  library:
+    ecosystem: go
+    purl: pkg:golang/stdlib
+    versions: '>=1.24.0'
+  maturity: stable
+  precedence: 100
+  refs:
+  - https://pkg.go.dev/crypto/fips140
+  functions:
+    crypto/fips140.Enabled:
+      lifecycle: unknown
+      symbols:
+      - crypto/fips140.Enabled
+      - fips140.Enabled
+    crypto/fips140.Version:
+      lifecycle: unknown
+      symbols:
+      - crypto/fips140.Version
+      - fips140.Version
+  tests:
+  - repo: https://github.com/golang/go
+    commit: e87b10ea2a2c6c65b80c4374af42b9c02ac9fb20
+    path: src/crypto/fips140/fips140_test.go
+    span: L16-L16
+    symbol: crypto/fips140.Enabled
+    expected_operation: unknown
+    source_sha256: sha256:a92bfe9dd283cae5ca252cdd20bf07fd321b718e9f7c6ae5a20bcb9853af1492
+  - repo: https://github.com/golang/go
+    commit: e87b10ea2a2c6c65b80c4374af42b9c02ac9fb20
+    path: src/crypto/fips140/fips140.go
+    span: L38-L40
+    symbol: crypto/fips140.Version
+    expected_operation: unknown
+    source_sha256: sha256:db61b788c8d84e5981eb0dd1287edeb5f81e90fe96328a709c31c36e46e30b84
+- model: go.stdlib.fips140_enforced
+  library:
+    ecosystem: go
+    purl: pkg:golang/stdlib
+    versions: '>=1.26.0'
+  maturity: stable
+  precedence: 100
+  refs:
+  - https://pkg.go.dev/crypto/fips140
+  functions:
+    crypto/fips140.Enforced:
+      lifecycle: unknown
+      symbols:
+      - crypto/fips140.Enforced
+      - fips140.Enforced
+  tests:
+  - repo: https://github.com/golang/go
+    commit: e87b10ea2a2c6c65b80c4374af42b9c02ac9fb20
+    path: src/crypto/fips140/enforcement_test.go
+    span: L30-L30
+    symbol: crypto/fips140.Enforced
+    expected_operation: unknown
+    source_sha256: sha256:c38528a8d2108868ef1dab150d7e4372dc963314e13f5cba587d4302ebee58c7

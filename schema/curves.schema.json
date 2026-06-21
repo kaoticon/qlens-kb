@@ -1,0 +1,165 @@
+{
+  "$id": "https://qlens.kaoticon.com/schema/kb/1/curves.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "additionalProperties": false,
+    "description": "Named elliptic curve definition (`kb/algorithms/curves.yaml`).",
+    "properties": {
+      "algorithm": {
+        "description": "Canonical algorithm registry ID bound to OIDs referencing this curve.",
+        "pattern": "^[a-z0-9][a-z0-9-]*$",
+        "type": "string"
+      },
+      "aliases": {
+        "default": [],
+        "description": "Ecosystem spelling aliases (`P-256`, `prime256v1`, ...).",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "classical_bits": {
+        "description": "Classical security strength in bits.",
+        "maximum": 65535,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "codepoints": {
+        "additionalProperties": false,
+        "default": null,
+        "description": "Protocol codepoints.",
+        "properties": {
+          "cose_crv": {
+            "description": "IANA COSE curve identifier.",
+            "type": "integer"
+          },
+          "jose_crv": {
+            "description": "IANA JOSE curve name.",
+            "type": "string"
+          },
+          "tls_group": {
+            "description": "IANA TLS Supported Groups codepoint.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "family": {
+        "description": "Curve family (`NIST-P`, `SECG-K`, `Brainpool`, `Montgomery`, `Edwards`, ...).",
+        "minLength": 1,
+        "type": "string"
+      },
+      "field_bits": {
+        "description": "Underlying field size in bits.",
+        "maximum": 65535,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "id": {
+        "description": "Canonical lowercase curve ID (`secp256r1`, `x25519`, ...).",
+        "pattern": "^[a-z0-9][a-z0-9._-]*$",
+        "type": "string"
+      },
+      "key_bits": {
+        "default": null,
+        "description": "Encoded key width in bits when distinct from `field_bits` (for example `256` on `x25519` and `ed25519`).",
+        "maximum": 65535,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "maturity": {
+        "description": "Entry maturity.",
+        "enum": [
+          "experimental",
+          "beta",
+          "stable"
+        ]
+      },
+      "named_group": {
+        "description": "Whether this curve is a named group with its own fixed key encoding rather than a bit-width-parameterized curve (for example Montgomery and Edwards curves).",
+        "type": "boolean"
+      },
+      "nist_level": {
+        "default": null,
+        "description": "NIST security level.",
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "oids": {
+        "default": [],
+        "description": "Associated ASN.1 curve OIDs.",
+        "items": {
+          "pattern": "^[0-9]+(\\.[0-9]+)+$",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "quantum": {
+        "additionalProperties": false,
+        "description": "Quantum vulnerability specification.",
+        "properties": {
+          "effective_bits": {
+            "description": "Post-quantum effective security strength in bits.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "status": {
+            "description": "Quantum security status classification.",
+            "enum": [
+              "shor_broken",
+              "grover_reduced",
+              "pq_safe",
+              "hybrid_pq",
+              "not_applicable",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "refs": {
+        "description": "Authoritative citations.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "security_status": {
+        "description": "Optional cryptographic hygiene status grounded in authoritative standards.",
+        "enum": [
+          "acceptable",
+          "legacy",
+          "deprecated",
+          "broken"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "family",
+      "algorithm",
+      "field_bits",
+      "classical_bits",
+      "quantum",
+      "maturity",
+      "refs"
+    ],
+    "type": "object"
+  },
+  "minItems": 1,
+  "title": "QLens KB Elliptic Curves",
+  "type": "array"
+}

@@ -1,0 +1,27 @@
+# Breadcrumb: qlens-kb / policies/qlens-hygiene.yaml
+policy: qlens-hygiene
+version: 1.0.0
+title: QLens Hygiene Rules for Broken Ciphers and Hashes
+maturity: stable
+refs:
+- NIST SP 800-131A Rev. 2
+- RFC 6149
+- RFC 6150
+- RFC 6151
+- RFC 7465
+extends: []
+rules:
+- id: hygiene.broken_hash
+  remediation:
+  - kb:recipe/sha1-to-sha256
+  title: Cryptographically broken or deprecated hash algorithm
+  match: ((u.algorithm.primitive in ["hash", "xof"] && u.algorithm.security_status == "broken") || u.algorithm.id == "sha-1") && u.purpose.value != "non_security"
+  verdict: disallowed
+  rationale: Hash algorithm is broken or disallowed for collision-dependent security use per NIST SP 800-131A Rev. 2, RFC 6149, RFC 6150, and RFC 6151.
+- id: hygiene.broken_cipher
+  remediation:
+  - kb:recipe/broken-cipher-to-aead
+  title: Cryptographically broken or deprecated cipher algorithm
+  match: ((u.algorithm.primitive in ["block-cipher", "stream-cipher"] && u.algorithm.security_status == "broken") || u.algorithm.id == "rc2") && u.purpose.value != "non_security"
+  verdict: disallowed
+  rationale: Cipher algorithm is broken or disallowed for security use per NIST SP 800-131A Rev. 2 and RFC 7465.

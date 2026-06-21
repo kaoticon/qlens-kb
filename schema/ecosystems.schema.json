@@ -1,0 +1,83 @@
+{
+  "$id": "https://qlens.kaoticon.com/schema/kb/1/ecosystems.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Declarative ecosystem registry, alias fallback, language ordering, and PQ assumption metadata\n(`algorithms/ecosystems.yaml`).",
+  "properties": {
+    "ecosystems": {
+      "description": "Canonical ecosystem identifiers declared for alias resolution and validation.",
+      "items": {
+        "description": "Validated cryptographic ecosystem namespace identifier (`^[a-z][a-z0-9-]*$`).",
+        "pattern": "^[a-z][a-z0-9-]*$",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "fallbacks": {
+      "additionalProperties": false,
+      "default": {},
+      "description": "Ordered fallback alias ecosystems consulted when a direct lookup misses the primary ecosystem.",
+      "patternProperties": {
+        "^[a-z][a-z0-9-]*$": {
+          "items": {
+            "description": "Validated cryptographic ecosystem namespace identifier (`^[a-z][a-z0-9-]*$`).",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "languages": {
+      "additionalProperties": {
+        "items": {
+          "description": "Validated cryptographic ecosystem namespace identifier (`^[a-z][a-z0-9-]*$`).",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "default": {},
+      "description": "Canonical ordered alias ecosystems consulted per source language.",
+      "type": "object"
+    },
+    "pq_assumptions": {
+      "additionalProperties": false,
+      "description": "Post-quantum hardness assumption identifiers mapped to their ancestor prefix hierarchy.",
+      "patternProperties": {
+        "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$",
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "protocol_aliases": {
+      "additionalProperties": {
+        "items": {
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "description": "Mapping from canonical ecosystem or protocol identifier to sub-protocol aliases.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*$",
+        "type": "string"
+      },
+      "type": "object"
+    }
+  },
+  "title": "QLens KB Ecosystem Resolution Rules",
+  "type": "object"
+}

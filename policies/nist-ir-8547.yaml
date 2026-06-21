@@ -1,0 +1,80 @@
+# Breadcrumb: qlens-kb / policies/nist-ir-8547.yaml
+policy: nist-ir-8547
+version: "2026.1"
+title: "NIST IR 8547 - Transition to Post-Quantum Cryptography Standards"
+maturity: stable
+refs:
+  - "https://csrc.nist.gov/pubs/ir/8547/final"
+extends: []
+params:
+  deprecate_date: "2030-12-31"
+  disallow_date: "2035-12-31"
+  approved_pq:
+    - "ml-kem"
+    - "ml-dsa"
+    - "slh-dsa"
+    - "lms"
+    - "xmss"
+    - "x25519mlkem768"
+    - "secp256r1mlkem768"
+    - "secp384r1mlkem1024"
+    - "mlkem768x25519-sha256"
+    - "composite-ml-dsa"
+    - "composite-ml-kem"
+  prestandard_pq:
+    - "kyber"
+    - "dilithium"
+    - "sphincs-plus"
+    - "x25519kyber768draft00"
+rules:
+  - id: ir8547.qv-pke.112
+    title: "112-bit or weaker quantum-vulnerable public-key algorithm"
+    match: 'u.quantum.status == "shor_broken" && u.classical_bits <= 112'
+    verdict: deprecated
+    deadline: "${params.deprecate_date}"
+    then:
+      verdict: disallowed
+      deadline: "${params.disallow_date}"
+    rationale: "Quantum-vulnerable public-key cryptography with <= 112 classical security bits is deprecated after 2030 and disallowed after 2035 under NIST IR 8547."
+    remediation: ["kb:recipe/pke-to-mlkem", "kb:recipe/sig-to-mldsa"]
+  - id: ir8547.qv-pke.128plus
+    title: "128-bit or stronger quantum-vulnerable public-key algorithm"
+    match: 'u.quantum.status == "shor_broken" && u.classical_bits >= 128'
+    verdict: deprecated
+    deadline: "${params.deprecate_date}"
+    then:
+      verdict: disallowed
+      deadline: "${params.disallow_date}"
+    rationale: "Quantum-vulnerable public-key cryptography with >= 128 classical security bits, including P-256, Ed25519, and RSA-3072, is deprecated after 2030 and disallowed after 2035 under the final NIST IR 8547."
+    remediation: ["kb:recipe/pke-to-mlkem", "kb:recipe/sig-to-mldsa"]
+  - id: ir8547.pq.approved
+    title: "NIST-approved post-quantum or hybrid PQ construction"
+    match: 'u.quantum.status in ["pq_safe", "hybrid_pq"] && u.algorithm.id in params.approved_pq'
+    verdict: acceptable
+    rationale: "Approved post-quantum or hybrid post-quantum algorithm per FIPS 203/204/205, SP 800-208, and SP 800-227."
+  - id: ir8547.pq.prestandard_draft
+    title: "Pre-standard NIST PQC Round 3 draft algorithm"
+    match: 'u.algorithm.id in params.prestandard_pq'
+    verdict: deprecated
+    rationale: "Pre-standard NIST Round 3 draft algorithms (Kyber, Dilithium, SPHINCS+, X25519Kyber768Draft00) do not interoperate with final FIPS 203/204/205 standards and are deprecated effective immediately."
+    remediation: ["kb:recipe/pke-to-mlkem", "kb:recipe/sig-to-mldsa"]
+  - id: ir8547.pq.not_yet_approved
+    title: "Post-quantum or hybrid construction not yet approved by NIST"
+    match: 'u.quantum.status in ["pq_safe", "hybrid_pq"] && !(u.algorithm.id in params.approved_pq) && !(u.algorithm.id in params.prestandard_pq)'
+    verdict: needs_review
+    rationale: "Algorithm is believed quantum-resistant or hybrid PQ (such as HQC, FN-DSA, FrodoKEM, Classic McEliece, BIKE, or sntrup761) but does not yet have a final NIST FIPS or SP approval under NIST IR 8547."
+  - id: ir8547.sym.weak_post_grover
+    title: "Symmetric or hash primitive below 64-bit post-Grover security"
+    match: 'u.quantum.status == "grover_reduced" && u.quantum.effective_bits < 64'
+    verdict: disallowed
+    rationale: "Symmetric or hash primitive falls below the minimum post-Grover strength threshold."
+  - id: ir8547.sym.adequate_post_grover
+    title: "Symmetric or hash primitive with at least 64-bit post-Grover security"
+    match: 'u.quantum.status == "grover_reduced" && u.quantum.effective_bits >= 64'
+    verdict: acceptable
+    rationale: "Symmetric or hash primitive retains sufficient post-Grover strength under NIST IR 8547."
+  - id: ir8547.non_applicable
+    title: "Non-security checksum or non-cryptographic operation"
+    match: 'u.quantum.status == "not_applicable"'
+    verdict: not_applicable
+    rationale: "Non-cryptographic usage is out of scope for NIST IR 8547."

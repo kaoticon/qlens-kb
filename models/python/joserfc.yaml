@@ -1,0 +1,251 @@
+# Breadcrumb: qlens-kb / models/python/joserfc.yaml
+- model: python.joserfc.okp
+  library:
+    ecosystem: python
+    purl: pkg:pypi/joserfc
+  maturity: stable
+  required_module: joserfc
+  refs:
+  - https://github.com/authlib/joserfc
+  functions:
+    joserfc.jwk.OKPKey.generate_key:
+      implies: ed25519
+      operation: key_generation
+      params:
+      - closed_enum: true
+        enum_map:
+          Ed25519: ed25519
+          Ed448: ed448
+          X25519: x25519
+          X448: x448
+        index: 0
+        keyword: crv
+        optional: true
+        meaning: algorithm
+      - index: 0
+        keyword: crv
+        optional: true
+        meaning: curve
+      symbols:
+      - joserfc.jwk.OKPKey.generate_key
+  tests:
+  - repo: https://github.com/lepture/authlib
+    commit: 549bda30e72d605673f065f4c44b2cead53c6621
+    path: tests/core/test_oauth2/test_rfc7523_private_key.py
+    span: L272-L272
+    symbol: joserfc.jwk.OKPKey.generate_key
+    expected_operation: key_generation
+    source_sha256: sha256:e6b9194ad98f7eceb6ed2d0e591bbc8f55016dd62a24977548d8d94bf8eb04e3
+- model: python.joserfc
+  library:
+    ecosystem: python
+    purl: pkg:pypi/joserfc
+  maturity: stable
+  stored_format: identified
+  required_module: joserfc
+  refs:
+  - https://github.com/authlib/joserfc
+  functions:
+    joserfc.jwe.decrypt_compact:
+      operation: decrypt
+      params:
+      - index: 0
+        keyword: value
+        meaning: data_in
+      - index: 1
+        keyword: key
+        meaning: key
+      - keyword: algorithms
+        optional: true
+        meaning: algorithm_allowlist
+      symbols:
+      - joserfc.jwe.decrypt_compact
+    joserfc.jwe.encrypt_compact:
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: protected
+        meaning: descriptor
+        fields:
+        - path: alg
+          meaning: algorithm
+        - path: enc
+          meaning: algorithm
+      - index: 1
+        keyword: plaintext
+        meaning: data_in
+      - index: 2
+        keyword: public_key
+        meaning: key
+      - keyword: algorithms
+        optional: true
+        meaning: algorithm_allowlist
+      symbols:
+      - joserfc.jwe.encrypt_compact
+    joserfc.jwk.ECKey.generate_key:
+      implies: ecdsa
+      operation: key_generation
+      params:
+      - index: 0
+        keyword: crv
+        optional: true
+        meaning: curve
+      symbols:
+      - joserfc.jwk.ECKey.generate_key
+    joserfc.jwk.OctKey.generate_key:
+      implies: hmac
+      operation: key_generation
+      params:
+      - index: 0
+        keyword: key_size
+        optional: true
+        meaning: key_size
+      symbols:
+      - joserfc.jwk.OctKey.generate_key
+    joserfc.jwk.RSAKey.generate_key:
+      implies: rsa
+      operation: key_generation
+      params:
+      - index: 0
+        keyword: key_size
+        optional: true
+        meaning: key_size
+      symbols:
+      - joserfc.jwk.RSAKey.generate_key
+    joserfc.jws.deserialize_compact:
+      operation: verify
+      params:
+      - index: 0
+        keyword: value
+        meaning: data_in
+      - index: 1
+        keyword: key
+        meaning: key
+      - keyword: algorithms
+        optional: true
+        meaning: algorithm_allowlist
+      symbols:
+      - joserfc.jws.deserialize_compact
+    joserfc.jws.serialize_compact:
+      operation: sign
+      params:
+      - index: 0
+        keyword: protected
+        meaning: descriptor
+        fields:
+        - path: alg
+          meaning: algorithm
+      - index: 1
+        keyword: payload
+        meaning: data_in
+      - index: 2
+        keyword: key
+        meaning: key
+      - keyword: algorithms
+        optional: true
+        meaning: algorithm_allowlist
+      symbols:
+      - joserfc.jws.serialize_compact
+    joserfc.jwt.decode:
+      operation: verify
+      params:
+      - index: 0
+        keyword: value
+        meaning: data_in
+      - index: 1
+        keyword: key
+        meaning: key
+      - keyword: algorithms
+        optional: true
+        meaning: algorithm_allowlist
+      symbols:
+      - joserfc.jwt.decode
+    joserfc.jwt.encode:
+      operation: sign
+      params:
+      - index: 0
+        keyword: header
+        meaning: descriptor
+        fields:
+        - path: alg
+          meaning: algorithm
+        - path: enc
+          meaning: algorithm
+      - index: 1
+        keyword: claims
+        meaning: data_in
+      - index: 2
+        keyword: key
+        meaning: key
+      - keyword: algorithms
+        optional: true
+        meaning: algorithm_allowlist
+      symbols:
+      - joserfc.jwt.encode
+  tests:
+  - repo: https://github.com/authlib/joserfc
+    commit: 61efcd64867ebaaee8536b7a430cfd0dde669221
+    path: tests/jwt/test_jwt.py
+    span: L24-L24
+    symbol: joserfc.jwt.encode
+    expected_operation: sign
+    source_sha256: sha256:dae506adf27f5951c405df83deb648aa5ee225975c4a494f34e8444394d4c4c6
+  - repo: https://github.com/authlib/joserfc
+    commit: 61efcd64867ebaaee8536b7a430cfd0dde669221
+    path: tests/jwt/test_jwt.py
+    span: L25-L25
+    symbol: joserfc.jwt.decode
+    expected_operation: verify
+    source_sha256: sha256:dae506adf27f5951c405df83deb648aa5ee225975c4a494f34e8444394d4c4c6
+  - repo: https://github.com/authlib/joserfc
+    commit: 61efcd64867ebaaee8536b7a430cfd0dde669221
+    path: tests/jws/test_compact.py
+    span: L25-L25
+    symbol: joserfc.jws.serialize_compact
+    expected_operation: sign
+    source_sha256: sha256:aa44a28e0bd1e4926a812b0b8f8388514ec8cba817b3743600642f9c57ab7415
+  - repo: https://github.com/authlib/joserfc
+    commit: 61efcd64867ebaaee8536b7a430cfd0dde669221
+    path: tests/jws/test_compact.py
+    span: L29-L29
+    symbol: joserfc.jws.deserialize_compact
+    expected_operation: verify
+    source_sha256: sha256:aa44a28e0bd1e4926a812b0b8f8388514ec8cba817b3743600642f9c57ab7415
+  - repo: https://github.com/authlib/joserfc
+    commit: 61efcd64867ebaaee8536b7a430cfd0dde669221
+    path: tests/jwe/test_compact.py
+    span: L28-L33
+    symbol: joserfc.jwe.encrypt_compact
+    expected_operation: encrypt
+    source_sha256: sha256:60b4bdae9fcc9f07db0ffdd18a58becfcf684a618df0aaf1a87ec7107f61629f
+  - repo: https://github.com/authlib/joserfc
+    commit: 61efcd64867ebaaee8536b7a430cfd0dde669221
+    path: tests/jwe/test_compact.py
+    span: L36-L40
+    symbol: joserfc.jwe.decrypt_compact
+    expected_operation: decrypt
+    source_sha256: sha256:60b4bdae9fcc9f07db0ffdd18a58becfcf684a618df0aaf1a87ec7107f61629f
+  - repo: https://github.com/authlib/joserfc
+    commit: 61efcd64867ebaaee8536b7a430cfd0dde669221
+    path: tests/jwk/test_ec_key.py
+    span: L18-L18
+    symbol: joserfc.jwk.ECKey.generate_key
+    expected_operation: key_generation
+    expected_algorithm: ecdsa
+    source_sha256: sha256:349f96c0d24c67a5ec4238d9b8527f25ca3d2774cbff73186bc40eb21cd4666e
+  - repo: https://github.com/authlib/joserfc
+    commit: 61efcd64867ebaaee8536b7a430cfd0dde669221
+    path: tests/jwk/test_rsa_key.py
+    span: L9-L9
+    symbol: joserfc.jwk.RSAKey.generate_key
+    expected_operation: key_generation
+    expected_algorithm: rsa
+    source_sha256: sha256:ebf05bb1af78694b856ecb9d09e79f9986d16b797b3cee051ebba61b0e0f5c8c
+  - repo: https://github.com/authlib/joserfc
+    commit: 61efcd64867ebaaee8536b7a430cfd0dde669221
+    path: tests/jwk/test_oct_key.py
+    span: L151-L151
+    symbol: joserfc.jwk.OctKey.generate_key
+    expected_operation: key_generation
+    expected_algorithm: hmac
+    source_sha256: sha256:66555d314302a182ffff4def662f380e5ea3cacb3aada7ee482adc233682509c

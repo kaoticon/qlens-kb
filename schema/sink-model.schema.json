@@ -1,0 +1,199 @@
+{
+  "$id": "https://qlens.kaoticon.com/schema/kb/1/sink-model.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "additionalProperties": false,
+    "description": "Source or sink model entry (`kb/sinks/*.yaml`).",
+    "properties": {
+      "base_weight": {
+        "default": null,
+        "description": "Optional base weight in `[0.0, 1.0]`.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "data_arg": {
+        "description": "Zero-based positional argument carrying the data sent or written.",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "id": {
+        "description": "Unique sink/source ID (`sink.network.java.socket`).",
+        "pattern": "^(sink|source)\\.[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "kind": {
+        "description": "Semantic kind (`network_out`, `object_store_write`, `credential`, `compare`, ...).",
+        "minLength": 1,
+        "type": "string"
+      },
+      "maturity": {
+        "description": "Entry maturity.",
+        "enum": [
+          "experimental",
+          "beta",
+          "stable"
+        ]
+      },
+      "patterns": {
+        "additionalProperties": false,
+        "default": null,
+        "description": "Pattern-based source rules.",
+        "properties": {
+          "http_form": {
+            "default": null,
+            "description": "Whether HTTP form inputs match.",
+            "type": "boolean"
+          },
+          "key_patterns": {
+            "default": [],
+            "description": "Config/env key globs.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "param_names": {
+            "default": [],
+            "description": "Parameter variable names matched by heuristic purpose rules.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "purpose": {
+        "description": "Inferred purpose contributed by reaching this sink/from this source.",
+        "enum": [
+          "confidentiality_at_rest",
+          "confidentiality_in_transit",
+          "integrity",
+          "authentication",
+          "key_establishment",
+          "password_storage",
+          "key_derivation",
+          "code_signing",
+          "randomness",
+          "non_security",
+          "unknown"
+        ]
+      },
+      "receiver_origin": {
+        "default": [],
+        "description": "Receiver factory symbols establishing sink origin.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "refs": {
+        "default": [],
+        "description": "Authoritative citations.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "symbols": {
+        "default": [],
+        "description": "Fully-qualified API symbols or wildcard stems.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "tests": {
+        "description": "Pinned real-source verification records.",
+        "items": {
+          "additionalProperties": false,
+          "description": "Pinned upstream source reference verifying a [`SinkDef`].",
+          "properties": {
+            "commit": {
+              "description": "Full 40-character lowercase hex commit SHA.",
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            "expected_operation": {
+              "description": "Optional expected cryptographic operation emitted at this call site.",
+              "enum": [
+                "encrypt",
+                "decrypt",
+                "sign",
+                "verify",
+                "encapsulate",
+                "decapsulate",
+                "key_agreement",
+                "key_transport",
+                "key_wrap",
+                "key_unwrap",
+                "key_generation",
+                "key_derivation",
+                "password_hash",
+                "hash",
+                "mac",
+                "mac_verify",
+                "random",
+                "protocol_config",
+                "certificate_validation",
+                "key_load",
+                "unknown"
+              ]
+            },
+            "notes": {
+              "description": "Optional context note for the pinned source citation.",
+              "type": "string"
+            },
+            "path": {
+              "description": "Path inside the repository.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "repo": {
+              "description": "Upstream GitHub repository URL.",
+              "pattern": "^https://github\\.com/[\\w.-]+/[\\w.-]+$",
+              "type": "string"
+            },
+            "source_sha256": {
+              "description": "SHA-256 digest of the pinned upstream source file (`sha256:<64 hex>`).",
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "span": {
+              "description": "Inclusive 1-based line span (for example `L41-L41`).",
+              "pattern": "^L[1-9]\\d*-L[1-9]\\d*$",
+              "type": "string"
+            },
+            "symbol": {
+              "description": "Expected matching source or sink symbol.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo",
+            "commit",
+            "path",
+            "symbol"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "kind",
+      "maturity",
+      "purpose"
+    ],
+    "type": "object"
+  },
+  "minItems": 1,
+  "title": "QLens KB Source and Sink Models",
+  "type": "array"
+}

@@ -1,0 +1,935 @@
+{
+  "$defs": {
+    "AstGrepRule": {
+      "additionalProperties": false,
+      "description": "An `ast-grep` structural match rule: a pattern and optional per-metavariable constraints.",
+      "properties": {
+        "constraints": {
+          "additionalProperties": true,
+          "description": "Optional per-metavariable constraint rules passed to `ast-grep-core`.",
+          "type": "object"
+        },
+        "pattern": {
+          "description": "Non-empty `ast-grep` pattern string containing metavariables (`$VAR`, `$$$ARGS`).",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "type": "object"
+    },
+    "Maturity": {
+      "description": "Maturity level assigned to Knowledge Base entries.",
+      "enum": [
+        "experimental",
+        "beta",
+        "stable"
+      ]
+    },
+    "Position": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "line": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "column"
+      ],
+      "type": "object"
+    },
+    "ProfileEdit": {
+      "description": "Target-aware operations that require source ownership and a behavior verifier.",
+      "enum": [
+        "nginx_protocol_floor",
+        "jwt_issuer_pin"
+      ]
+    },
+    "Range": {
+      "description": "1-based line and Unicode-scalar column source range.\n\n`end` is exclusive for non-empty ranges and equals `start` for point or\nartifact anchor sites.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/Position",
+          "description": "Exclusive end position for non-empty ranges, or equal to `start` for point/artifact anchor sites."
+        },
+        "start": {
+          "$ref": "#/$defs/Position",
+          "description": "Inclusive 1-based start position."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "RecipeDef": {
+      "additionalProperties": false,
+      "description": "Remediation recipe entry (`kb/recipes/*.yaml`).",
+      "properties": {
+        "applies_to": {
+          "additionalProperties": false,
+          "description": "Match criteria (`profile_kinds`, `operation`, `quantum_status`, `algorithm`, `params`, `observation`, `protocol`, `ext`).",
+          "properties": {
+            "algorithm": {
+              "$ref": "#/$defs/choice"
+            },
+            "ext": {
+              "additionalProperties": true,
+              "propertyNames": {
+                "pattern": "^[a-z][a-z0-9-]*[:.][a-z0-9_.-]+$"
+              },
+              "type": "object"
+            },
+            "observation": {
+              "$ref": "#/$defs/choice"
+            },
+            "operation": {
+              "$ref": "#/$defs/choice"
+            },
+            "params": {
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "type": [
+                      "string",
+                      "integer",
+                      "number",
+                      "boolean"
+                    ]
+                  },
+                  {
+                    "items": {
+                      "type": [
+                        "string",
+                        "integer",
+                        "number",
+                        "boolean"
+                      ]
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "primitive": {
+              "$ref": "#/$defs/choice"
+            },
+            "profile_kinds": {
+              "items": {
+                "$ref": "#/$defs/profileKind"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "protocol": {
+              "const": "tls"
+            },
+            "quantum_status": {
+              "$ref": "#/$defs/choice"
+            }
+          },
+          "type": "object"
+        },
+        "maturity": {
+          "$ref": "#/$defs/Maturity",
+          "description": "Entry maturity."
+        },
+        "recipe": {
+          "description": "Recipe identifier (`pke-to-mlkem`, `sig-to-mldsa`, `cipher-use-random-iv`, ...).",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$",
+          "type": "string"
+        },
+        "refs": {
+          "description": "Authoritative citations.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "strategies": {
+          "description": "Ordered migration strategies.",
+          "items": {
+            "$ref": "#/$defs/RecipeStrategy"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "title": {
+          "description": "Human-readable title.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "recipe",
+        "maturity",
+        "applies_to",
+        "strategies"
+      ],
+      "type": "object"
+    },
+    "RecipeSnippet": {
+      "additionalProperties": false,
+      "description": "Optional example for one edit language and a declared evidence context.",
+      "if": {
+        "properties": {
+          "language": {
+            "const": "config"
+          }
+        }
+      },
+      "properties": {
+        "language": {
+          "$ref": "#/$defs/language",
+          "description": "Programming language, or `config` with a specific dialect predicate."
+        },
+        "text": {
+          "description": "Reviewed example shown verbatim to the operator.",
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "when": {
+          "$ref": "#/$defs/selectors",
+          "description": "All selectors must match each affected usage."
+        }
+      },
+      "required": [
+        "language",
+        "when",
+        "text"
+      ],
+      "then": {
+        "properties": {
+          "when": {
+            "required": [
+              "dialect"
+            ]
+          }
+        }
+      },
+      "type": "object"
+    },
+    "RecipeStageSpec": {
+      "additionalProperties": false,
+      "dependentRequired": {
+        "patch": [
+          "tests"
+        ],
+        "tests": [
+          "patch"
+        ]
+      },
+      "description": "Single ordered stage definition inside a `data_migration` strategy.",
+      "properties": {
+        "behavior_tests": {
+          "description": "Behavior tests required before offering this stage's patch.",
+          "items": {
+            "$ref": "#/$defs/behaviorTest"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/stageKind",
+          "description": "Ordered stage kind (`dual_read`, `versioned_write`, `backfill`, `retire_legacy_read`)."
+        },
+        "patch": {
+          "$ref": "#/$defs/patchSpec",
+          "description": "Optional codemod producing this stage's verified patch (`dual_read`, `versioned_write`, `retire_legacy_read`)."
+        },
+        "requires": {
+          "additionalProperties": false,
+          "description": "Optional stage capability prerequisites.",
+          "properties": {
+            "feature": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "safety": {
+          "$ref": "#/$defs/safetySpec",
+          "description": "Optional per-stage safety override (defaults to `data_migration`)."
+        },
+        "steps": {
+          "description": "Optional stage guidance steps or backfill template instructions.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "tests": {
+          "description": "Real-corpus tests verifying `patch` (required whenever `patch` is present).",
+          "items": {
+            "$ref": "#/$defs/testCase"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "RecipeStrategy": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "profile_provider"
+            ]
+          },
+          "then": {
+            "required": [
+              "profile_edit"
+            ]
+          }
+        }
+      ],
+      "dependentRequired": {
+        "patch": [
+          "tests"
+        ],
+        "tests": [
+          "patch"
+        ]
+      },
+      "description": "Single remediation strategy inside a [`RecipeDef`].",
+      "if": {
+        "required": [
+          "profile_edit"
+        ]
+      },
+      "not": {
+        "allOf": [
+          {
+            "required": [
+              "patch"
+            ]
+          },
+          {
+            "required": [
+              "stages"
+            ]
+          }
+        ]
+      },
+      "properties": {
+        "behavior_tests": {
+          "description": "Behavior test templates verifying this strategy's codemod.",
+          "items": {
+            "$ref": "#/$defs/behaviorTest"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "Strategy identifier (`hybrid-tls`, `kem-dem`, ...).",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$",
+          "type": "string"
+        },
+        "patch": {
+          "$ref": "#/$defs/patchSpec",
+          "description": "Optional codemod specification (`ast-grep`, `span_template`, or `edit_set`)."
+        },
+        "profile_edit": {
+          "$ref": "#/$defs/ProfileEdit",
+          "description": "Operator-targeted edit operation with a dedicated behavior verifier."
+        },
+        "profile_provider": {
+          "description": "Optional unversioned PURL naming the runtime provider required by `profile_edit`.",
+          "pattern": "^pkg:",
+          "type": "string"
+        },
+        "requires": {
+          "additionalProperties": false,
+          "description": "Capability prerequisites.",
+          "properties": {
+            "feature": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "safety": {
+          "$ref": "#/$defs/safetySpec",
+          "description": "Safety classification (static or conditional `{class, requires_facts, otherwise}`)."
+        },
+        "snippets": {
+          "description": "Reviewed examples for this strategy. Ambiguous matches suppress the hint.",
+          "items": {
+            "$ref": "#/$defs/RecipeSnippet"
+          },
+          "type": "array"
+        },
+        "stages": {
+          "description": "Ordered stage definitions for a staged data-migration strategy.",
+          "items": {
+            "$ref": "#/$defs/RecipeStageSpec"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "steps": {
+          "description": "Guided human-readable remediation steps.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "tests": {
+          "description": "Corpus test references with exact expected edits (required whenever `patch` is present).",
+          "items": {
+            "$ref": "#/$defs/testCase"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "when": {
+          "$ref": "#/$defs/selectors",
+          "description": "Optional applicability condition."
+        }
+      },
+      "required": [
+        "id",
+        "safety",
+        "steps"
+      ],
+      "then": {
+        "not": {
+          "required": [
+            "patch"
+          ]
+        },
+        "properties": {
+          "safety": {
+            "const": "interop_change"
+          }
+        }
+      },
+      "type": "object"
+    },
+    "astGrepPatch": {
+      "additionalProperties": false,
+      "description": "Source-code structural rewrite evaluated with `ast-grep-core`.",
+      "properties": {
+        "engine": {
+          "const": "ast-grep",
+          "type": "string"
+        },
+        "ensure_import": {
+          "description": "Optional imports inserted once when editing the target file.",
+          "items": {
+            "$ref": "#/$defs/ensureImport"
+          },
+          "type": "array"
+        },
+        "fix": {
+          "description": "Replacement pattern referencing the rule's metavariables.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "language": {
+          "$ref": "#/$defs/codeLanguage",
+          "description": "Lowercase source language identifier (`java`, `kotlin`, `python`, `go`, `javascript`, `typescript`, `c`, `cpp`, `csharp`, `rust`)."
+        },
+        "rule": {
+          "$ref": "#/$defs/AstGrepRule",
+          "description": "Structural pattern and metavariable constraints."
+        }
+      },
+      "required": [
+        "engine",
+        "language",
+        "rule",
+        "fix"
+      ],
+      "type": "object"
+    },
+    "behaviorTest": {
+      "additionalProperties": false,
+      "description": "Behavior test template reference attached to a strategy or series stage.",
+      "properties": {
+        "framework": {
+          "$ref": "#/$defs/behaviorTestFramework",
+          "description": "Target ecosystem test framework (`go_testing`, `junit`, `pytest`, `node_test`, `rust_test`, `xunit`, `nunit`, `c_binary`)."
+        },
+        "kind": {
+          "$ref": "#/$defs/behaviorTestKind",
+          "description": "Behavior test category (`round_trip`, `negative`, `negotiation_fallback`, `legacy_read`)."
+        },
+        "template": {
+          "description": "Path relative to `kb/recipes/` naming a `minijinja` template under `behavior/`.",
+          "pattern": "^behavior/[A-Za-z0-9._/-]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "framework",
+        "template"
+      ],
+      "type": "object"
+    },
+    "behaviorTestFramework": {
+      "description": "Supported behavior-test runner frameworks.",
+      "enum": [
+        "go_testing",
+        "junit",
+        "pytest",
+        "node_test",
+        "rust_test",
+        "xunit",
+        "nunit",
+        "c_binary"
+      ]
+    },
+    "behaviorTestKind": {
+      "description": "Behavior-test category in KB recipes and QLG verification records.",
+      "enum": [
+        "round_trip",
+        "negative",
+        "negotiation_fallback",
+        "legacy_read"
+      ]
+    },
+    "choice": {
+      "oneOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      ]
+    },
+    "codeLanguage": {
+      "enum": [
+        "java",
+        "kotlin",
+        "python",
+        "go",
+        "javascript",
+        "typescript",
+        "c",
+        "cpp",
+        "csharp",
+        "rust"
+      ]
+    },
+    "dependencySpec": {
+      "additionalProperties": false,
+      "description": "Format-preserving dependency manifest upgrade specification.",
+      "properties": {
+        "manifest": {
+          "$ref": "#/$defs/manifestKind",
+          "description": "Target manifest format (`go_mod`, `cargo`, `maven`, `gradle`, `npm`, `pyproject`, `requirements`, `csproj`, ...)."
+        },
+        "package": {
+          "description": "Unversioned PURL naming the target package (`pkg:...`).",
+          "pattern": "^pkg:",
+          "type": "string"
+        },
+        "version": {
+          "description": "Semver range required by the migrated code (e.g. `\">=1.24\"`).",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "manifest",
+        "package",
+        "version"
+      ],
+      "type": "object"
+    },
+    "editSetMember": {
+      "additionalProperties": false,
+      "description": "Single codemod entry inside a [`RecipePatch::EditSet`].",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/editSetTarget",
+          "description": "Fact-relative site role (`target`, `peer`, `producer`, `consumer`)."
+        },
+        "codemod": {
+          "description": "Inner single-site codemod (`ast-grep` or `span_template`; edit sets do not nest).",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/astGrepPatch"
+            },
+            {
+              "$ref": "#/$defs/spanTemplatePatch"
+            }
+          ]
+        },
+        "ensure_import": {
+          "description": "Optional imports inserted when editing this member's file.",
+          "items": {
+            "$ref": "#/$defs/ensureImport"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "Member identifier unique within the strategy (`[a-z0-9][a-z0-9._-]*`).",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "at",
+        "codemod"
+      ],
+      "type": "object"
+    },
+    "editSetPatch": {
+      "additionalProperties": false,
+      "description": "Grouped multi-site codemod resolved by recorded facts and applied atomically.",
+      "properties": {
+        "dependency": {
+          "description": "Optional format-preserving dependency manifest updates (`allow_dependency_upgrade` required).",
+          "items": {
+            "$ref": "#/$defs/dependencySpec"
+          },
+          "type": "array"
+        },
+        "engine": {
+          "const": "edit_set",
+          "type": "string"
+        },
+        "members": {
+          "description": "Ordered non-empty list of member codemods resolved via `target`, `peer`, `producer`, or `consumer`.",
+          "items": {
+            "$ref": "#/$defs/editSetMember"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "engine",
+        "members"
+      ],
+      "type": "object"
+    },
+    "editSetTarget": {
+      "description": "Fact-relative member target role in an `edit_set` recipe.",
+      "enum": [
+        "target",
+        "peer",
+        "producer",
+        "consumer"
+      ]
+    },
+    "ensureImport": {
+      "additionalProperties": false,
+      "description": "Declarative import insertion specification.",
+      "properties": {
+        "import": {
+          "description": "Native import / `use` / header string inserted once at the language's canonical position.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "language": {
+          "$ref": "#/$defs/codeLanguage",
+          "description": "Lowercase source language identifier (`java`, `kotlin`, `python`, `go`, `javascript`, `typescript`, `c`, `cpp`, `csharp`, `rust`)."
+        }
+      },
+      "required": [
+        "language",
+        "import"
+      ],
+      "type": "object"
+    },
+    "language": {
+      "enum": [
+        "java",
+        "kotlin",
+        "python",
+        "go",
+        "javascript",
+        "typescript",
+        "c",
+        "cpp",
+        "csharp",
+        "rust",
+        "config"
+      ]
+    },
+    "manifestKind": {
+      "description": "Supported package manifest editors in KB recipe `dependency` clauses.",
+      "enum": [
+        "go_mod",
+        "go_toolchain",
+        "cargo",
+        "maven",
+        "gradle",
+        "npm",
+        "pyproject",
+        "requirements",
+        "csproj"
+      ]
+    },
+    "patchSpec": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/astGrepPatch"
+        },
+        {
+          "$ref": "#/$defs/spanTemplatePatch"
+        },
+        {
+          "$ref": "#/$defs/editSetPatch"
+        }
+      ]
+    },
+    "profileKind": {
+      "enum": [
+        "tls_minimum",
+        "jwt_issuer_policy",
+        "stored_envelope",
+        "hybrid_key_exchange",
+        "kem_migration",
+        "signature_migration"
+      ]
+    },
+    "safetySpec": {
+      "oneOf": [
+        {
+          "enum": [
+            "drop_in",
+            "interop_change",
+            "data_migration"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "enum": [
+                "drop_in",
+                "interop_change",
+                "data_migration"
+              ]
+            },
+            "otherwise": {
+              "enum": [
+                "drop_in",
+                "interop_change",
+                "data_migration"
+              ]
+            },
+            "requires_facts": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "class",
+            "requires_facts",
+            "otherwise"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "selectors": {
+      "additionalProperties": false,
+      "dependentRequired": {
+        "provider_version": [
+          "provider"
+        ]
+      },
+      "properties": {
+        "algorithm": {
+          "$ref": "#/$defs/choice"
+        },
+        "dialect": {
+          "enum": [
+            "nginx",
+            "openssl",
+            "haproxy"
+          ]
+        },
+        "ext": {
+          "additionalProperties": true,
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9-]*[:.][a-z0-9_.-]+$"
+          },
+          "type": "object"
+        },
+        "feature": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "language": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/language"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/language"
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          ]
+        },
+        "operation": {
+          "$ref": "#/$defs/choice"
+        },
+        "params": {
+          "$ref": "#/$defs/RecipeDef/properties/applies_to/properties/params"
+        },
+        "primitive": {
+          "$ref": "#/$defs/choice"
+        },
+        "protocol": {
+          "const": "tls"
+        },
+        "provider": {
+          "pattern": "^pkg:",
+          "type": "string"
+        },
+        "provider_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "purpose": {
+          "$ref": "#/$defs/choice"
+        }
+      },
+      "type": "object"
+    },
+    "spanTemplatePatch": {
+      "additionalProperties": false,
+      "description": "Configuration directive span replacement evaluated with `minijinja`.",
+      "properties": {
+        "engine": {
+          "const": "span_template",
+          "type": "string"
+        },
+        "target": {
+          "description": "Directive target identifier (`directive.<name>`).",
+          "pattern": "^directive\\.[A-Za-z0-9_.-]+$",
+          "type": "string"
+        },
+        "template": {
+          "description": "`minijinja` template string rendered over `values`.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "engine",
+        "target",
+        "template"
+      ],
+      "type": "object"
+    },
+    "stageKind": {
+      "description": "Ordered stage kind in a staged data-migration patch series.",
+      "enum": [
+        "dual_read",
+        "versioned_write",
+        "backfill",
+        "retire_legacy_read"
+      ]
+    },
+    "testCase": {
+      "additionalProperties": false,
+      "description": "A pinned upstream source file and the exact edits the strategy's codemod must produce in it.",
+      "properties": {
+        "commit": {
+          "description": "Pinned 40-character lowercase hex commit SHA.",
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "edits": {
+          "description": "Non-empty list of exact expected edits.",
+          "items": {
+            "$ref": "#/$defs/testEdit"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "path": {
+          "description": "Repository-relative file path containing the migration point.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "repo": {
+          "description": "Repository URL for the source fixture.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "commit",
+        "path",
+        "edits"
+      ],
+      "type": "object"
+    },
+    "testEdit": {
+      "additionalProperties": false,
+      "description": "One expected text edit in [`RecipeTest::path`] (or `file` in multi-file edits), in QLG `patch.edits[]` form.",
+      "properties": {
+        "file": {
+          "description": "Optional repository-relative target file path (defaults to [`RecipeTest::path`]).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "range": {
+          "$ref": "#/$defs/Range",
+          "description": "1-based start and end line/column span replaced by the codemod."
+        },
+        "replacement": {
+          "description": "Exact replacement text emitted for `range`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "range",
+        "replacement"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://qlens.kaoticon.com/schema/kb/1/recipe.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "$ref": "#/$defs/RecipeDef"
+  },
+  "minItems": 1,
+  "title": "QLens KB Remediation Recipes",
+  "type": "array"
+}

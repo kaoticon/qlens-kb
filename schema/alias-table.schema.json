@@ -1,0 +1,281 @@
+{
+  "$id": "https://qlens.kaoticon.com/schema/kb/1/alias-table.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Ecosystem alias table (`kb/algorithms/aliases/<ecosystem>.yaml`).",
+  "properties": {
+    "ecosystem": {
+      "description": "Target ecosystem namespace.",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "type": "string"
+    },
+    "entries": {
+      "description": "Alias entries evaluated in precedence order.",
+      "items": {
+        "additionalProperties": false,
+        "description": "Single alias mapping entry.",
+        "properties": {
+          "default_provider": {
+            "default": null,
+            "description": "Provider whose omitted parameters this alias describes.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "default_service": {
+            "default": null,
+            "description": "Service to which the provider defaults apply.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "default_source": {
+            "default": null,
+            "description": "Attribution source when `defaulted` parameters are attached.",
+            "enum": [
+              "library_default",
+              "provider_default",
+              "system_config"
+            ]
+          },
+          "generic_algorithm": {
+            "default": null,
+            "description": "Algorithm family before provider-dependent specialization.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "match": {
+            "description": "Matcher predicate specifying how raw spellings are recognized.",
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "description": "Exact literal ecosystem spelling.",
+                "properties": {
+                  "literal": {
+                    "description": "Exact literal ecosystem spelling.",
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "literal"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "description": "Regular expression pattern matched against ecosystem spelling.",
+                "properties": {
+                  "regex": {
+                    "description": "Regular expression pattern matched against ecosystem spelling.",
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "regex"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "description": "Dotted ASN.1 OID.",
+                "properties": {
+                  "oid": {
+                    "description": "Dotted ASN.1 OID.",
+                    "pattern": "^[0-9]+(\\.[0-9]+)+$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "oid"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "description": "Glob/wildcard widened string-set pattern (e.g., `AES/*/NoPadding`).",
+                "properties": {
+                  "pattern": {
+                    "description": "Glob/wildcard widened string-set pattern (e.g., `AES/*/NoPadding`).",
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "pattern"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maturity": {
+            "default": null,
+            "description": "Optional per-entry maturity override.",
+            "enum": [
+              "experimental",
+              "beta",
+              "stable"
+            ]
+          },
+          "note": {
+            "default": null,
+            "description": "Explanatory note.",
+            "type": "string"
+          },
+          "refs": {
+            "default": [],
+            "description": "Authoritative citations.",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "service_algorithms": {
+            "additionalProperties": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "default": {},
+            "description": "Algorithm-family overrides when the same name belongs to different services.",
+            "type": "object"
+          },
+          "services": {
+            "default": [],
+            "description": "JCA services for which this spelling is established.",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "to": {
+            "additionalProperties": false,
+            "description": "Canonical target algorithm and parameter bindings.",
+            "properties": {
+              "algorithm": {
+                "description": "Canonical registry algorithm ID.",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "type": "string"
+              },
+              "candidates": {
+                "default": [],
+                "description": "Explicit candidate bare canonical algorithm implications for widened pattern matches.",
+                "items": {
+                  "allOf": [
+                    {
+                      "pattern": "^[a-z0-9][a-z0-9-]*(@[A-Za-z0-9-]+)?(\\?[a-z_]+=[a-z0-9-]+(&[a-z_]+=[a-z0-9-]+)*)?$"
+                    },
+                    {
+                      "not": {
+                        "const": "none"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "^calg:"
+                      }
+                    }
+                  ],
+                  "description": "Canonical algorithm implication without the calg: URI prefix.",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "parameter_set": {
+                "default": null,
+                "description": "Optional parameter set name.",
+                "minLength": 1,
+                "type": "string"
+              },
+              "params": {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": false,
+                      "description": "Parameter value filled from a provider/library default.",
+                      "properties": {
+                        "defaulted": {
+                          "anyOf": [
+                            {
+                              "description": "Boolean scalar.",
+                              "type": "boolean"
+                            },
+                            {
+                              "description": "Signed integer scalar.",
+                              "type": "integer"
+                            },
+                            {
+                              "description": "String scalar.",
+                              "type": "string"
+                            }
+                          ],
+                          "description": "Implicitly selected scalar value."
+                        }
+                      },
+                      "required": [
+                        "defaulted"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "anyOf": [
+                        {
+                          "description": "Boolean scalar.",
+                          "type": "boolean"
+                        },
+                        {
+                          "description": "Signed integer scalar.",
+                          "type": "integer"
+                        },
+                        {
+                          "description": "String scalar.",
+                          "type": "string"
+                        }
+                      ],
+                      "description": "Parameter value explicitly encoded in the spelling."
+                    }
+                  ],
+                  "description": "Parameter value bound by an alias rule (explicit or defaulted)."
+                },
+                "default": {},
+                "description": "Resolved or defaulted parameter values.",
+                "type": "object"
+              },
+              "partial": {
+                "default": false,
+                "description": "Marks partial/pattern aliases that resolve to [`AliasResolution::Pattern`].",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "algorithm"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "match",
+          "to"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "maturity": {
+      "description": "Table maturity.",
+      "enum": [
+        "experimental",
+        "beta",
+        "stable"
+      ]
+    }
+  },
+  "required": [
+    "ecosystem",
+    "maturity",
+    "entries"
+  ],
+  "title": "QLens KB Alias Table",
+  "type": "object"
+}

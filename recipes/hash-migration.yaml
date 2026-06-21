@@ -1,0 +1,49 @@
+# Breadcrumb: qlens-kb / recipes/hash-migration.yaml
+- recipe: sha1-to-sha256
+  title: Migrate SHA-1 or HMAC-SHA-1 usages to SHA-256 or SHA-384
+  maturity: stable
+  applies_to:
+    algorithm:
+    - md2
+    - md4
+    - md5
+    - sha-1
+    - hmac?hash=sha-1
+    operation:
+    - hash
+    - mac
+    - mac_verify
+    - sign
+    - verify
+  strategies:
+  - id: go-sha1-new-to-sha256
+    when:
+      language: go
+      algorithm: sha-1
+      operation: hash
+    safety: interop_change
+    steps:
+    - Migrate SHA-1 digest producers and consumers together. Use SHA-256 and check stored and transmitted digest lengths.
+  - id: js-sha1-to-sha256
+    when:
+      language:
+      - javascript
+      - typescript
+    safety: interop_change
+    steps:
+    - Use SHA-256 for the digest and update dependent verifiers, persistence formats and protocol peers together.
+  - id: py-hashlib-sha1
+    when:
+      language: python
+      algorithm: sha-1
+      operation: hash
+    safety: interop_change
+    steps:
+    - Switch the digest to SHA-256 or SHA-384. Update stored formats and coordinate the change with every verifier.
+  - id: format-change
+    safety: interop_change
+    steps:
+    - Migrate wire protocol, signature scheme, or persisted digest format from SHA-1 to SHA-256 or SHA-384
+  refs:
+  - NIST SP 800-131A Rev. 2
+  - NIST SP 800-57 Part 1 Rev. 5

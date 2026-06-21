@@ -1,0 +1,35 @@
+# Breadcrumb: qlens-kb / models/go/webauthn.yaml
+- model: go.webauthn
+  library:
+    ecosystem: go
+    purl: pkg:golang/github.com/go-webauthn/webauthn
+  maturity: stable
+  precedence: 100
+  refs:
+  - https://pkg.go.dev/github.com/go-webauthn/webauthn/webauthn
+  types:
+    github.com/go-webauthn/webauthn/webauthn.WebAuthn:
+      factory:
+      - lifecycle: factory
+        symbol: github.com/go-webauthn/webauthn/webauthn.WebAuthn
+      - lifecycle: factory
+        symbol: github.com/go-webauthn/webauthn/webauthn.New
+      fields:
+        Config:
+          meaning: protocol_config
+      operation: protocol_config
+  tests:
+  - commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+    expected_operation: unknown
+    source_sha256: sha256:c5902bded7f9683e02b6bc3da7b7bd4ca16f025514aeff513f592e57335ab2db
+    path: modules/auth/webauthn/webauthn.go
+    repo: https://github.com/go-gitea/gitea
+    span: L29-L44
+    symbol: github.com/go-webauthn/webauthn/webauthn.WebAuthn
+  - commit: a4c6fc6a4399bcd1ba982c116189f1598d9d5eec
+    expected_operation: unknown
+    source_sha256: sha256:b4a9b73b307498e6a13a80b14dba98b829d9a1657ac41afc7dde3b33f64dcdca
+    path: webauthn/example_new_test.go
+    repo: https://github.com/go-webauthn/webauthn
+    span: L13-L13
+    symbol: github.com/go-webauthn/webauthn/webauthn.New

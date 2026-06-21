@@ -1,0 +1,201 @@
+# Breadcrumb: qlens-kb / models/go/filippo-hpke.yaml
+- model: go.filippo_hpke
+  library:
+    ecosystem: go
+    purl: pkg:golang/filippo.io/hpke
+  maturity: stable
+  precedence: 100
+  functions:
+    filippo.io/hpke.MLKEM768P256:
+      returns:
+        type: filippo.io/hpke.MLKEM768P256
+      lifecycle: parameter_descriptor
+      symbols:
+      - filippo.io/hpke.MLKEM768P256
+      - hpke.MLKEM768P256
+    filippo.io/hpke.MLKEM768P256.GenerateKey:
+      implies: secp256r1mlkem768
+      operation: key_generation
+      symbols:
+      - filippo.io/hpke.MLKEM768P256.GenerateKey
+      - hpke.MLKEM768P256.GenerateKey
+    filippo.io/hpke.MLKEM768P256.NewPrivateKey:
+      implies: secp256r1mlkem768
+      operation: key_load
+      params:
+      - index: 0
+        meaning: private_key
+      symbols:
+      - filippo.io/hpke.MLKEM768P256.NewPrivateKey
+      - hpke.MLKEM768P256.NewPrivateKey
+    filippo.io/hpke.MLKEM768P256.NewPublicKey:
+      implies: secp256r1mlkem768
+      operation: key_load
+      params:
+      - index: 0
+        meaning: public_key
+      symbols:
+      - filippo.io/hpke.MLKEM768P256.NewPublicKey
+      - hpke.MLKEM768P256.NewPublicKey
+    filippo.io/hpke.MLKEM768X25519:
+      returns:
+        type: filippo.io/hpke.MLKEM768X25519
+      lifecycle: parameter_descriptor
+      symbols:
+      - filippo.io/hpke.MLKEM768X25519
+      - hpke.MLKEM768X25519
+    filippo.io/hpke.MLKEM768X25519.GenerateKey:
+      implies: x25519mlkem768
+      operation: key_generation
+      symbols:
+      - filippo.io/hpke.MLKEM768X25519.GenerateKey
+      - hpke.MLKEM768X25519.GenerateKey
+    filippo.io/hpke.MLKEM768X25519.NewPrivateKey:
+      implies: x25519mlkem768
+      operation: key_load
+      params:
+      - index: 0
+        meaning: private_key
+      symbols:
+      - filippo.io/hpke.MLKEM768X25519.NewPrivateKey
+      - hpke.MLKEM768X25519.NewPrivateKey
+    filippo.io/hpke.MLKEM768X25519.NewPublicKey:
+      implies: x25519mlkem768
+      operation: key_load
+      params:
+      - index: 0
+        meaning: public_key
+      symbols:
+      - filippo.io/hpke.MLKEM768X25519.NewPublicKey
+      - hpke.MLKEM768X25519.NewPublicKey
+    filippo.io/hpke.NewReceiver:
+      operation: decapsulate
+      params:
+      - index: 0
+        meaning: data_in
+      - index: 1
+        meaning: private_key
+      returns:
+        type: filippo.io/hpke.Receiver
+      symbols:
+      - filippo.io/hpke.NewReceiver
+      - filippo.io/hpke.NewRecipient
+      - hpke.NewReceiver
+      - hpke.NewRecipient
+    filippo.io/hpke.NewSender:
+      operation: encapsulate
+      params:
+      - index: 0
+        meaning: public_key
+      returns:
+        type: filippo.io/hpke.Sender
+      symbols:
+      - filippo.io/hpke.NewSender
+      - hpke.NewSender
+    filippo.io/hpke.Receiver.Open:
+      implies: chacha20-poly1305
+      operation: decrypt
+      params:
+      - index: 1
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - filippo.io/hpke.Receiver.Open
+      - filippo.io/hpke.Recipient.Open
+      - hpke.Receiver.Open
+      - hpke.Recipient.Open
+    filippo.io/hpke.Sender.Seal:
+      implies: chacha20-poly1305
+      operation: encrypt
+      params:
+      - index: 1
+        meaning: data_in
+      returns:
+        binds: data_out
+      symbols:
+      - filippo.io/hpke.Sender.Seal
+      - hpke.Sender.Seal
+  tests:
+  - commit: 7fa810b20a9da4169a4dc170a93ea552a9f56ded
+    expected_algorithm: secp256r1mlkem768
+    expected_operation: key_generation
+    source_sha256: sha256:9e037242cee6bc9a83dd96d2b639ad50081335c207190f9e7fee3ea84c4e6a95
+    path: tag/internal/tagtest/tagtest.go
+    repo: https://github.com/FiloSottile/age
+    span: L99-L99
+    symbol: filippo.io/hpke.MLKEM768P256.GenerateKey
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_algorithm: x25519mlkem768
+    expected_operation: key_load
+    source_sha256: sha256:0627337000dca853ce2381f167cbd31ab408a336a6fde35796954722429b0ea8
+    path: pq.go
+    repo: https://github.com/FiloSottile/age
+    span: L36-L36
+    symbol: filippo.io/hpke.MLKEM768X25519.NewPublicKey
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_operation: unknown
+    source_sha256: sha256:0627337000dca853ce2381f167cbd31ab408a336a6fde35796954722429b0ea8
+    path: pq.go
+    repo: https://github.com/FiloSottile/age
+    span: L36-L36
+    symbol: filippo.io/hpke.MLKEM768X25519
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_operation: encapsulate
+    source_sha256: sha256:0627337000dca853ce2381f167cbd31ab408a336a6fde35796954722429b0ea8
+    path: pq.go
+    repo: https://github.com/FiloSottile/age
+    span: L72-L72
+    symbol: filippo.io/hpke.NewSender
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_operation: encrypt
+    source_sha256: sha256:0627337000dca853ce2381f167cbd31ab408a336a6fde35796954722429b0ea8
+    path: pq.go
+    repo: https://github.com/FiloSottile/age
+    span: L76-L76
+    symbol: filippo.io/hpke.Sender.Seal
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_algorithm: x25519mlkem768
+    expected_operation: key_load
+    source_sha256: sha256:0627337000dca853ce2381f167cbd31ab408a336a6fde35796954722429b0ea8
+    path: pq.go
+    repo: https://github.com/FiloSottile/age
+    span: L106-L106
+    symbol: filippo.io/hpke.MLKEM768X25519.NewPrivateKey
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_algorithm: x25519mlkem768
+    expected_operation: key_generation
+    source_sha256: sha256:0627337000dca853ce2381f167cbd31ab408a336a6fde35796954722429b0ea8
+    path: pq.go
+    repo: https://github.com/FiloSottile/age
+    span: L115-L115
+    symbol: filippo.io/hpke.MLKEM768X25519.GenerateKey
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_operation: decapsulate
+    source_sha256: sha256:0627337000dca853ce2381f167cbd31ab408a336a6fde35796954722429b0ea8
+    path: pq.go
+    repo: https://github.com/FiloSottile/age
+    span: L158-L158
+    symbol: filippo.io/hpke.NewRecipient
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_operation: decrypt
+    source_sha256: sha256:0627337000dca853ce2381f167cbd31ab408a336a6fde35796954722429b0ea8
+    path: pq.go
+    repo: https://github.com/FiloSottile/age
+    span: L164-L164
+    symbol: filippo.io/hpke.Recipient.Open
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_operation: unknown
+    source_sha256: sha256:bf02e73642324524fc08c86e604b5cb885fb1b895c7f4e79384c7c7b6039e346
+    path: tag/tag.go
+    repo: https://github.com/FiloSottile/age
+    span: L88-L88
+    symbol: filippo.io/hpke.MLKEM768P256
+  - commit: b74dce4cdbe35b5e5f66c06d9612b72f89028758
+    expected_algorithm: secp256r1mlkem768
+    expected_operation: key_load
+    source_sha256: sha256:bf02e73642324524fc08c86e604b5cb885fb1b895c7f4e79384c7c7b6039e346
+    path: tag/tag.go
+    repo: https://github.com/FiloSottile/age
+    span: L88-L88
+    symbol: filippo.io/hpke.MLKEM768P256.NewPublicKey

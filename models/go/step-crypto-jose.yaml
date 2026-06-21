@@ -1,0 +1,111 @@
+# Breadcrumb: qlens-kb / models/go/step-crypto-jose.yaml
+- model: go.step_crypto.jose
+  library:
+    ecosystem: go
+    purl: pkg:golang/go.step.sm/crypto
+  maturity: stable
+  precedence: 100
+  stored_format: identified
+  refs:
+  - https://pkg.go.dev/go.step.sm/crypto/jose
+  types:
+    go.step.sm/crypto/jose.JSONWebEncryption:
+      methods:
+        Decrypt:
+          operation: decrypt
+          params:
+          - index: 0
+            meaning: key
+          lifecycle: one_shot
+          symbols:
+          - go.step.sm/crypto/jose.JSONWebEncryption.Decrypt
+          - jose.JSONWebEncryption.Decrypt
+    go.step.sm/crypto/jose.JSONWebSignature:
+      methods:
+        Verify:
+          operation: verify
+          params:
+          - index: 0
+            meaning: public_key
+          lifecycle: one_shot
+          symbols:
+          - go.step.sm/crypto/jose.JSONWebSignature.Verify
+          - jose.JSONWebSignature.Verify
+  functions:
+    go.step.sm/crypto/jose.Decrypt:
+      operation: decrypt
+      params:
+      - index: 0
+        meaning: data_in
+      lifecycle: one_shot
+      symbols:
+      - go.step.sm/crypto/jose.Decrypt
+      - jose.Decrypt
+    go.step.sm/crypto/jose.JSONWebEncryption.Decrypt:
+      operation: decrypt
+      params:
+      - index: 0
+        meaning: key
+      lifecycle: one_shot
+      symbols:
+      - go.step.sm/crypto/jose.JSONWebEncryption.Decrypt
+      - jose.JSONWebEncryption.Decrypt
+    go.step.sm/crypto/jose.JSONWebSignature.Verify:
+      operation: verify
+      params:
+      - index: 0
+        meaning: public_key
+      lifecycle: one_shot
+      symbols:
+      - go.step.sm/crypto/jose.JSONWebSignature.Verify
+      - jose.JSONWebSignature.Verify
+    go.step.sm/crypto/jose.ParseEncrypted:
+      returns:
+        type: go.step.sm/crypto/jose.JSONWebEncryption
+      lifecycle: factory
+      symbols:
+      - go.step.sm/crypto/jose.ParseEncrypted
+      - jose.ParseEncrypted
+    go.step.sm/crypto/jose.ParseJWS:
+      returns:
+        type: go.step.sm/crypto/jose.JSONWebSignature
+      lifecycle: factory
+      symbols:
+      - go.step.sm/crypto/jose.ParseJWS
+      - jose.ParseJWS
+  tests:
+  - repo: https://github.com/smallstep/certificates
+    commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    path: acme/api/middleware.go
+    span: L103-L103
+    symbol: go.step.sm/crypto/jose.ParseJWS
+    expected_operation: unknown
+    source_sha256: sha256:0516573539394ded38bb43559ba8fa4076feae8546b122aee31019a789fbb258
+  - repo: https://github.com/smallstep/certificates
+    commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    path: acme/api/middleware.go
+    span: L427-L427
+    symbol: go.step.sm/crypto/jose.JSONWebSignature.Verify
+    expected_operation: verify
+    source_sha256: sha256:0516573539394ded38bb43559ba8fa4076feae8546b122aee31019a789fbb258
+  - repo: https://github.com/smallstep/certificates
+    commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    path: ca/provisioner.go
+    span: L183-L183
+    symbol: go.step.sm/crypto/jose.ParseEncrypted
+    expected_operation: unknown
+    source_sha256: sha256:63e72d7d6efc0736061d66fa70cf74b667bfa2fd4f5abce3ce14da2e0ff9cda2
+  - repo: https://github.com/smallstep/certificates
+    commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    path: ca/provisioner.go
+    span: L187-L187
+    symbol: go.step.sm/crypto/jose.JSONWebEncryption.Decrypt
+    expected_operation: decrypt
+    source_sha256: sha256:63e72d7d6efc0736061d66fa70cf74b667bfa2fd4f5abce3ce14da2e0ff9cda2
+  - repo: https://github.com/smallstep/certificates
+    commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    path: cas/stepcas/jwk_issuer.go
+    span: L125-L129
+    symbol: go.step.sm/crypto/jose.Decrypt
+    expected_operation: decrypt
+    source_sha256: sha256:473aaeaab53e56add2d0fa4c0b457fbf8d2ea0452ceaff7c8829fbc63e7a3603

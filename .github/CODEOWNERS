@@ -1,0 +1,4 @@
+# Default code ownership for the QLens Community knowledge base.
+# Maintainers should verify this team slug exists in the GitHub organization
+# before enabling required CODEOWNERS reviews in branch protection.
+* @kaoticon/maintainers

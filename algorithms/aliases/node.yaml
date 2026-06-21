@@ -1,0 +1,2165 @@
+# Breadcrumb: qlens-kb / algorithms/aliases/node.yaml
+ecosystem: node
+entries:
+- match:
+    literal: aes-128-gcm
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: gcm
+- match:
+    literal: id-aes128-gcm
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: gcm
+- match:
+    literal: aes-192-gcm
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 192
+      mode: gcm
+- match:
+    literal: id-aes192-gcm
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 192
+      mode: gcm
+- match:
+    literal: aes-256-gcm
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: gcm
+- match:
+    literal: id-aes256-gcm
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: gcm
+- match:
+    literal: aes-gcm
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      mode: gcm
+- match:
+    literal: aes-128-cbc
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: cbc
+- match:
+    literal: aes-192-cbc
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 192
+      mode: cbc
+- match:
+    literal: aes-256-cbc
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: cbc
+- match:
+    literal: aes-cbc
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      mode: cbc
+- match:
+    literal: aes-128-ctr
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: ctr
+- match:
+    literal: aes-256-ctr
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: ctr
+- match:
+    literal: aes-ctr
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      mode: ctr
+- match:
+    literal: aes-128-ecb
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: ecb
+- match:
+    literal: aes-256-ecb
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: ecb
+- match:
+    literal: aes-kw
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+- match:
+    literal: a128kw
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+- match:
+    literal: a256kw
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+- match:
+    literal: chacha20-poly1305
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: chacha20-poly1305
+- match:
+    literal: xchacha20-poly1305
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: xchacha20-poly1305
+- match:
+    literal: rs256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: rsassa-pkcs1-v1-5
+    params:
+      hash: sha-256
+- match:
+    literal: rs384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: rsassa-pkcs1-v1-5
+    params:
+      hash: sha-384
+- match:
+    literal: rs512
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: rsassa-pkcs1-v1-5
+    params:
+      hash: sha-512
+- match:
+    literal: ps256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: rsassa-pss
+    params:
+      hash: sha-256
+- match:
+    literal: rsa-pss
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: rsassa-pss
+    params:
+      hash: sha-256
+- match:
+    literal: ps384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: rsassa-pss
+    params:
+      hash: sha-384
+- match:
+    literal: ps512
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: rsassa-pss
+    params:
+      hash: sha-512
+- match:
+    literal: es256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ecdsa
+    params:
+      curve: secp256r1
+      hash: sha-256
+- match:
+    literal: ecdsa-p256-sha256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ecdsa
+    params:
+      curve: secp256r1
+      hash: sha-256
+- match:
+    literal: es384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ecdsa
+    params:
+      curve: secp384r1
+      hash: sha-384
+- match:
+    literal: ecdsa-p384-sha384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ecdsa
+    params:
+      curve: secp384r1
+      hash: sha-384
+- match:
+    literal: es512
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ecdsa
+    params:
+      curve: secp521r1
+      hash: sha-512
+- match:
+    literal: hs256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-256
+- match:
+    literal: hmac-sha256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-256
+- match:
+    literal: hs384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-384
+- match:
+    literal: hmac-sha384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-384
+- match:
+    literal: hs512
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-512
+- match:
+    literal: hmac-sha512
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-512
+- match:
+    literal: sha256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-256
+- match:
+    literal: sha-256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-256
+- match:
+    literal: sha384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-384
+- match:
+    literal: sha-384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-384
+- match:
+    literal: sha512
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-512
+- match:
+    literal: sha-512
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-512
+- match:
+    literal: sha224
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-224
+- match:
+    literal: sha-224
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-224
+- match:
+    literal: sha1
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-1
+- match:
+    literal: sha-1
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-1
+- match:
+    literal: md5
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: md5
+- match:
+    literal: sha3-256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha3-256
+- match:
+    literal: sha3_256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha3-256
+- match:
+    literal: sha3-384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha3-384
+- match:
+    literal: sha3_384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha3-384
+- match:
+    literal: sha3-512
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha3-512
+- match:
+    literal: sha3_512
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha3-512
+- match:
+    literal: pbkdf2-hmac-sha256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: pbkdf2
+    params:
+      hash: sha-256
+- match:
+    literal: pbkdf2-hmac-sha1
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: pbkdf2
+    params:
+      hash: sha-1
+- match:
+    literal: pbkdf2-hmac-sha384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: pbkdf2
+    params:
+      hash: sha-384
+- match:
+    literal: pbkdf2-hmac-sha512
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: pbkdf2
+    params:
+      hash: sha-512
+- match:
+    literal: ecdh-p256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ecdh
+    params:
+      curve: secp256r1
+- match:
+    literal: ecdh-p384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ecdh
+    params:
+      curve: secp384r1
+- match:
+    literal: x25519mlkem768
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: x25519mlkem768
+- match:
+    literal: AES-GCM
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      mode: gcm
+- match:
+    literal: AES-CBC
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      mode: cbc
+- match:
+    literal: AES-CTR
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      mode: ctr
+- match:
+    literal: AES-KW
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+- match:
+    literal: RSASSA-PKCS1-v1_5
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: rsassa-pkcs1-v1-5
+- match:
+    literal: RSA-PSS
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: rsassa-pss
+    params:
+      hash: sha-256
+- match:
+    literal: RSA-OAEP
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: rsaes-oaep
+- match:
+    literal: ECDSA
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ecdsa
+- match:
+    literal: ECDH
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ecdh
+- match:
+    literal: ecdh
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ecdh
+- match:
+    literal: HMAC
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hmac
+- match:
+    literal: HKDF
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hkdf
+- match:
+    literal: PBKDF2
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: pbkdf2
+- match:
+    literal: Ed25519
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ed25519
+- match:
+    literal: ed25519
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ed25519
+- match:
+    literal: Ed448
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ed448
+- match:
+    literal: ed448
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ed448
+- match:
+    literal: X25519
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: x25519
+- match:
+    literal: x25519
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: x25519
+- match:
+    literal: X448
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: x448
+- match:
+    literal: x448
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: x448
+- match:
+    literal: SHA-1
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-1
+- match:
+    literal: SHA-256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-256
+- match:
+    literal: SHA-384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-384
+- match:
+    literal: SHA-512
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-512
+- match:
+    literal: aes-192-ctr
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 192
+      mode: ctr
+- match:
+    literal: aes-192-ecb
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 192
+      mode: ecb
+- match:
+    literal: aes-128-ccm
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: ccm
+- match:
+    literal: aes-192-ccm
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 192
+      mode: ccm
+- match:
+    literal: aes-256-ccm
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: ccm
+- match:
+    literal: des-ede3-cbc
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: 3des
+    params:
+      mode: cbc
+- match:
+    literal: des-ede3
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: 3des
+    params:
+      mode: ecb
+- match:
+    literal: des-cbc
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: des
+    params:
+      mode: cbc
+- match:
+    literal: rc4
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: rc4
+- match:
+    literal: bf-cbc
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: blowfish
+- match:
+    literal: sha512-224
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-512-224
+- match:
+    literal: sha512-256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha-512-256
+- match:
+    literal: sha3-224
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: sha3-224
+- match:
+    literal: shake128
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: shake128
+- match:
+    literal: shake256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: shake256
+- match:
+    literal: blake2b512
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: blake2b
+- match:
+    literal: blake2s256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: blake2s
+- match:
+    literal: ripemd160
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ripemd-160
+- match:
+    literal: rsa
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: rsa
+- match:
+    literal: ec
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ec
+- match:
+    literal: dsa
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: dsa
+- match:
+    literal: dh
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: dh
+- match:
+    literal: scrypt
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: scrypt
+- match:
+    literal: hkdf
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hkdf
+- match:
+    literal: pbkdf2
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: pbkdf2
+- match:
+    literal: prime256v1
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ec
+    params:
+      curve: secp256r1
+- match:
+    literal: secp256k1
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ec
+    params:
+      curve: secp256k1
+- match:
+    literal: secp384r1
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ec
+    params:
+      curve: secp384r1
+- match:
+    literal: secp521r1
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ec
+    params:
+      curve: secp521r1
+- match:
+    literal: P-256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ec
+    params:
+      curve: secp256r1
+- match:
+    literal: secp256r1
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ec
+    params:
+      curve: secp256r1
+- match:
+    literal: NIST P-256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ec
+    params:
+      curve: secp256r1
+- match:
+    literal: P-384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ec
+    params:
+      curve: secp384r1
+- match:
+    literal: NIST P-384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ec
+    params:
+      curve: secp384r1
+- match:
+    literal: P-521
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ec
+    params:
+      curve: secp521r1
+- match:
+    literal: NIST P-521
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ec
+    params:
+      curve: secp521r1
+- match:
+    literal: P-256K
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: ec
+    params:
+      curve: secp256k1
+- match:
+    literal: md4
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://docs.openssl.org/
+  to:
+    algorithm: md4
+- match:
+    literal: hmac-sha1
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-1
+- match:
+    literal: hmac-sha-1
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-1
+- match:
+    literal: hmac-sha224
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-224
+- match:
+    literal: hmac-sha-224
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-224
+- match:
+    literal: hmac-sha-256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-256
+- match:
+    literal: hmac-sha-384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-384
+- match:
+    literal: hmac-sha-512
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: hmac
+    params:
+      hash: sha-512
+- match:
+    literal: RSA_PKCS1_PSS_PADDING
+  refs:
+  - https://nodejs.org/api/crypto.html#cryptoconstants
+  to:
+    algorithm: rsassa-pss
+- match:
+    literal: aes
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+- match:
+    literal: aes*
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://www.w3.org/TR/WebCryptoAPI/
+  to:
+    algorithm: aes
+- match:
+    literal: aes128
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://docs.openssl.org/
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: cbc
+- match:
+    literal: aes192
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://docs.openssl.org/
+  to:
+    algorithm: aes
+    params:
+      key_size: 192
+      mode: cbc
+- match:
+    literal: aes256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://docs.openssl.org/
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: cbc
+- match:
+    literal: aes128-gcm
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://docs.openssl.org/
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: gcm
+- match:
+    literal: aes192-gcm
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://docs.openssl.org/
+  to:
+    algorithm: aes
+    params:
+      key_size: 192
+      mode: gcm
+- match:
+    literal: aes256-gcm
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://docs.openssl.org/
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: gcm
+- match:
+    literal: aes-ecb
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://docs.openssl.org/
+  to:
+    algorithm: aes
+    params:
+      mode: ecb
+- match:
+    literal: des-ecb
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://docs.openssl.org/
+  to:
+    algorithm: des
+    params:
+      mode: ecb
+- match:
+    literal: des
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://docs.openssl.org/
+  to:
+    algorithm: des
+- match:
+    literal: 3des
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://docs.openssl.org/
+  to:
+    algorithm: 3des
+- match:
+    literal: RSA-SHA256
+  refs:
+  - https://nodejs.org/api/crypto.html
+  to:
+    algorithm: rsassa-pkcs1-v1-5
+    params:
+      hash: sha-256
+- match:
+    literal: RSA-SHA384
+  refs:
+  - https://nodejs.org/api/crypto.html
+  to:
+    algorithm: rsassa-pkcs1-v1-5
+    params:
+      hash: sha-384
+- match:
+    literal: RSA-SHA512
+  refs:
+  - https://nodejs.org/api/crypto.html
+  to:
+    algorithm: rsassa-pkcs1-v1-5
+    params:
+      hash: sha-512
+- match:
+    literal: RSA-SHA1
+  refs:
+  - https://nodejs.org/api/crypto.html
+  to:
+    algorithm: rsassa-pkcs1-v1-5
+    params:
+      hash: sha-1
+- match:
+    literal: RSA-SHA224
+  refs:
+  - https://nodejs.org/api/crypto.html
+  to:
+    algorithm: rsassa-pkcs1-v1-5
+    params:
+      hash: sha-224
+- match:
+    literal: RSA-MD5
+  refs:
+  - https://nodejs.org/api/crypto.html
+  to:
+    algorithm: rsassa-pkcs1-v1-5
+    params:
+      hash: md5
+- match:
+    regex: "(?i)^aes-(?:128|192|256)-cbc$"
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://docs.openssl.org/
+  to:
+    algorithm: aes
+    params:
+      mode: cbc
+- match:
+    regex: "(?i)^aes-(?:128|192|256)-gcm$"
+  refs:
+  - https://nodejs.org/api/crypto.html
+  - https://docs.openssl.org/
+  to:
+    algorithm: aes
+    params:
+      mode: gcm
+- match:
+    regex: "(?i)^rsa-sha(?:1|224|256|384|512|512[-/]224|512[-/]256|3-(?:224|256|384|512))$"
+  refs:
+  - https://nodejs.org/api/crypto.html
+  to:
+    algorithm: rsassa-pkcs1-v1-5
+- match:
+    literal: aes-gcm-siv
+  refs:
+  - https://www.rfc-editor.org/rfc/rfc8452
+  to:
+    algorithm: aes
+    params:
+      mode: gcm-siv
+- match:
+    literal: aes-128-gcm-siv
+  refs:
+  - https://www.rfc-editor.org/rfc/rfc8452
+  to:
+    algorithm: aes
+    params:
+      key_size: 128
+      mode: gcm-siv
+- match:
+    literal: aes-256-gcm-siv
+  refs:
+  - https://www.rfc-editor.org/rfc/rfc8452
+  to:
+    algorithm: aes
+    params:
+      key_size: 256
+      mode: gcm-siv
+- match:
+    literal: TurboSHAKE128
+  refs:
+  - https://www.rfc-editor.org/rfc/rfc9861
+  to:
+    algorithm: turboshake128
+- match:
+    literal: turboshake128
+  refs:
+  - https://www.rfc-editor.org/rfc/rfc9861
+  to:
+    algorithm: turboshake128
+- match:
+    literal: TurboSHAKE256
+  refs:
+  - https://www.rfc-editor.org/rfc/rfc9861
+  to:
+    algorithm: turboshake256
+- match:
+    literal: turboshake256
+  refs:
+  - https://www.rfc-editor.org/rfc/rfc9861
+  to:
+    algorithm: turboshake256
+- match:
+    literal: Ascon-AEAD128
+  refs:
+  - https://csrc.nist.gov/pubs/sp/800/232/final
+  to:
+    algorithm: ascon-aead128
+- match:
+    literal: Ascon-Hash256
+  refs:
+  - https://csrc.nist.gov/pubs/sp/800/232/final
+  to:
+    algorithm: ascon-hash256
+- match:
+    literal: Ascon-XOF128
+  refs:
+  - https://csrc.nist.gov/pubs/sp/800/232/final
+  to:
+    algorithm: ascon-xof128
+- match:
+    literal: Ascon-CXOF128
+  refs:
+  - https://csrc.nist.gov/pubs/sp/800/232/final
+  to:
+    algorithm: ascon-cxof128
+- match:
+    literal: ML-DSA-44
+  refs:
+  - https://csrc.nist.gov/pubs/fips/204/final
+  to:
+    algorithm: ml-dsa
+    parameter_set: ML-DSA-44
+- match:
+    literal: ML-DSA-65
+  refs:
+  - https://csrc.nist.gov/pubs/fips/204/final
+  to:
+    algorithm: ml-dsa
+    parameter_set: ML-DSA-65
+- match:
+    literal: ML-DSA-87
+  refs:
+  - https://csrc.nist.gov/pubs/fips/204/final
+  to:
+    algorithm: ml-dsa
+    parameter_set: ML-DSA-87
+- match:
+    literal: ML-KEM-512
+  refs:
+  - https://csrc.nist.gov/pubs/fips/203/final
+  to:
+    algorithm: ml-kem
+    parameter_set: ML-KEM-512
+- match:
+    literal: ML-KEM-768
+  refs:
+  - https://csrc.nist.gov/pubs/fips/203/final
+  to:
+    algorithm: ml-kem
+    parameter_set: ML-KEM-768
+- match:
+    literal: ML-KEM-1024
+  refs:
+  - https://csrc.nist.gov/pubs/fips/203/final
+  to:
+    algorithm: ml-kem
+    parameter_set: ML-KEM-1024
+- match:
+    literal: "ChaCha20-Poly1305"
+  refs:
+  - "https://nodejs.org/api/webcrypto.html"
+  - "https://www.rfc-editor.org/rfc/rfc8439"
+  to:
+    algorithm: "chacha20-poly1305"
+- match:
+    literal: Argon2d
+  refs:
+  - "https://nodejs.org/api/webcrypto.html"
+  - "https://www.rfc-editor.org/rfc/rfc9106"
+  to:
+    algorithm: argon2
+    parameter_set: argon2d
+- match:
+    literal: Argon2i
+  refs:
+  - "https://nodejs.org/api/webcrypto.html"
+  - "https://www.rfc-editor.org/rfc/rfc9106"
+  to:
+    algorithm: argon2
+    parameter_set: argon2i
+- match:
+    literal: Argon2id
+  refs:
+  - "https://nodejs.org/api/webcrypto.html"
+  - "https://www.rfc-editor.org/rfc/rfc9106"
+  to:
+    algorithm: argon2
+    parameter_set: argon2id
+- match:
+    literal: "ml-kem-512"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/203/final"
+  to:
+    algorithm: "ml-kem"
+    parameter_set: "ML-KEM-512"
+- match:
+    literal: "ml-kem-768"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/203/final"
+  to:
+    algorithm: "ml-kem"
+    parameter_set: "ML-KEM-768"
+- match:
+    literal: "ml-kem-1024"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/203/final"
+  to:
+    algorithm: "ml-kem"
+    parameter_set: "ML-KEM-1024"
+- match:
+    literal: "ml-dsa-44"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/204/final"
+  to:
+    algorithm: "ml-dsa"
+    parameter_set: "ML-DSA-44"
+- match:
+    literal: "ml-dsa-65"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/204/final"
+  to:
+    algorithm: "ml-dsa"
+    parameter_set: "ML-DSA-65"
+- match:
+    literal: "ml-dsa-87"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/204/final"
+  to:
+    algorithm: "ml-dsa"
+    parameter_set: "ML-DSA-87"
+- match:
+    literal: "slh-dsa-sha2-128f"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHA2-128f"
+- match:
+    literal: "slh-dsa-sha2-128s"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHA2-128s"
+- match:
+    literal: "slh-dsa-sha2-192f"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHA2-192f"
+- match:
+    literal: "slh-dsa-sha2-192s"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHA2-192s"
+- match:
+    literal: "slh-dsa-sha2-256f"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHA2-256f"
+- match:
+    literal: "slh-dsa-sha2-256s"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHA2-256s"
+- match:
+    literal: "slh-dsa-shake-128f"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHAKE-128f"
+- match:
+    literal: "slh-dsa-shake-128s"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHAKE-128s"
+- match:
+    literal: "slh-dsa-shake-192f"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHAKE-192f"
+- match:
+    literal: "slh-dsa-shake-192s"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHAKE-192s"
+- match:
+    literal: "slh-dsa-shake-256f"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHAKE-256f"
+- match:
+    literal: "slh-dsa-shake-256s"
+  refs:
+  - "https://nodejs.org/api/crypto.html"
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHAKE-256s"
+- match:
+    regex: "(?i)^ml[-_]?kem[-_]?512$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/203/final"
+  to:
+    algorithm: "ml-kem"
+    parameter_set: "ML-KEM-512"
+- match:
+    regex: "(?i)^ml[-_]?kem[-_]?768$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/203/final"
+  to:
+    algorithm: "ml-kem"
+    parameter_set: "ML-KEM-768"
+- match:
+    regex: "(?i)^ml[-_]?kem[-_]?1024$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/203/final"
+  to:
+    algorithm: "ml-kem"
+    parameter_set: "ML-KEM-1024"
+- match:
+    regex: "(?i)^ml[-_]?kem$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/203/final"
+  to:
+    algorithm: "ml-kem"
+- match:
+    regex: "(?i)^ml[-_]?dsa[-_]?44$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/204/final"
+  to:
+    algorithm: "ml-dsa"
+    parameter_set: "ML-DSA-44"
+- match:
+    regex: "(?i)^ml[-_]?dsa[-_]?65$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/204/final"
+  to:
+    algorithm: "ml-dsa"
+    parameter_set: "ML-DSA-65"
+- match:
+    regex: "(?i)^ml[-_]?dsa[-_]?87$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/204/final"
+  to:
+    algorithm: "ml-dsa"
+    parameter_set: "ML-DSA-87"
+- match:
+    regex: "(?i)^ml[-_]?dsa$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/204/final"
+  to:
+    algorithm: "ml-dsa"
+- match:
+    regex: "(?i)^slh[-_]?dsa[-_]?sha2[-_]?128f$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHA2-128f"
+- match:
+    regex: "(?i)^slh[-_]?dsa[-_]?sha2[-_]?128s$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHA2-128s"
+- match:
+    regex: "(?i)^slh[-_]?dsa[-_]?sha2[-_]?192f$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHA2-192f"
+- match:
+    regex: "(?i)^slh[-_]?dsa[-_]?sha2[-_]?192s$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHA2-192s"
+- match:
+    regex: "(?i)^slh[-_]?dsa[-_]?sha2[-_]?256f$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHA2-256f"
+- match:
+    regex: "(?i)^slh[-_]?dsa[-_]?sha2[-_]?256s$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHA2-256s"
+- match:
+    regex: "(?i)^slh[-_]?dsa[-_]?shake[-_]?128f$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHAKE-128f"
+- match:
+    regex: "(?i)^slh[-_]?dsa[-_]?shake[-_]?128s$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHAKE-128s"
+- match:
+    regex: "(?i)^slh[-_]?dsa[-_]?shake[-_]?192f$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHAKE-192f"
+- match:
+    regex: "(?i)^slh[-_]?dsa[-_]?shake[-_]?192s$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHAKE-192s"
+- match:
+    regex: "(?i)^slh[-_]?dsa[-_]?shake[-_]?256f$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHAKE-256f"
+- match:
+    regex: "(?i)^slh[-_]?dsa[-_]?shake[-_]?256s$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+    parameter_set: "SLH-DSA-SHAKE-256s"
+- match:
+    regex: "(?i)^slh[-_]?dsa$"
+  refs:
+  - "https://csrc.nist.gov/pubs/fips/205/final"
+  to:
+    algorithm: "slh-dsa"
+- match:
+    regex: "(?i)^kyber[-_]?512$"
+  refs:
+  - "https://pq-crystals.org/kyber/"
+  to:
+    algorithm: "kyber"
+    parameter_set: "Kyber-512"
+- match:
+    regex: "(?i)^kyber[-_]?512[-_]?90s$"
+  refs:
+  - "https://pq-crystals.org/kyber/"
+  to:
+    algorithm: "kyber"
+    parameter_set: "Kyber-512-90s"
+- match:
+    regex: "(?i)^kyber[-_]?768$"
+  refs:
+  - "https://pq-crystals.org/kyber/"
+  to:
+    algorithm: "kyber"
+    parameter_set: "Kyber-768"
+- match:
+    regex: "(?i)^kyber[-_]?768[-_]?90s$"
+  refs:
+  - "https://pq-crystals.org/kyber/"
+  to:
+    algorithm: "kyber"
+    parameter_set: "Kyber-768-90s"
+- match:
+    regex: "(?i)^kyber[-_]?1024$"
+  refs:
+  - "https://pq-crystals.org/kyber/"
+  to:
+    algorithm: "kyber"
+    parameter_set: "Kyber-1024"
+- match:
+    regex: "(?i)^kyber[-_]?1024[-_]?90s$"
+  refs:
+  - "https://pq-crystals.org/kyber/"
+  to:
+    algorithm: "kyber"
+    parameter_set: "Kyber-1024-90s"
+- match:
+    regex: "(?i)^kyber$"
+  refs:
+  - "https://pq-crystals.org/kyber/"
+  to:
+    algorithm: "kyber"
+- match:
+    regex: "(?i)^dilithium[-_]?2$"
+  refs:
+  - "https://pq-crystals.org/dilithium/"
+  to:
+    algorithm: "dilithium"
+    parameter_set: "Dilithium2"
+- match:
+    regex: "(?i)^dilithium[-_]?2[-_]?aes$"
+  refs:
+  - "https://pq-crystals.org/dilithium/"
+  to:
+    algorithm: "dilithium"
+    parameter_set: "Dilithium2-AES"
+- match:
+    regex: "(?i)^dilithium[-_]?3$"
+  refs:
+  - "https://pq-crystals.org/dilithium/"
+  to:
+    algorithm: "dilithium"
+    parameter_set: "Dilithium3"
+- match:
+    regex: "(?i)^dilithium[-_]?3[-_]?aes$"
+  refs:
+  - "https://pq-crystals.org/dilithium/"
+  to:
+    algorithm: "dilithium"
+    parameter_set: "Dilithium3-AES"
+- match:
+    regex: "(?i)^dilithium[-_]?5$"
+  refs:
+  - "https://pq-crystals.org/dilithium/"
+  to:
+    algorithm: "dilithium"
+    parameter_set: "Dilithium5"
+- match:
+    regex: "(?i)^dilithium[-_]?5[-_]?aes$"
+  refs:
+  - "https://pq-crystals.org/dilithium/"
+  to:
+    algorithm: "dilithium"
+    parameter_set: "Dilithium5-AES"
+- match:
+    regex: "(?i)^dilithium$"
+  refs:
+  - "https://pq-crystals.org/dilithium/"
+  to:
+    algorithm: "dilithium"
+- match:
+    regex: "(?i)^frodokem[-_]?640[-_]?aes$"
+  refs:
+  - "https://frodokem.org/"
+  to:
+    algorithm: "frodokem"
+    parameter_set: "FrodoKEM-640-AES"
+- match:
+    regex: "(?i)^frodokem[-_]?640[-_]?shake$"
+  refs:
+  - "https://frodokem.org/"
+  to:
+    algorithm: "frodokem"
+    parameter_set: "FrodoKEM-640-SHAKE"
+- match:
+    regex: "(?i)^frodokem[-_]?976[-_]?aes$"
+  refs:
+  - "https://frodokem.org/"
+  to:
+    algorithm: "frodokem"
+    parameter_set: "FrodoKEM-976-AES"
+- match:
+    regex: "(?i)^frodokem[-_]?976[-_]?shake$"
+  refs:
+  - "https://frodokem.org/"
+  to:
+    algorithm: "frodokem"
+    parameter_set: "FrodoKEM-976-SHAKE"
+- match:
+    regex: "(?i)^frodokem[-_]?1344[-_]?aes$"
+  refs:
+  - "https://frodokem.org/"
+  to:
+    algorithm: "frodokem"
+    parameter_set: "FrodoKEM-1344-AES"
+- match:
+    regex: "(?i)^frodokem[-_]?1344[-_]?shake$"
+  refs:
+  - "https://frodokem.org/"
+  to:
+    algorithm: "frodokem"
+    parameter_set: "FrodoKEM-1344-SHAKE"
+- match:
+    regex: "(?i)^frodokem[-_]?(?:640|976|1344)$"
+  refs:
+  - "https://frodokem.org/"
+  to:
+    algorithm: "frodokem"
+- match:
+    regex: "(?i)^frodokem$"
+  refs:
+  - "https://frodokem.org/"
+  to:
+    algorithm: "frodokem"
+- match:
+    regex: "(?i)^falcon[-_]?512$"
+  refs:
+  - "https://falcon-sign.info/"
+  to:
+    algorithm: "fn-dsa"
+    parameter_set: "Falcon-512"
+- match:
+    regex: "(?i)^falcon[-_]?1024$"
+  refs:
+  - "https://falcon-sign.info/"
+  to:
+    algorithm: "fn-dsa"
+    parameter_set: "Falcon-1024"
+- match:
+    regex: "(?i)^falcon$"
+  refs:
+  - "https://falcon-sign.info/"
+  to:
+    algorithm: "fn-dsa"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]sha2[-_]?128f[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHA2-128f-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]sha2[-_]?128f[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHA2-128f-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]sha2[-_]?128s[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHA2-128s-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]sha2[-_]?128s[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHA2-128s-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]sha2[-_]?192f[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHA2-192f-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]sha2[-_]?192f[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHA2-192f-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]sha2[-_]?192s[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHA2-192s-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]sha2[-_]?192s[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHA2-192s-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]sha2[-_]?256f[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHA2-256f-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]sha2[-_]?256f[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHA2-256f-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]sha2[-_]?256s[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHA2-256s-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]sha2[-_]?256s[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHA2-256s-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]shake[-_]?128f[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHAKE-128f-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]shake[-_]?128f[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHAKE-128f-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]shake[-_]?128s[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHAKE-128s-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]shake[-_]?128s[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHAKE-128s-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]shake[-_]?192f[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHAKE-192f-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]shake[-_]?192f[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHAKE-192f-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]shake[-_]?192s[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHAKE-192s-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]shake[-_]?192s[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHAKE-192s-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]shake[-_]?256f[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHAKE-256f-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]shake[-_]?256f[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHAKE-256f-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]shake[-_]?256s[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHAKE-256s-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]shake[-_]?256s[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-SHAKE-256s-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]haraka[-_]?128f[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-HARAKA-128f-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]haraka[-_]?128f[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-HARAKA-128f-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]haraka[-_]?128s[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-HARAKA-128s-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]haraka[-_]?128s[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-HARAKA-128s-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]haraka[-_]?192f[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-HARAKA-192f-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]haraka[-_]?192f[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-HARAKA-192f-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]haraka[-_]?192s[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-HARAKA-192s-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]haraka[-_]?192s[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-HARAKA-192s-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]haraka[-_]?256f[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-HARAKA-256f-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]haraka[-_]?256f[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-HARAKA-256f-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]haraka[-_]?256s[-_]simple$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-HARAKA-256s-simple"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_]haraka[-_]?256s[-_]robust$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+    parameter_set: "SPHINCS-PLUS-HARAKA-256s-robust"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?[-_](?:sha2|shake|haraka)[-_]?(?:128|192|256)[fs]$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+- match:
+    regex: "(?i)^sphincs(?:\\+|[-_]?plus)?$"
+  refs:
+  - "https://sphincs.org/"
+  to:
+    algorithm: "sphincs-plus"
+- match:
+    literal: "sntrup761"
+  refs:
+  - "https://ntruprime.cr.yp.to/"
+  to:
+    algorithm: "sntrup761"
+- match:
+    regex: "(?i)^sntrup$"
+  refs:
+  - "https://ntruprime.cr.yp.to/"
+  to:
+    algorithm: "sntrup761"
+maturity: stable

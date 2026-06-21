@@ -1,0 +1,1690 @@
+# Breadcrumb: qlens-kb / models/python/pycryptodome.yaml
+- model: python.pycryptodome
+  library:
+    ecosystem: python
+    purl: pkg:pypi/pycryptodome
+  maturity: stable
+  required_module: Crypto
+  module_aliases:
+    Cryptodome: Crypto
+  refs:
+  - https://github.com/Legrandin/pycryptodome
+  - https://pycryptodome.readthedocs.io/en/latest/
+  types:
+    Crypto.Cipher.Ascon.AsconCipher:
+      methods:
+        decrypt_and_verify:
+          implies: ascon-aead128
+          operation: decrypt
+          params:
+          - index: 0
+            keyword: ciphertext
+            meaning: data_in
+          - index: 1
+            keyword: received_mac_tag
+            meaning: data_in
+          lifecycle: terminal
+          symbols:
+          - Crypto.Cipher.Ascon.AsconCipher.decrypt_and_verify
+        encrypt_and_digest:
+          implies: ascon-aead128
+          operation: encrypt
+          params:
+          - index: 0
+            keyword: plaintext
+            meaning: data_in
+          returns:
+            binds: data_out
+          lifecycle: terminal
+          symbols:
+          - Crypto.Cipher.Ascon.AsconCipher.encrypt_and_digest
+    Crypto.Signature.composite.CompositeSigScheme:
+      methods:
+        sign:
+          implies: composite-ml-dsa
+          operation: sign
+          params:
+          - index: 0
+            keyword: msg_or_hash
+            meaning: data_in
+          lifecycle: terminal
+          symbols:
+          - Crypto.Signature.composite.CompositeSigScheme.sign
+        verify:
+          implies: composite-ml-dsa
+          operation: verify
+          params:
+          - index: 0
+            keyword: msg_or_hash
+            meaning: data_in
+          - index: 1
+            keyword: signature
+            meaning: signature
+          lifecycle: terminal
+          symbols:
+          - Crypto.Signature.composite.CompositeSigScheme.verify
+    Crypto.Signature.mldsa.MLDSASigScheme:
+      methods:
+        sign:
+          implies: ml-dsa
+          operation: sign
+          params:
+          - index: 0
+            keyword: msg_or_hash
+            meaning: data_in
+          lifecycle: terminal
+          symbols:
+          - Crypto.Signature.mldsa.MLDSASigScheme.sign
+        verify:
+          implies: ml-dsa
+          operation: verify
+          params:
+          - index: 0
+            keyword: msg_or_hash
+            meaning: data_in
+          - index: 1
+            keyword: signature
+            meaning: signature
+          lifecycle: terminal
+          symbols:
+          - Crypto.Signature.mldsa.MLDSASigScheme.verify
+    Crypto.Signature.pkcs1_15.PKCS115_SigScheme:
+      methods:
+        sign:
+          implies: rsassa-pkcs1-v1-5
+          operation: sign
+          params:
+          - index: 0
+            keyword: msg_hash
+            meaning: data_in
+          lifecycle: terminal
+          symbols:
+          - Crypto.Signature.pkcs1_15.PKCS115_SigScheme.sign
+        verify:
+          implies: rsassa-pkcs1-v1-5
+          operation: verify
+          params:
+          - index: 0
+            keyword: msg_hash
+            meaning: data_in
+          - index: 1
+            keyword: signature
+            meaning: signature
+          lifecycle: terminal
+          symbols:
+          - Crypto.Signature.pkcs1_15.PKCS115_SigScheme.verify
+    Crypto.Signature.pss.PSS_SigScheme:
+      methods:
+        sign:
+          implies: rsassa-pss
+          operation: sign
+          params:
+          - index: 0
+            keyword: msg_hash
+            meaning: data_in
+          lifecycle: terminal
+          symbols:
+          - Crypto.Signature.pss.PSS_SigScheme.sign
+        verify:
+          implies: rsassa-pss
+          operation: verify
+          params:
+          - index: 0
+            keyword: msg_hash
+            meaning: data_in
+          - index: 1
+            keyword: signature
+            meaning: signature
+          lifecycle: terminal
+          symbols:
+          - Crypto.Signature.pss.PSS_SigScheme.verify
+  functions:
+    Crypto.Cipher.AES.new:
+      implies: aes
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: mode
+        meaning: mode
+      - index: 2
+        keyword: iv
+        optional: true
+        meaning: iv
+      - keyword: nonce
+        optional: true
+        meaning: nonce
+      lifecycle: factory
+      symbols:
+      - Crypto.Cipher.AES.new
+    Crypto.Cipher.ARC2.new:
+      implies: rc2
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: mode
+        meaning: mode
+      - index: 2
+        keyword: iv
+        optional: true
+        meaning: iv
+      - keyword: effective_keylen
+        optional: true
+        meaning: key_size
+      lifecycle: factory
+      symbols:
+      - Crypto.Cipher.ARC2.new
+    Crypto.Cipher.ARC4.new:
+      implies: rc4
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      lifecycle: factory
+      symbols:
+      - Crypto.Cipher.ARC4.new
+    Crypto.Cipher.Ascon.new:
+      implies: ascon-aead128
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - keyword: nonce
+        optional: true
+        meaning: nonce
+      - keyword: mac_len
+        optional: true
+        meaning: tag_length
+      returns:
+        type: Crypto.Cipher.Ascon.AsconCipher
+      lifecycle: factory
+      symbols:
+      - Crypto.Cipher.Ascon.new
+    Crypto.Cipher.Blowfish.new:
+      implies: blowfish
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: mode
+        meaning: mode
+      lifecycle: factory
+      symbols:
+      - Crypto.Cipher.Blowfish.new
+    Crypto.Cipher.CAST.new:
+      implies: cast5
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: mode
+        meaning: mode
+      - index: 2
+        keyword: iv
+        optional: true
+        meaning: iv
+      lifecycle: factory
+      symbols:
+      - Crypto.Cipher.CAST.new
+    Crypto.Cipher.ChaCha20.new:
+      implies: chacha20
+      operation: encrypt
+      params:
+      - keyword: key
+        meaning: key
+      - keyword: nonce
+        optional: true
+        meaning: nonce
+      lifecycle: factory
+      symbols:
+      - Crypto.Cipher.ChaCha20.new
+    Crypto.Cipher.ChaCha20_Poly1305.new:
+      implies: chacha20-poly1305
+      operation: encrypt
+      params:
+      - keyword: key
+        meaning: key
+      - keyword: nonce
+        optional: true
+        meaning: nonce
+      lifecycle: factory
+      symbols:
+      - Crypto.Cipher.ChaCha20_Poly1305.new
+    Crypto.Cipher.DES.new:
+      implies: des
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: mode
+        meaning: mode
+      lifecycle: factory
+      symbols:
+      - Crypto.Cipher.DES.new
+    Crypto.Cipher.DES3.new:
+      implies: 3des
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: mode
+        meaning: mode
+      lifecycle: factory
+      symbols:
+      - Crypto.Cipher.DES3.new
+    Crypto.Cipher.PKCS1_OAEP.new:
+      implies: rsaes-oaep
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: hashAlgo
+        optional: true
+        meaning: hash
+      lifecycle: factory
+      symbols:
+      - Crypto.Cipher.PKCS1_OAEP.new
+    Crypto.Cipher.PKCS1_v1_5.new:
+      implies: rsaes-pkcs1-v1-5
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      lifecycle: factory
+      symbols:
+      - Crypto.Cipher.PKCS1_v1_5.new
+    Crypto.Cipher.Salsa20.new:
+      implies: salsa20
+      operation: encrypt
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: nonce
+        optional: true
+        meaning: nonce
+      lifecycle: factory
+      symbols:
+      - Crypto.Cipher.Salsa20.new
+    Crypto.Hash.AsconCXOF128.new:
+      implies: ascon-cxof128
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.AsconCXOF128.new
+    Crypto.Hash.AsconHash256.new:
+      implies: ascon-hash256
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.AsconHash256.new
+    Crypto.Hash.AsconXOF128.new:
+      implies: ascon-xof128
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.AsconXOF128.new
+    Crypto.Hash.BLAKE2b.new:
+      implies: blake2b
+      operation: hash
+      params:
+      - keyword: data
+        optional: true
+        meaning: data_in
+      - keyword: digest_bytes
+        optional: true
+        meaning: output_length
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.BLAKE2b.new
+    Crypto.Hash.BLAKE2s.new:
+      implies: blake2s
+      operation: hash
+      params:
+      - keyword: data
+        optional: true
+        meaning: data_in
+      - keyword: digest_bytes
+        optional: true
+        meaning: output_length
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.BLAKE2s.new
+    Crypto.Hash.CMAC.new:
+      implies: cmac
+      operation: mac
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: msg
+        optional: true
+        meaning: data_in
+      - index: 2
+        keyword: ciphermod
+        optional: true
+        meaning: algorithm_params
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.CMAC.new
+    Crypto.Hash.HMAC.new:
+      implies: hmac
+      operation: mac
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: msg
+        optional: true
+        meaning: data_in
+      - index: 2
+        keyword: digestmod
+        optional: true
+        meaning: hash
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.HMAC.new
+    Crypto.Hash.KMAC128.new:
+      implies: kmac128
+      operation: mac
+      params:
+      - keyword: key
+        meaning: key
+      - keyword: data
+        optional: true
+        meaning: data_in
+      - keyword: mac_len
+        optional: true
+        meaning: output_length
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.KMAC128.new
+    Crypto.Hash.KMAC256.new:
+      implies: kmac256
+      operation: mac
+      params:
+      - keyword: key
+        meaning: key
+      - keyword: data
+        optional: true
+        meaning: data_in
+      - keyword: mac_len
+        optional: true
+        meaning: output_length
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.KMAC256.new
+    Crypto.Hash.MD2:
+      implies: md2
+      operation: hash
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.MD2
+    Crypto.Hash.MD2.new:
+      implies: md2
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.MD2.new
+    Crypto.Hash.MD5:
+      implies: md5
+      operation: hash
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.MD5
+    Crypto.Hash.MD5.new:
+      implies: md5
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.MD5.new
+    Crypto.Hash.Poly1305.new:
+      implies: poly1305
+      operation: mac
+      params:
+      - keyword: key
+        meaning: key
+      - keyword: cipher
+        meaning: algorithm_params
+      - keyword: nonce
+        optional: true
+        meaning: nonce
+      - keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.Poly1305.new
+    Crypto.Hash.RIPEMD160:
+      implies: ripemd-160
+      operation: hash
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.RIPEMD160
+    Crypto.Hash.RIPEMD160.new:
+      implies: ripemd-160
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.RIPEMD160.new
+    Crypto.Hash.SHA1:
+      implies: sha-1
+      operation: hash
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA1
+    Crypto.Hash.SHA1.new:
+      implies: sha-1
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA1.new
+    Crypto.Hash.SHA224:
+      implies: sha-224
+      operation: hash
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA224
+    Crypto.Hash.SHA224.new:
+      implies: sha-224
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA224.new
+    Crypto.Hash.SHA256:
+      implies: sha-256
+      operation: hash
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA256
+    Crypto.Hash.SHA256.new:
+      implies: sha-256
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA256.new
+    Crypto.Hash.SHA384:
+      implies: sha-384
+      operation: hash
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA384
+    Crypto.Hash.SHA384.new:
+      implies: sha-384
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA384.new
+    Crypto.Hash.SHA3_224:
+      implies: sha3-224
+      operation: hash
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA3_224
+    Crypto.Hash.SHA3_224.new:
+      implies: sha3-224
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA3_224.new
+    Crypto.Hash.SHA3_256:
+      implies: sha3-256
+      operation: hash
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA3_256
+    Crypto.Hash.SHA3_256.new:
+      implies: sha3-256
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA3_256.new
+    Crypto.Hash.SHA3_384:
+      implies: sha3-384
+      operation: hash
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA3_384
+    Crypto.Hash.SHA3_384.new:
+      implies: sha3-384
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA3_384.new
+    Crypto.Hash.SHA3_512:
+      implies: sha3-512
+      operation: hash
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA3_512
+    Crypto.Hash.SHA3_512.new:
+      implies: sha3-512
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA3_512.new
+    Crypto.Hash.SHA512:
+      implies: sha-512
+      operation: hash
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA512
+    Crypto.Hash.SHA512.new:
+      implies: sha-512
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      - index: 1
+        keyword: truncate
+        optional: true
+        meaning: output_length
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHA512.new
+      when_arg:
+      - equals: '224'
+        index: 1
+        keyword: truncate
+        then:
+          implies: sha-512-224
+      - equals: '256'
+        index: 1
+        keyword: truncate
+        then:
+          implies: sha-512-256
+    Crypto.Hash.SHAKE128.new:
+      implies: shake128
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHAKE128.new
+    Crypto.Hash.SHAKE256.new:
+      implies: shake256
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.SHAKE256.new
+    Crypto.Hash.TupleHash128.new:
+      implies: tuplehash128
+      operation: hash
+      params:
+      - keyword: digest_bytes
+        optional: true
+        meaning: output_length
+      - keyword: custom
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.TupleHash128.new
+    Crypto.Hash.TupleHash256.new:
+      implies: tuplehash256
+      operation: hash
+      params:
+      - keyword: digest_bytes
+        optional: true
+        meaning: output_length
+      - keyword: custom
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.TupleHash256.new
+    Crypto.Hash.cSHAKE256.new:
+      implies: cshake256
+      operation: hash
+      params:
+      - index: 0
+        keyword: data
+        optional: true
+        meaning: data_in
+      - index: 1
+        keyword: custom
+        optional: true
+        meaning: data_in
+      lifecycle: factory
+      symbols:
+      - Crypto.Hash.cSHAKE256.new
+    Crypto.Protocol.KDF.HKDF:
+      implies: hkdf
+      operation: key_derivation
+      params:
+      - index: 0
+        keyword: master
+        meaning: key
+      - index: 1
+        keyword: key_len
+        meaning: output_length
+      - index: 2
+        keyword: salt
+        meaning: salt
+      - index: 3
+        keyword: hashmod
+        meaning: hash
+      - index: 4
+        keyword: num_keys
+        optional: true
+        meaning: value
+      - index: 5
+        keyword: context
+        optional: true
+        meaning: data_in
+      symbols:
+      - Crypto.Protocol.KDF.HKDF
+    Crypto.Protocol.KDF.PBKDF1:
+      implies: pbkdf1
+      operation: key_derivation
+      params:
+      - index: 0
+        keyword: password
+        meaning: password
+      - index: 1
+        keyword: salt
+        meaning: salt
+      - index: 2
+        keyword: dkLen
+        optional: true
+        meaning: output_length
+      - index: 3
+        keyword: count
+        optional: true
+        meaning: iterations
+      - index: 4
+        keyword: hashAlgo
+        optional: true
+        meaning: hash
+      symbols:
+      - Crypto.Protocol.KDF.PBKDF1
+    Crypto.Protocol.KDF.PBKDF2:
+      implies: pbkdf2
+      operation: key_derivation
+      params:
+      - index: 0
+        keyword: password
+        meaning: password
+      - index: 1
+        keyword: salt
+        meaning: salt
+      - index: 2
+        keyword: dkLen
+        optional: true
+        meaning: output_length
+      - index: 3
+        keyword: count
+        optional: true
+        meaning: iterations
+      - index: 5
+        keyword: hmac_hash_module
+        optional: true
+        meaning: hash
+      symbols:
+      - Crypto.Protocol.KDF.PBKDF2
+    Crypto.Protocol.KDF.scrypt:
+      implies: scrypt
+      operation: key_derivation
+      params:
+      - index: 0
+        keyword: password
+        meaning: password
+      - index: 1
+        keyword: salt
+        meaning: salt
+      - index: 2
+        keyword: key_len
+        meaning: output_length
+      - index: 3
+        keyword: N
+        meaning: scrypt_n
+      - index: 4
+        keyword: r
+        meaning: scrypt_r
+      - index: 5
+        keyword: p
+        meaning: parallelism
+      symbols:
+      - Crypto.Protocol.KDF.scrypt
+    Crypto.PublicKey.DSA.construct:
+      implies: dsa
+      operation: key_load
+      params:
+      - index: 0
+        keyword: tup
+        optional: true
+        meaning: key
+      symbols:
+      - Crypto.PublicKey.DSA.construct
+    Crypto.PublicKey.DSA.generate:
+      implies: dsa
+      operation: key_generation
+      params:
+      - index: 0
+        keyword: bits
+        meaning: key_size
+      symbols:
+      - Crypto.PublicKey.DSA.generate
+    Crypto.PublicKey.DSA.import_key:
+      implies: dsa
+      operation: key_load
+      params:
+      - index: 0
+        keyword: extern_key
+        meaning: key
+      - index: 1
+        keyword: passphrase
+        optional: true
+        meaning: password
+      symbols:
+      - Crypto.PublicKey.DSA.import_key
+      - Crypto.PublicKey.DSA.importKey
+    Crypto.PublicKey.ECC.construct:
+      implies: ec
+      operation: key_load
+      params:
+      - keyword: curve
+        optional: true
+        meaning: curve
+      symbols:
+      - Crypto.PublicKey.ECC.construct
+    Crypto.PublicKey.ECC.generate:
+      implies: ec
+      operation: key_generation
+      params:
+      - keyword: curve
+        meaning: curve
+      symbols:
+      - Crypto.PublicKey.ECC.generate
+    Crypto.PublicKey.ECC.import_key:
+      implies: ec
+      operation: key_load
+      params:
+      - index: 0
+        keyword: encoded
+        meaning: key
+      - index: 1
+        keyword: passphrase
+        optional: true
+        meaning: password
+      - index: 2
+        keyword: curve_name
+        optional: true
+        meaning: curve
+      symbols:
+      - Crypto.PublicKey.ECC.import_key
+    Crypto.PublicKey.ElGamal.construct:
+      implies: elgamal
+      operation: key_load
+      params:
+      - index: 0
+        keyword: tup
+        optional: true
+        meaning: key
+      symbols:
+      - Crypto.PublicKey.ElGamal.construct
+    Crypto.PublicKey.ElGamal.generate:
+      implies: elgamal
+      operation: key_generation
+      params:
+      - index: 0
+        keyword: bits
+        meaning: key_size
+      symbols:
+      - Crypto.PublicKey.ElGamal.generate
+    Crypto.PublicKey.Hybrid.generate:
+      implies_any:
+      - composite-ml-kem
+      - composite-ml-dsa
+      - x25519mlkem768
+      - secp256r1mlkem768
+      - secp384r1mlkem1024
+      operation: key_generation
+      params:
+      - index: 0
+        keyword: param_set
+        meaning: algorithm
+      symbols:
+      - Crypto.PublicKey.Hybrid.generate
+      when_arg:
+      - in:
+        - Hybrid.MLKEM768_X25519
+        - ParamSet.MLKEM768_X25519
+        - MLKEM768-X25519
+        index: 0
+        then:
+          implies: x25519mlkem768
+      - in:
+        - Hybrid.MLKEM768_P256_DRAFT
+        - ParamSet.MLKEM768_P256_DRAFT
+        - MLKEM768-P256
+        index: 0
+        then:
+          implies: secp256r1mlkem768
+      - in:
+        - Hybrid.MLKEM1024_P384_DRAFT
+        - ParamSet.MLKEM1024_P384_DRAFT
+        - MLKEM1024-P384
+        index: 0
+        then:
+          implies: secp384r1mlkem1024
+    Crypto.PublicKey.MLKEM.generate:
+      implies: ml-kem
+      operation: key_generation
+      params:
+      - index: 0
+        keyword: param_set
+        meaning: algorithm
+      symbols:
+      - Crypto.PublicKey.MLKEM.generate
+      when_arg:
+      - in:
+        - MLKEM.ML_KEM_512
+        - ParamSet.ML_KEM_512
+        index: 0
+        then:
+          implies: ml-kem@ML-KEM-512
+      - in:
+        - MLKEM.ML_KEM_768
+        - ParamSet.ML_KEM_768
+        index: 0
+        then:
+          implies: ml-kem@ML-KEM-768
+      - in:
+        - MLKEM.ML_KEM_1024
+        - ParamSet.ML_KEM_1024
+        index: 0
+        then:
+          implies: ml-kem@ML-KEM-1024
+    Crypto.PublicKey.RSA.construct:
+      implies: rsa
+      operation: key_load
+      params:
+      - index: 0
+        keyword: rsa_components
+        optional: true
+        meaning: key
+      symbols:
+      - Crypto.PublicKey.RSA.construct
+    Crypto.PublicKey.RSA.generate:
+      implies: rsa
+      operation: key_generation
+      params:
+      - index: 0
+        keyword: bits
+        meaning: key_size
+      symbols:
+      - Crypto.PublicKey.RSA.generate
+    Crypto.PublicKey.RSA.import_key:
+      implies: rsa
+      operation: key_load
+      params:
+      - index: 0
+        keyword: extern_key
+        meaning: key
+      - index: 1
+        keyword: passphrase
+        optional: true
+        meaning: password
+      symbols:
+      - Crypto.PublicKey.RSA.import_key
+      - Crypto.PublicKey.RSA.importKey
+    Crypto.Signature.DSS.new:
+      implies_any:
+      - dsa
+      - ecdsa
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: mode
+        meaning: mode
+      lifecycle: factory
+      symbols:
+      - Crypto.Signature.DSS.new
+    Crypto.Signature.composite.new:
+      implies: composite-ml-dsa
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: mode
+        meaning: mode
+      returns:
+        type: Crypto.Signature.composite.CompositeSigScheme
+      lifecycle: factory
+      symbols:
+      - Crypto.Signature.composite.new
+    Crypto.Signature.eddsa.new:
+      implies: eddsa
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      - index: 1
+        keyword: mode
+        meaning: mode
+      lifecycle: factory
+      symbols:
+      - Crypto.Signature.eddsa.new
+    Crypto.Signature.mldsa.new:
+      implies: ml-dsa
+      params:
+      - index: 0
+        keyword: key
+        meaning: key
+      returns:
+        type: Crypto.Signature.mldsa.MLDSASigScheme
+      lifecycle: factory
+      symbols:
+      - Crypto.Signature.mldsa.new
+    Crypto.Signature.pkcs1_15.new:
+      implies: rsassa-pkcs1-v1-5
+      params:
+      - index: 0
+        keyword: rsa_key
+        meaning: key
+      returns:
+        type: Crypto.Signature.pkcs1_15.PKCS115_SigScheme
+      lifecycle: factory
+      symbols:
+      - Crypto.Signature.pkcs1_15.new
+    Crypto.Signature.pss.new:
+      implies: rsassa-pss
+      params:
+      - index: 0
+        keyword: rsa_key
+        meaning: key
+      returns:
+        type: Crypto.Signature.pss.PSS_SigScheme
+      lifecycle: factory
+      symbols:
+      - Crypto.Signature.pss.new
+  tests:
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_AES.py
+    span: L1266-L1266
+    symbol: Crypto.Cipher.AES.new
+    expected_operation: encrypt
+    expected_algorithm: aes
+    source_sha256: sha256:d6a563b99d53d5f21ca16ebe5a087cbc675732db091c7ffafa519e09821baa6b
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_ChaCha20_Poly1305.py
+    span: L27-L27
+    symbol: Crypto.Cipher.ChaCha20_Poly1305.new
+    expected_operation: encrypt
+    expected_algorithm: chacha20-poly1305
+    source_sha256: sha256:7cefe3d6ea02aa940f7aaad9143ab328d03fadb8eda910fbc873a42878a3ddc2
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_DES.py
+    span: L195-L195
+    symbol: Crypto.Cipher.DES.new
+    expected_operation: encrypt
+    expected_algorithm: des
+    source_sha256: sha256:6e0e5271100ee0f58acd61d7707f7926d01422e5d4c67f167df34cf8279e5199
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_DES3.py
+    span: L118-L118
+    symbol: Crypto.Cipher.DES3.new
+    expected_operation: encrypt
+    expected_algorithm: 3des
+    source_sha256: sha256:be8ab4d89e65ba84facdebc0562035871a352c1bc80bfc05074467383d466af8
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_ARC4.py
+    span: L409-L409
+    symbol: Crypto.Cipher.ARC4.new
+    expected_operation: encrypt
+    expected_algorithm: rc4
+    source_sha256: sha256:fbdae8e8ab14a5c34d6137229dc18ea79bdf375577f607cbbda6c327c69b772a
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_Blowfish.py
+    span: L98-L98
+    symbol: Crypto.Cipher.Blowfish.new
+    expected_operation: encrypt
+    expected_algorithm: blowfish
+    source_sha256: sha256:81450196fda7fc824b62b6f6bc6ab6db346a2e3f481d3cd1a9510560d325c17e
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_pkcs1_oaep.py
+    span: L288-L288
+    symbol: Crypto.Cipher.PKCS1_OAEP.new
+    expected_operation: encrypt
+    expected_algorithm: rsaes-oaep
+    source_sha256: sha256:d8f4497b65acacbc5a99fe0b9855f1fc89e5361e3febac874edc83d6b320e3e4
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_Ascon.py
+    span: L52-L52
+    symbol: Crypto.Cipher.Ascon.new
+    expected_operation: encrypt
+    expected_algorithm: ascon-aead128
+    source_sha256: sha256:21bb1bb0d2ed7ebe56f2bbfc7ee57c267735e83f5a485426ebbc93403a93f7e6
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_Ascon.py
+    span: L54-L54
+    symbol: Crypto.Cipher.Ascon.AsconCipher.encrypt_and_digest
+    expected_operation: encrypt
+    expected_algorithm: ascon-aead128
+    source_sha256: sha256:21bb1bb0d2ed7ebe56f2bbfc7ee57c267735e83f5a485426ebbc93403a93f7e6
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_Ascon.py
+    span: L58-L58
+    symbol: Crypto.Cipher.Ascon.AsconCipher.decrypt_and_verify
+    expected_operation: decrypt
+    expected_algorithm: ascon-aead128
+    source_sha256: sha256:21bb1bb0d2ed7ebe56f2bbfc7ee57c267735e83f5a485426ebbc93403a93f7e6
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHA256.py
+    span: L71-L71
+    symbol: Crypto.Hash.SHA256.new
+    expected_operation: hash
+    expected_algorithm: sha-256
+    source_sha256: sha256:675baf4ae6f301faef19cf610cbf44d086f7c227f4bcb2e87cc7e6f036f3f3f1
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHA3_256.py
+    span: L42-L42
+    symbol: Crypto.Hash.SHA3_256.new
+    expected_operation: hash
+    expected_algorithm: sha3-256
+    source_sha256: sha256:4612939d3491468296f9b311dbb18488e51cc6fc5cedb1db97795c1f094228aa
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHAKE.py
+    span: L107-L107
+    symbol: Crypto.Hash.SHAKE128.new
+    expected_operation: hash
+    expected_algorithm: shake128
+    source_sha256: sha256:84c908e3cb59ebde133dea2e76d21fcfa129a311c31b20f3b0d8e10e874fe41c
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHAKE.py
+    span: L113-L113
+    symbol: Crypto.Hash.SHAKE256.new
+    expected_operation: hash
+    expected_algorithm: shake256
+    source_sha256: sha256:84c908e3cb59ebde133dea2e76d21fcfa129a311c31b20f3b0d8e10e874fe41c
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Signature/test_mldsa.py
+    span: L270-L270
+    symbol: Crypto.Hash.BLAKE2b.new
+    expected_operation: hash
+    expected_algorithm: blake2b
+    source_sha256: sha256:3d496b0eb8032f4998f118606ea3f4bcd171c188313d1f0f41609963483e3b25
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_MD5.py
+    span: L62-L62
+    symbol: Crypto.Hash.MD5.new
+    expected_operation: hash
+    expected_algorithm: md5
+    source_sha256: sha256:be8f9f081f2ba3642d9615b46eac9867553023b542815a2d367d639f8acbe1f5
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Signature/test_mldsa.py
+    span: L270-L270
+    symbol: Crypto.Hash.SHA1.new
+    expected_operation: hash
+    expected_algorithm: sha-1
+    source_sha256: sha256:3d496b0eb8032f4998f118606ea3f4bcd171c188313d1f0f41609963483e3b25
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_HMAC.py
+    span: L471-L471
+    symbol: Crypto.Hash.HMAC.new
+    expected_operation: mac
+    expected_algorithm: hmac
+    source_sha256: sha256:a7fa1189259b0cc6707bc376954b11aef5f09c00cc8725c011e17db8f2e3e668
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_Ascon.py
+    span: L88-L88
+    symbol: Crypto.Hash.AsconHash256.new
+    expected_operation: hash
+    expected_algorithm: ascon-hash256
+    source_sha256: sha256:dc76a4c9f1ddbc8728b55aa3c9e5c3ae3731601c47c8d155ef51d57edf1fb6ae
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_Ascon.py
+    span: L94-L94
+    symbol: Crypto.Hash.AsconXOF128.new
+    expected_operation: hash
+    expected_algorithm: ascon-xof128
+    source_sha256: sha256:dc76a4c9f1ddbc8728b55aa3c9e5c3ae3731601c47c8d155ef51d57edf1fb6ae
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_Ascon.py
+    span: L99-L99
+    symbol: Crypto.Hash.AsconCXOF128.new
+    expected_operation: hash
+    expected_algorithm: ascon-cxof128
+    source_sha256: sha256:dc76a4c9f1ddbc8728b55aa3c9e5c3ae3731601c47c8d155ef51d57edf1fb6ae
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Signature/test_pkcs1_15.py
+    span: L82-L82
+    symbol: Crypto.Signature.pkcs1_15.new
+    expected_operation: unknown
+    expected_algorithm: rsassa-pkcs1-v1-5
+    source_sha256: sha256:3956486dabfba0163e746a5c6b362c60e3a80323b6cecc0f43a417d8c7d9e09b
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Signature/test_pkcs1_15.py
+    span: L130-L130
+    symbol: Crypto.Signature.pkcs1_15.PKCS115_SigScheme.sign
+    expected_operation: sign
+    expected_algorithm: rsassa-pkcs1-v1-5
+    source_sha256: sha256:3956486dabfba0163e746a5c6b362c60e3a80323b6cecc0f43a417d8c7d9e09b
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Signature/test_pss.py
+    span: L40-L40
+    symbol: Crypto.Signature.pss.new
+    expected_operation: unknown
+    expected_algorithm: rsassa-pss
+    source_sha256: sha256:980366f85df8f2d0e58db6f2d92ae49f5bde2fced70ac0640e2b6b88ee119eaa
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Signature/test_pss.py
+    span: L41-L41
+    symbol: Crypto.Signature.pss.PSS_SigScheme.verify
+    expected_operation: verify
+    expected_algorithm: rsassa-pss
+    source_sha256: sha256:980366f85df8f2d0e58db6f2d92ae49f5bde2fced70ac0640e2b6b88ee119eaa
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Signature/test_dss.py
+    span: L117-L117
+    symbol: Crypto.Signature.DSS.new
+    expected_operation: unknown
+    expected_algorithm: ecdsa
+    source_sha256: sha256:1c809bfc56a2d80f43ee199b2c7d4b7bf1e83e54b3768e6b500f32f387316007
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Signature/test_eddsa.py
+    span: L376-L376
+    symbol: Crypto.Signature.eddsa.new
+    expected_operation: unknown
+    expected_algorithm: eddsa
+    source_sha256: sha256:b175dc0ff25abd5eeb70b6a5b86287a611e8751ae60df700be602d2d74c60c33
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Signature/test_mldsa.py
+    span: L143-L143
+    symbol: Crypto.Signature.mldsa.new
+    expected_operation: unknown
+    expected_algorithm: ml-dsa
+    source_sha256: sha256:3d496b0eb8032f4998f118606ea3f4bcd171c188313d1f0f41609963483e3b25
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Signature/test_composite.py
+    span: L103-L103
+    symbol: Crypto.Signature.composite.new
+    expected_operation: unknown
+    expected_algorithm: composite-ml-dsa
+    source_sha256: sha256:a33d79bea194d720ffd5193cca02a9c023f7745cb74271a4b59359fb61174aa3
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Protocol/test_KDF.py
+    span: L154-L154
+    symbol: Crypto.Protocol.KDF.PBKDF2
+    expected_operation: key_derivation
+    expected_algorithm: pbkdf2
+    source_sha256: sha256:76d62bc3ff0b60dcd3dda6cf226f391502318afece88c3ed82dfadc2406f410a
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Protocol/test_KDF.py
+    span: L564-L564
+    symbol: Crypto.Protocol.KDF.scrypt
+    expected_operation: key_derivation
+    expected_algorithm: scrypt
+    source_sha256: sha256:76d62bc3ff0b60dcd3dda6cf226f391502318afece88c3ed82dfadc2406f410a
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Protocol/test_KDF.py
+    span: L477-L477
+    symbol: Crypto.Protocol.KDF.HKDF
+    expected_operation: key_derivation
+    expected_algorithm: hkdf
+    source_sha256: sha256:76d62bc3ff0b60dcd3dda6cf226f391502318afece88c3ed82dfadc2406f410a
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/PublicKey/test_MLKEM.py
+    span: L39-L39
+    symbol: Crypto.PublicKey.MLKEM.generate
+    expected_operation: key_generation
+    expected_algorithm: ml-kem
+    source_sha256: sha256:211ddfdabba062e27fe7550e6c7ed9f1b569030e71c8b109a4469a46283062e2
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/PublicKey/test_Hybrid.py
+    span: L53-L53
+    symbol: Crypto.PublicKey.Hybrid.generate
+    expected_operation: key_generation
+    expected_algorithm: x25519mlkem768
+    source_sha256: sha256:6199d9dd355b62e81ef304bb974d955b6609930faf3c97d16f77fff218d23d28
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/PublicKey/test_Hybrid.py
+    span: L89-L89
+    symbol: Crypto.PublicKey.Hybrid.generate
+    expected_operation: key_generation
+    expected_algorithm: secp256r1mlkem768
+    source_sha256: sha256:6199d9dd355b62e81ef304bb974d955b6609930faf3c97d16f77fff218d23d28
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_ARC2.py
+    span: L112-L112
+    symbol: Crypto.Cipher.ARC2.new
+    expected_operation: encrypt
+    expected_algorithm: rc2
+    source_sha256: sha256:e36bf367e70c89213df1cffb4fbce8859deac342e9699f43a829c8a448acdeb9
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_CAST.py
+    span: L52-L52
+    symbol: Crypto.Cipher.CAST.new
+    expected_operation: encrypt
+    expected_algorithm: cast5
+    source_sha256: sha256:a71ef4fc7f4973cb971640f0017200af698a59df7d6aa7ddea24c751d9cb30a2
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_ChaCha20.py
+    span: L16-L16
+    symbol: Crypto.Cipher.ChaCha20.new
+    expected_operation: encrypt
+    expected_algorithm: chacha20
+    source_sha256: sha256:cc38a38f01d29dfff6907eed8abff718692e73467a6a169bca54438b0cd45cad
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_Salsa20.py
+    span: L219-L219
+    symbol: Crypto.Cipher.Salsa20.new
+    expected_operation: encrypt
+    expected_algorithm: salsa20
+    source_sha256: sha256:c9aca15ab75351fd260c7a2088931ffd4dc66e352b5000fdfb1f95d94ef2504b
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_CMAC.py
+    span: L184-L184
+    symbol: Crypto.Hash.CMAC.new
+    expected_operation: mac
+    expected_algorithm: cmac
+    source_sha256: sha256:7ba6375c8c9e2495c0dfd1fae9f1d9dcfa2a134a7340fe9073d591c974f718b9
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_MD2.py
+    span: L55-L55
+    symbol: Crypto.Hash.MD2.new
+    expected_operation: hash
+    expected_algorithm: md2
+    source_sha256: sha256:fbb0ecb5f7ba91170a2f478e4a4964ef3c7b6ed80744834e667d9d7d768ed88e
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_Poly1305.py
+    span: L284-L284
+    symbol: Crypto.Hash.Poly1305.new
+    expected_operation: mac
+    expected_algorithm: poly1305
+    source_sha256: sha256:fceaf0cafcfc1f45614c28e75948de05d3c693c9ee524086f471e7b09e152c82
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHA224.py
+    span: L82-L82
+    symbol: Crypto.Hash.SHA224.new
+    expected_operation: hash
+    expected_algorithm: sha-224
+    source_sha256: sha256:f72b89b32b0f2e19dc2e09618399e44453e7bc1268ae1e5f79d4e895ecd535bb
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHA384.py
+    span: L109-L109
+    symbol: Crypto.Hash.SHA384.new
+    expected_operation: hash
+    expected_algorithm: sha-384
+    source_sha256: sha256:91e229597b737094a5e16a85404191a001b31c89b9f4476a872e802dd7313c00
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHA512.py
+    span: L193-L193
+    symbol: Crypto.Hash.SHA512.new
+    expected_operation: hash
+    expected_algorithm: sha-512
+    source_sha256: sha256:3bf146287277e80145e0ebba56a8d2b782ee7f134c79ea2090eefe3eb3d7931d
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHA512.py
+    span: L211-L211
+    symbol: Crypto.Hash.SHA512.new
+    expected_operation: hash
+    expected_algorithm: sha-512-256
+    source_sha256: sha256:3bf146287277e80145e0ebba56a8d2b782ee7f134c79ea2090eefe3eb3d7931d
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Protocol/test_KDF.py
+    span: L68-L68
+    symbol: Crypto.Protocol.KDF.PBKDF1
+    expected_operation: key_derivation
+    expected_algorithm: pbkdf1
+    source_sha256: sha256:76d62bc3ff0b60dcd3dda6cf226f391502318afece88c3ed82dfadc2406f410a
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/PublicKey/test_DSA.py
+    span: L245-L245
+    symbol: Crypto.PublicKey.DSA.generate
+    expected_operation: key_generation
+    expected_algorithm: dsa
+    source_sha256: sha256:57778f4d77e1e958c4c845d03e9d57c1592633ba86fca8e9ab25e338c535f7a5
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/PublicKey/test_import_DSA.py
+    span: L83-L83
+    symbol: Crypto.PublicKey.DSA.construct
+    expected_operation: key_load
+    expected_algorithm: dsa
+    source_sha256: sha256:2efcb71b45b804a765be90ad8a49a408d9d0f1bbc9a2a54ff89c1cc9237ba809
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/PublicKey/test_import_DSA.py
+    span: L260-L260
+    symbol: Crypto.PublicKey.DSA.import_key
+    expected_operation: key_load
+    expected_algorithm: dsa
+    source_sha256: sha256:2efcb71b45b804a765be90ad8a49a408d9d0f1bbc9a2a54ff89c1cc9237ba809
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/PublicKey/test_import_DSA.py
+    span: L74-L74
+    symbol: Crypto.PublicKey.DSA.importKey
+    expected_operation: key_load
+    expected_algorithm: dsa
+    source_sha256: sha256:2efcb71b45b804a765be90ad8a49a408d9d0f1bbc9a2a54ff89c1cc9237ba809
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/PublicKey/test_ECC_Ed25519.py
+    span: L265-L265
+    symbol: Crypto.PublicKey.ECC.construct
+    expected_operation: key_load
+    expected_algorithm: ec
+    source_sha256: sha256:3be383d97cc543d4b008078ff07b2b5c4f2cbb78a269de224442195d1ba356cd
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/PublicKey/test_ECC_Ed25519.py
+    span: L282-L282
+    symbol: Crypto.PublicKey.ECC.generate
+    expected_operation: key_generation
+    expected_algorithm: ec
+    source_sha256: sha256:3be383d97cc543d4b008078ff07b2b5c4f2cbb78a269de224442195d1ba356cd
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/PublicKey/test_ECC_NIST.py
+    span: L73-L73
+    symbol: Crypto.PublicKey.ECC.import_key
+    expected_operation: key_load
+    expected_algorithm: ec
+    source_sha256: sha256:1164746f34d359d9742c70256f7ce4c571e6781be66fbbe621cff1c0e4091bb4
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/PublicKey/test_ElGamal.py
+    span: L39-L39
+    symbol: Crypto.PublicKey.ElGamal.construct
+    expected_operation: key_load
+    expected_algorithm: elgamal
+    source_sha256: sha256:f1116112fa19745a2448b331376cf05001c6c06c60b1273b66b63f6b7454ead6
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/PublicKey/test_ElGamal.py
+    span: L185-L185
+    symbol: Crypto.PublicKey.ElGamal.generate
+    expected_operation: key_generation
+    expected_algorithm: elgamal
+    source_sha256: sha256:f1116112fa19745a2448b331376cf05001c6c06c60b1273b66b63f6b7454ead6
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/PublicKey/test_import_RSA.py
+    span: L430-L430
+    symbol: Crypto.PublicKey.RSA.construct
+    expected_operation: key_load
+    expected_algorithm: rsa
+    source_sha256: sha256:a24b82c511041f6f47437ec270287ffbfa0f2887a30ca2fc428eef3b9d245f3d
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_pkcs1_15.py
+    span: L54-L54
+    symbol: Crypto.PublicKey.RSA.generate
+    expected_operation: key_generation
+    expected_algorithm: rsa
+    source_sha256: sha256:87c30108c43a7cdd073ee38210404c2195ae768f7f150aee7202621b62579fe5
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Cipher/test_pkcs1_15.py
+    span: L283-L283
+    symbol: Crypto.PublicKey.RSA.import_key
+    expected_operation: key_load
+    expected_algorithm: rsa
+    source_sha256: sha256:87c30108c43a7cdd073ee38210404c2195ae768f7f150aee7202621b62579fe5
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/PublicKey/test_import_RSA.py
+    span: L229-L229
+    symbol: Crypto.PublicKey.RSA.importKey
+    expected_operation: key_load
+    expected_algorithm: rsa
+    source_sha256: sha256:a24b82c511041f6f47437ec270287ffbfa0f2887a30ca2fc428eef3b9d245f3d
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_MD2.py
+    span: L50-L50
+    symbol: Crypto.Hash.MD2
+    expected_operation: hash
+    expected_algorithm: md2
+    source_sha256: sha256:fbb0ecb5f7ba91170a2f478e4a4964ef3c7b6ed80744834e667d9d7d768ed88e
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_MD5.py
+    span: L73-L73
+    symbol: Crypto.Hash.MD5
+    expected_operation: hash
+    expected_algorithm: md5
+    source_sha256: sha256:be8f9f081f2ba3642d9615b46eac9867553023b542815a2d367d639f8acbe1f5
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_RIPEMD160.py
+    span: L54-L54
+    symbol: Crypto.Hash.RIPEMD160
+    expected_operation: hash
+    expected_algorithm: ripemd-160
+    source_sha256: sha256:3db9d4ab5ab95e991d10f8da6f71b792cb35dc7b0510661d925b52962c61bb40
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Protocol/test_KDF.py
+    span: L484-L484
+    symbol: Crypto.Hash.SHA1
+    expected_operation: hash
+    expected_algorithm: sha-1
+    source_sha256: sha256:76d62bc3ff0b60dcd3dda6cf226f391502318afece88c3ed82dfadc2406f410a
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHA224.py
+    span: L91-L91
+    symbol: Crypto.Hash.SHA224
+    expected_operation: hash
+    expected_algorithm: sha-224
+    source_sha256: sha256:f72b89b32b0f2e19dc2e09618399e44453e7bc1268ae1e5f79d4e895ecd535bb
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHA256.py
+    span: L91-L91
+    symbol: Crypto.Hash.SHA256
+    expected_operation: hash
+    expected_algorithm: sha-256
+    source_sha256: sha256:675baf4ae6f301faef19cf610cbf44d086f7c227f4bcb2e87cc7e6f036f3f3f1
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHA384.py
+    span: L118-L118
+    symbol: Crypto.Hash.SHA384
+    expected_operation: hash
+    expected_algorithm: sha-384
+    source_sha256: sha256:91e229597b737094a5e16a85404191a001b31c89b9f4476a872e802dd7313c00
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHA3_224.py
+    span: L69-L71
+    symbol: Crypto.Hash.SHA3_224
+    expected_operation: hash
+    expected_algorithm: sha3-224
+    source_sha256: sha256:51200d034237f60862cb0b35cd9db6dffc19771d5c5745d209ff70b31d2d9422
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Protocol/test_KDF.py
+    span: L313-L313
+    symbol: Crypto.Hash.SHA3_256
+    expected_operation: hash
+    expected_algorithm: sha3-256
+    source_sha256: sha256:76d62bc3ff0b60dcd3dda6cf226f391502318afece88c3ed82dfadc2406f410a
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHA3_384.py
+    span: L69-L71
+    symbol: Crypto.Hash.SHA3_384
+    expected_operation: hash
+    expected_algorithm: sha3-384
+    source_sha256: sha256:81cdb3cc1a17ae0552bbfff0afbfd16bcf470adafaf9a3bba7f4a24f05a41fa2
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHA3_512.py
+    span: L69-L71
+    symbol: Crypto.Hash.SHA3_512
+    expected_operation: hash
+    expected_algorithm: sha3-512
+    source_sha256: sha256:899a73f7aed1daea0cd1ee5ae9d8b681e9cbd16969ea305fac7068411dc5eec0
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Hash/test_SHA512.py
+    span: L202-L202
+    symbol: Crypto.Hash.SHA512
+    expected_operation: hash
+    expected_algorithm: sha-512
+    source_sha256: sha256:3bf146287277e80145e0ebba56a8d2b782ee7f134c79ea2090eefe3eb3d7931d
+  - repo: https://github.com/Legrandin/pycryptodome
+    commit: a43666b9e58adf0c2d6beb0102dbebd0eaf050c6
+    path: lib/Crypto/SelfTest/Protocol/test_KDF.py
+    span: L484-L484
+    symbol: Crypto.Protocol.KDF.HKDF
+    expected_operation: key_derivation
+    expected_algorithm: hkdf
+    source_sha256: sha256:76d62bc3ff0b60dcd3dda6cf226f391502318afece88c3ed82dfadc2406f410a

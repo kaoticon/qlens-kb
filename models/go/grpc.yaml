@@ -1,0 +1,60 @@
+# Breadcrumb: qlens-kb / models/go/grpc.yaml
+- model: go.grpc
+  library:
+    ecosystem: go
+    purl: pkg:golang/google.golang.org/grpc
+  maturity: stable
+  precedence: 100
+  functions:
+    google.golang.org/grpc/credentials.NewTLS:
+      implies: tls
+      operation: protocol_config
+      params:
+      - index: 0
+        meaning: protocol_config
+      symbols:
+      - google.golang.org/grpc/credentials.NewTLS
+      - google.golang.org/grpc/credentials.NewClientTLSFromCert
+      - credentials.NewTLS
+      - credentials.NewClientTLSFromCert
+    google.golang.org/grpc/credentials.NewTLSFromFile:
+      implies: tls
+      operation: protocol_config
+      symbols:
+      - google.golang.org/grpc/credentials.NewClientTLSFromFile
+      - google.golang.org/grpc/credentials.NewServerTLSFromFile
+      - credentials.NewClientTLSFromFile
+      - credentials.NewServerTLSFromFile
+  tests:
+  - commit: 0d8a806478454d360e46b1bc0d19dcb5673fb246
+    expected_algorithm: tls
+    expected_operation: protocol_config
+    source_sha256: sha256:128ab7cabcb230aca52858755b286aeebdbbbe4bd09253238f947e8585eaf4f1
+    path: authority/linkedca.go
+    repo: https://github.com/smallstep/certificates
+    span: L114-L114
+    symbol: google.golang.org/grpc/credentials.NewTLS
+  - commit: c9ab42cdb0a2b3e7b9d5510ebbc999638ee41eb7
+    expected_algorithm: tls
+    expected_operation: protocol_config
+    source_sha256: sha256:3b3868095de9e4691878bbd9ab5a970e26bf36f92661c40222e4b18b83add609
+    path: test/creds_test.go
+    repo: https://github.com/grpc/grpc-go
+    span: L88-L88
+    symbol: google.golang.org/grpc/credentials.NewServerTLSFromFile
+  - commit: c9ab42cdb0a2b3e7b9d5510ebbc999638ee41eb7
+    expected_algorithm: tls
+    expected_operation: protocol_config
+    source_sha256: sha256:fd3b2198ba4ec5cfde3629e61fc791a36567771d2655a7d6120409cab96da9d7
+    path: dial_test.go
+    repo: https://github.com/grpc/grpc-go
+    span: L191-L191
+    symbol: google.golang.org/grpc/credentials.NewClientTLSFromFile
+  - commit: c9ab42cdb0a2b3e7b9d5510ebbc999638ee41eb7
+    expected_algorithm: tls
+    expected_operation: protocol_config
+    source_sha256: sha256:c60f79b0e3ed1a6fc2495eff53f610ee587d1fc077c5dec0ff246fc268867153
+    path: interop/client/client.go
+    repo: https://github.com/grpc/grpc-go
+    span: L233-L233
+    symbol: google.golang.org/grpc/credentials.NewClientTLSFromCert

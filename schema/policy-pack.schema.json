@@ -1,0 +1,157 @@
+{
+  "$id": "https://qlens.kaoticon.com/schema/kb/1/policy-pack.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Policy pack data definition loaded from `kb/policies/*.yaml`.",
+  "properties": {
+    "extends": {
+      "default": [],
+      "description": "Inherited parent policy pack IDs.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "maturity": {
+      "description": "Pack maturity.",
+      "enum": [
+        "experimental",
+        "beta",
+        "stable"
+      ]
+    },
+    "params": {
+      "additionalProperties": true,
+      "default": {},
+      "description": "Configurable parameters referenced in rules/deadlines.",
+      "type": "object"
+    },
+    "policy": {
+      "description": "Policy pack ID (`nist-ir-8547`, `qlens-hygiene`).",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "type": "string"
+    },
+    "refs": {
+      "default": [],
+      "description": "Reference links/standards.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "requires_tls_config_recovery": {
+      "description": "Whether evaluating this policy pack requires TLS configuration recovery over protocol configuration usages lacking an explicit protocol kind.",
+      "type": "boolean"
+    },
+    "rules": {
+      "description": "Policy evaluation rules.",
+      "items": {
+        "additionalProperties": false,
+        "description": "Single rule inside a policy pack.",
+        "properties": {
+          "deadline": {
+            "description": "Optional deadline date or `${params....}` expression.",
+            "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2}|\\$\\{params\\.[a-z0-9_.]+(\\[params\\.[a-z0-9_.]+\\](\\.[a-z0-9_.]+)*)?\\})$",
+            "type": "string"
+          },
+          "id": {
+            "description": "Rule identifier (`ir8547.qv-pke.112`).",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$",
+            "type": "string"
+          },
+          "match": {
+            "description": "Three-valued CEL-subset expression.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "rationale": {
+            "default": null,
+            "description": "Optional rationale string.",
+            "type": "string"
+          },
+          "remediation": {
+            "default": [],
+            "description": "Linked KB recipe URIs (`kb:recipe/...`).",
+            "items": {
+              "pattern": "^kb:recipe/[a-z0-9][a-z0-9._-]*$",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "then": {
+            "additionalProperties": false,
+            "description": "Optional escalated verdict transition after `deadline`.",
+            "properties": {
+              "deadline": {
+                "description": "Optional override escalation deadline (defaults to the rule's `deadline`).",
+                "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2}|\\$\\{params\\.[a-z0-9_.]+(\\[params\\.[a-z0-9_.]+\\](\\.[a-z0-9_.]+)*)?\\})$",
+                "type": "string"
+              },
+              "verdict": {
+                "description": "Escalated verdict after `deadline`.",
+                "enum": [
+                  "best_practice",
+                  "acceptable",
+                  "deprecated",
+                  "disallowed",
+                  "non_compliant",
+                  "needs_review",
+                  "not_applicable"
+                ]
+              }
+            },
+            "required": [
+              "verdict"
+            ],
+            "type": "object"
+          },
+          "title": {
+            "default": null,
+            "description": "Optional human-readable title.",
+            "type": "string"
+          },
+          "verdict": {
+            "description": "Resulting verdict on `True`.",
+            "enum": [
+              "best_practice",
+              "acceptable",
+              "deprecated",
+              "disallowed",
+              "non_compliant",
+              "needs_review",
+              "not_applicable"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "match",
+          "verdict"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "title": {
+      "default": null,
+      "description": "Optional human-readable title.",
+      "type": "string"
+    },
+    "version": {
+      "description": "Pack version (`2025.1`).",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "policy",
+    "version",
+    "maturity",
+    "rules"
+  ],
+  "title": "QLens KB Policy Pack",
+  "type": "object"
+}

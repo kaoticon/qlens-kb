@@ -1,0 +1,120 @@
+# Breadcrumb: qlens-kb / recipes/pqc-migration.yaml
+- recipe: pke-to-mlkem
+  title: Migrate quantum-vulnerable public-key encryption or key exchange to ML-KEM
+  maturity: stable
+  applies_to:
+    profile_kinds:
+    - hybrid_key_exchange
+    - kem_migration
+    - stored_envelope
+    operation:
+    - key_agreement
+    - key_transport
+    - encapsulate
+    - decapsulate
+    - encrypt
+    primitive:
+    - pke
+    - kem
+    - key-agree
+    quantum_status: shor_broken
+  strategies:
+  - id: js-noble-mlkem-agreement-ts
+    when:
+      language: typescript
+      operation: key_agreement
+    safety: data_migration
+    steps:
+    - Plan a manual migration with both peers. Identify every caller of the ECDH agreement
+      helper and agree on a reviewed, versioned format with a distinct algorithm identifier
+      and key derivation rules.
+    - Provision authenticated ML-KEM-768 recipient keys. A TypeScript cast cannot
+      turn an ECDH CryptoKey into an ML-KEM public key.
+    - Deploy readers first. Decapsulate the transmitted ciphertext with the recipient
+      private key. Preserve legacy ECDH readers for existing records and reject invalid
+      messages without fallback.
+    - Enable writers only for compatible peers. Encapsulate once, carry the ciphertext
+      in the authenticated envelope and derive keys from the shared secret and protocol
+      context on both sides.
+    - Type-check the application with its locked dependencies. Verify interoperability
+      with real peers, legacy reads and rejection of changed headers, ciphertexts
+      and wrong keys before migrating stored records.
+  - id: js-noble-mlkem-fallback
+    when:
+      language:
+      - javascript
+      - typescript
+    safety: data_migration
+    steps:
+    - Migrate classical PKE/ECDH key transport and key agreement to ML-KEM-768 via
+      @noble/post-quantum/ml-kem (or native Node.js >=24.7.0 crypto.encapsulate/decapsulate)
+      using a staged KEM-DEM envelope format.
+    - Verify dual-read, round-trip, negative tamper, and hybrid KEM negotiation behavior
+      tests.
+  - id: pke-to-mlkem-transition
+    safety: interop_change
+    steps:
+    - Identify every peer, key-establishment format, and stored envelope relying on
+      {algorithm} before transitioning to ML-KEM.
+    - Negotiate or version an authenticated ML-KEM-768 (or hybrid X25519MLKEM768)
+      protocol and key schedule with both peers, keeping legacy read compatibility
+      while existing envelopes remain active.
+    - Verify round-trip interoperability, negative tamper rejection, and legacy transition
+      behavior before deprecating classical-only {algorithm} paths.
+  refs:
+  - FIPS 203
+  - NIST IR 8547
+- recipe: sig-to-mldsa
+  title: Migrate quantum-vulnerable digital signatures to ML-DSA or SLH-DSA
+  maturity: stable
+  applies_to:
+    profile_kinds:
+    - signature_migration
+    operation:
+    - sign
+    - verify
+    quantum_status: shor_broken
+  strategies:
+  - id: js-jose-verify-mldsa-ts
+    when:
+      language: typescript
+      operation: verify
+    safety: interop_change
+    steps:
+    - Upgrade JWT verification algorithm allowlists from RS256/RS512/ES256 to ML-DSA-65
+      (via jose >=6.1.0) once issuers publish ML-DSA public JWKs.
+    - Keep signature and issuer/audience claim validation active and verify negative
+      tamper tests.
+  - id: js-jose-verify-mldsa-js
+    when:
+      language: javascript
+      operation: verify
+    safety: interop_change
+    steps:
+    - Migrate JavaScript JWT/JWS verifiers from RS512/RS256 to ML-DSA-65 using jose
+      >=6.1.0 or native Node >=24.6.0 ml-dsa-65 keys.
+    - Validate both signature verification round trips and tampered-token rejections.
+  - id: js-jose-mldsa-fallback
+    when:
+      language:
+      - javascript
+      - typescript
+    safety: interop_change
+    steps:
+    - Migrate classical RSA/ECDSA signatures to ML-DSA-65 using jose >=6.1.0, @noble/post-quantum/ml-dsa,
+      or native Node.js >=24.6.0 ml-dsa-65.
+    - Deploy verifier dual-accept before switching issuers and verify tampered payload
+      rejection.
+  - id: sig-to-mldsa-transition
+    safety: interop_change
+    steps:
+    - Identify all signers, verifiers, certificates, and persisted artifacts relying
+      on {algorithm} before migrating to ML-DSA or SLH-DSA.
+    - Deploy verifier dual-accept support with authenticated ML-DSA-65 (or SLH-DSA)
+      public keys before switching signers to emit the new signature format.
+    - Test valid signatures, tampered payload rejection, and legacy verifier compatibility
+      before retiring classical-only {algorithm} signing paths.
+  refs:
+  - FIPS 204
+  - FIPS 205
+  - NIST IR 8547

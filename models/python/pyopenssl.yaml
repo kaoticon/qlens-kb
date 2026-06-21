@@ -1,0 +1,364 @@
+# Breadcrumb: qlens-kb / models/python/pyopenssl.yaml
+- model: python.pyopenssl
+  library:
+    ecosystem: python
+    purl: pkg:pypi/pyopenssl
+  maturity: stable
+  module_aliases:
+    PKey: OpenSSL.crypto.PKey
+    SSL: OpenSSL.SSL
+    crypto: OpenSSL.crypto
+  refs:
+  - https://www.pyopenssl.org/en/stable/api.html
+  types:
+    OpenSSL.SSL.Connection:
+      methods:
+        set_cipher_list:
+          lifecycle: configure
+          symbols:
+          - OpenSSL.SSL.Connection.set_cipher_list
+        set_options:
+          lifecycle: configure
+          symbols:
+          - OpenSSL.SSL.Connection.set_options
+        set_verify:
+          params:
+          - constants:
+              SSL_VERIFY_NONE: 0
+              SSL_VERIFY_PEER: 1
+              VERIFY_NONE: 0
+              VERIFY_PEER: 1
+            enum_map:
+              '0': CERT_NONE
+              '1': CERT_PEER
+            index: 0
+            meaning: verify_mode
+          lifecycle: configure
+          symbols:
+          - OpenSSL.SSL.Connection.set_verify
+    OpenSSL.SSL.Context:
+      methods:
+        load_verify_locations:
+          lifecycle: configure
+          symbols:
+          - OpenSSL.SSL.Context.load_verify_locations
+        set_cipher_list:
+          lifecycle: configure
+          symbols:
+          - OpenSSL.SSL.Context.set_cipher_list
+        set_default_verify_paths:
+          lifecycle: configure
+          symbols:
+          - OpenSSL.SSL.Context.set_default_verify_paths
+        set_mode:
+          lifecycle: configure
+          symbols:
+          - OpenSSL.SSL.Context.set_mode
+        set_options:
+          lifecycle: configure
+          symbols:
+          - OpenSSL.SSL.Context.set_options
+        set_tlsext_use_srtp:
+          lifecycle: configure
+          symbols:
+          - OpenSSL.SSL.Context.set_tlsext_use_srtp
+        set_verify:
+          operation: certificate_validation
+          params:
+          - constants:
+              SSL_VERIFY_NONE: 0
+              SSL_VERIFY_PEER: 1
+              VERIFY_NONE: 0
+              VERIFY_PEER: 1
+            enum_map:
+              '0': CERT_NONE
+              '1': CERT_PEER
+            index: 0
+            meaning: verify_mode
+          lifecycle: configure
+          symbols:
+          - OpenSSL.SSL.Context.set_verify
+      operation: protocol_config
+  functions:
+    DhKeyLoad:
+      implies: dh
+      operation: key_load
+      symbols:
+      - OpenSSL.SSL._lib.PEM_read_bio_DHparams
+    OpenSslCertificateAccessors:
+      lifecycle: unknown
+      symbols:
+      - OpenSSL.SSL.Context.get_cert_store
+      - OpenSSL.SSL.Connection.get_peer_certificate
+      - OpenSSL.SSL.Connection.get_verified_chain
+      - OpenSSL.SSL.Connection.get_peer_cert_chain
+    OpenSslConnectionAndStoreContext:
+      implies: tls
+      operation: protocol_config
+      symbols:
+      - OpenSSL.crypto.X509StoreContext
+      - OpenSSL.SSL._lib.SSL_CTX_set_post_handshake_auth
+      - OpenSSL.SSL._lib.SSL_CTX_set_tmp_dh
+      - OpenSSL.SSL._lib.SSL_get0_param
+    OpenSslConnectionConstructor:
+      returns:
+        type: OpenSSL.SSL.Connection
+      lifecycle: unknown
+      symbols:
+      - OpenSSL.SSL.Connection
+    OpenSslContext:
+      implies: tls
+      operation: protocol_config
+      returns:
+        type: OpenSSL.SSL.Context
+      symbols:
+      - OpenSSL.SSL.Context
+    OpenSslKeyLoad:
+      operation: key_load
+      symbols:
+      - OpenSSL.crypto.load_privatekey
+      - OpenSSL.crypto.load_publickey
+      - OpenSSL.crypto.load_certificate
+      - OpenSSL.crypto.load_pkcs12
+    OpenSslLibCertValidation:
+      implies: tls
+      operation: certificate_validation
+      lifecycle: one_shot
+      symbols:
+      - OpenSSL._util.lib.X509_STORE_CTX_get_current_cert
+      - OpenSSL.SSL._lib.X509_STORE_CTX_get_current_cert
+      - OpenSSL._util.lib.SSL_CTX_get_cert_store
+      - OpenSSL.SSL._lib.SSL_CTX_get_cert_store
+      - OpenSSL._util.lib.SSL_get_peer_certificate
+      - OpenSSL.SSL._lib.SSL_get_peer_certificate
+    OpenSslLibRandAdd:
+      implies: csprng
+      operation: random
+      lifecycle: one_shot
+      symbols:
+      - OpenSSL._util.lib.RAND_add
+      - OpenSSL.rand._lib.RAND_add
+      - OpenSSL.SSL._lib.RAND_add
+    OpenSslPkeyGenerateKey:
+      implies: rsa
+      operation: key_generation
+      params:
+      - index: 0
+        keyword: type
+        meaning: algorithm
+      - index: 1
+        keyword: bits
+        meaning: key_size
+      returns:
+        type: OpenSSL.crypto.PKey
+      symbols:
+      - OpenSSL.crypto.PKey.generate_key
+    OpenSslRandConfigure:
+      implies: csprng
+      lifecycle: configure
+      symbols:
+      - OpenSSL.rand.add
+      - OpenSSL.rand.status
+    OpenSslSign:
+      operation: sign
+      symbols:
+      - OpenSSL.crypto.sign
+    OpenSslVerify:
+      operation: verify
+      symbols:
+      - OpenSSL.crypto.verify
+    OpenSslVerifyCallback:
+      operation: certificate_validation
+      symbols:
+      - OpenSSL.SSL.verify_callback
+    OpenSslX509VerifyCert:
+      operation: certificate_validation
+      symbols:
+      - OpenSSL._util.lib.X509_verify_cert
+  tests:
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_crypto.py
+    span: L791-L791
+    symbol: OpenSSL.crypto.PKey.generate_key
+    expected_operation: key_generation
+    source_sha256: sha256:fff2f9550374056c613784e4aedaf901545a0e408de9a2b937dddaa6a13a1236
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_crypto.py
+    span: L64-L64
+    symbol: OpenSSL.crypto.load_privatekey
+    expected_operation: key_load
+    source_sha256: sha256:fff2f9550374056c613784e4aedaf901545a0e408de9a2b937dddaa6a13a1236
+  - repo: https://github.com/mitmproxy/mitmproxy
+    commit: c491986978a6280c29977482cb18698d6523a662
+    path: mitmproxy/certs.py
+    span: L596-L601
+    symbol: OpenSSL.SSL._lib.PEM_read_bio_DHparams
+    expected_operation: key_load
+    expected_algorithm: dh
+    source_sha256: sha256:bbeb79f2976fa345597f0ec5626216af56f9359a389b2b6205cb64e7a9d02937
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 819095fa886db98cf43b6f0e66ba19c83d64d3c0
+    path: tests/test_crypto.py
+    span: L4254-L4254
+    symbol: OpenSSL.crypto.sign
+    expected_operation: sign
+    source_sha256: sha256:569478ee178f72f1094ea06ca91e36d4e45b658942b78be6377db1bd43be9645
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 819095fa886db98cf43b6f0e66ba19c83d64d3c0
+    path: tests/test_crypto.py
+    span: L4258-L4258
+    symbol: OpenSSL.crypto.verify
+    expected_operation: verify
+    source_sha256: sha256:569478ee178f72f1094ea06ca91e36d4e45b658942b78be6377db1bd43be9645
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_ssl.py
+    span: L312-L312
+    symbol: OpenSSL.SSL.Connection
+    expected_operation: unknown
+    source_sha256: sha256:b2e34b5b0dfce7d13369ec2a9ec74674c78f4a23919b5dbd153413201fb7ac4e
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_ssl.py
+    span: L1225-L1225
+    symbol: OpenSSL.SSL.Connection.get_peer_certificate
+    expected_operation: unknown
+    source_sha256: sha256:b2e34b5b0dfce7d13369ec2a9ec74674c78f4a23919b5dbd153413201fb7ac4e
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_ssl.py
+    span: L2993-L2993
+    symbol: OpenSSL.SSL.Connection.get_verified_chain
+    expected_operation: unknown
+    source_sha256: sha256:b2e34b5b0dfce7d13369ec2a9ec74674c78f4a23919b5dbd153413201fb7ac4e
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_ssl.py
+    span: L2927-L2927
+    symbol: OpenSSL.SSL.Connection.get_peer_cert_chain
+    expected_operation: unknown
+    source_sha256: sha256:b2e34b5b0dfce7d13369ec2a9ec74674c78f4a23919b5dbd153413201fb7ac4e
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_rand.py
+    span: L29-L29
+    symbol: OpenSSL.rand.add
+    expected_operation: unknown
+    expected_algorithm: csprng
+    source_sha256: sha256:4ed656a08e189870ed0da45ffed572afdc9874d28c6694b12474aa905ab700fd
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: src/OpenSSL/rand.py
+    span: L41-L41
+    symbol: OpenSSL._util.lib.RAND_add
+    expected_operation: random
+    expected_algorithm: csprng
+    source_sha256: sha256:b52c5d03de484ce4b6e2b2c223eb44fe19b857cfa2ebc77a9c3185b78bd13903
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: src/OpenSSL/crypto.py
+    span: L1580-L1580
+    symbol: OpenSSL._util.lib.X509_verify_cert
+    expected_operation: certificate_validation
+    source_sha256: sha256:b6ec2c6176e5d7acaa8907bad05552522211da9dd4b8b100cf092f3c3d626180
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_crypto.py
+    span: L971-L971
+    symbol: OpenSSL.crypto.load_publickey
+    expected_operation: key_load
+    source_sha256: sha256:fff2f9550374056c613784e4aedaf901545a0e408de9a2b937dddaa6a13a1236
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_crypto.py
+    span: L1349-L1349
+    symbol: OpenSSL.crypto.load_certificate
+    expected_operation: key_load
+    source_sha256: sha256:fff2f9550374056c613784e4aedaf901545a0e408de9a2b937dddaa6a13a1236
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 819095fa886db98cf43b6f0e66ba19c83d64d3c0
+    path: tests/test_crypto.py
+    span: L2389-L2389
+    symbol: OpenSSL.crypto.load_pkcs12
+    expected_operation: key_load
+    source_sha256: sha256:569478ee178f72f1094ea06ca91e36d4e45b658942b78be6377db1bd43be9645
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_rand.py
+    span: L36-L36
+    symbol: OpenSSL.rand.status
+    expected_operation: unknown
+    expected_algorithm: csprng
+    source_sha256: sha256:4ed656a08e189870ed0da45ffed572afdc9874d28c6694b12474aa905ab700fd
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_ssl.py
+    span: L1373-L1373
+    symbol: OpenSSL.SSL.Context.get_cert_store
+    expected_operation: unknown
+    source_sha256: sha256:b2e34b5b0dfce7d13369ec2a9ec74674c78f4a23919b5dbd153413201fb7ac4e
+  - repo: https://github.com/mitmproxy/mitmproxy
+    commit: c491986978a6280c29977482cb18698d6523a662
+    path: mitmproxy/net/tls.py
+    span: L79-L79
+    symbol: OpenSSL.SSL.Context.set_cipher_list
+    expected_operation: unknown
+    source_sha256: sha256:6058b0408a46b78d9d43457bab0095752a0be985682d12080d5dd783a2e1b5c0
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_ssl.py
+    span: L919-L919
+    symbol: OpenSSL.SSL.Context.set_options
+    expected_operation: unknown
+    source_sha256: sha256:b2e34b5b0dfce7d13369ec2a9ec74674c78f4a23919b5dbd153413201fb7ac4e
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_ssl.py
+    span: L471-L471
+    symbol: OpenSSL.SSL.Context.set_mode
+    expected_operation: unknown
+    source_sha256: sha256:b2e34b5b0dfce7d13369ec2a9ec74674c78f4a23919b5dbd153413201fb7ac4e
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_ssl.py
+    span: L1960-L1960
+    symbol: OpenSSL.SSL.Context.set_tlsext_use_srtp
+    expected_operation: unknown
+    source_sha256: sha256:b2e34b5b0dfce7d13369ec2a9ec74674c78f4a23919b5dbd153413201fb7ac4e
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_ssl.py
+    span: L1197-L1197
+    symbol: OpenSSL.SSL.Context.load_verify_locations
+    expected_operation: unknown
+    source_sha256: sha256:b2e34b5b0dfce7d13369ec2a9ec74674c78f4a23919b5dbd153413201fb7ac4e
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_ssl.py
+    span: L1372-L1372
+    symbol: OpenSSL.SSL.Context.set_default_verify_paths
+    expected_operation: unknown
+    source_sha256: sha256:b2e34b5b0dfce7d13369ec2a9ec74674c78f4a23919b5dbd153413201fb7ac4e
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_ssl.py
+    span: L2631-L2631
+    symbol: OpenSSL.SSL.Connection.set_options
+    expected_operation: unknown
+    source_sha256: sha256:b2e34b5b0dfce7d13369ec2a9ec74674c78f4a23919b5dbd153413201fb7ac4e
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_ssl.py
+    span: L3044-L3044
+    symbol: OpenSSL.SSL.Connection.set_verify
+    expected_operation: unknown
+    source_sha256: sha256:b2e34b5b0dfce7d13369ec2a9ec74674c78f4a23919b5dbd153413201fb7ac4e
+  - repo: https://github.com/pyca/pyopenssl
+    commit: 1487da3773b0db3977353c9e379ad74124002c43
+    path: tests/test_ssl.py
+    span: L3042-L3042
+    symbol: OpenSSL.SSL.Context.set_verify
+    expected_operation: certificate_validation
+    source_sha256: sha256:b2e34b5b0dfce7d13369ec2a9ec74674c78f4a23919b5dbd153413201fb7ac4e

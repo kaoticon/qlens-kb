@@ -1,0 +1,24 @@
+# Breadcrumb: qlens-kb / sinks/stdlib-go.yaml
+- id: source.env_read.go.getenv
+  kind: env_read
+  maturity: stable
+  symbols:
+    - "os.Getenv"
+    - "os.LookupEnv"
+  purpose: unknown
+  refs:
+    - "https://pkg.go.dev/os#Getenv"
+    - "https://pkg.go.dev/os#LookupEnv"
+  tests:
+    - repo: https://github.com/go-gitea/gitea
+      commit: 47f627870da5f2cb1c4ba4d1d5a6e1232c925679
+      path: modules/util/path.go
+      span: L299-L299
+      source_sha256: sha256:62e744004b22fa005b5e235fd7cffe3f55f630708df4deedc84a62566ebe86ab
+      symbol: os.Getenv
+    - repo: https://github.com/sigstore/cosign
+      commit: 0743bfcff5f81ec49ffcea2f61b98938f6ba70ec
+      path: cmd/cosign/cli/dockerfile/verify.go
+      span: L131-L131
+      source_sha256: sha256:2b6bab3bb3a6f4e3cd2754fccb736061c158eaf294324619f414282a106d267e
+      symbol: os.LookupEnv

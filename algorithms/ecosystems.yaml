@@ -1,0 +1,233 @@
+# Breadcrumb: qlens-kb / algorithms/ecosystems.yaml
+ecosystems:
+- c
+- cloud-tls
+- cose
+- csharp
+- dotnet
+- go
+- jca
+- jose
+- js
+- kms
+- kotlin
+- node
+- openssl
+- python
+- rust
+- ssh
+- tls
+- x509-oid
+- xml
+fallbacks:
+  c:
+  - openssl
+  - c
+  - jose
+  - tls
+  - ssh
+  - node
+  - jca
+  cloud-tls:
+  - tls
+  - kms
+  - jca
+  cose:
+  - tls
+  - ssh
+  - jose
+  - openssl
+  csharp:
+  - dotnet
+  - csharp
+  - jose
+  - tls
+  - openssl
+  - node
+  - jca
+  dotnet:
+  - dotnet
+  - csharp
+  - jose
+  - tls
+  - openssl
+  - node
+  - jca
+  go:
+  - openssl
+  - jose
+  - tls
+  - node
+  - jca
+  jose:
+  - tls
+  - ssh
+  - openssl
+  js:
+  - node
+  - js
+  - jose
+  - tls
+  - openssl
+  - jca
+  kms:
+  - cloud-tls
+  - jca
+  kotlin:
+  - jca
+  - jose
+  - tls
+  - openssl
+  node:
+  - node
+  - js
+  - jose
+  - tls
+  - openssl
+  - jca
+  openssl:
+  - openssl
+  - c
+  - jose
+  - tls
+  - ssh
+  - node
+  - jca
+  python:
+  - openssl
+  - jose
+  - tls
+  - node
+  - jca
+  rust:
+  - openssl
+  - jose
+  - tls
+  - node
+  - jca
+  ssh:
+  - tls
+  - jose
+  - openssl
+  tls:
+  - ssh
+  - jose
+  - openssl
+languages:
+  c:
+  - openssl
+  - jose
+  - tls
+  - cose
+  - ssh
+  - x509-oid
+  cpp:
+  - openssl
+  - jose
+  - tls
+  - cose
+  - ssh
+  - x509-oid
+  csharp:
+  - csharp
+  - dotnet
+  - jose
+  - tls
+  - cose
+  - ssh
+  - x509-oid
+  go:
+  - go
+  - jose
+  - tls
+  - cose
+  - ssh
+  - x509-oid
+  java:
+  - jca
+  - jose
+  - tls
+  - cose
+  - ssh
+  - x509-oid
+  javascript:
+  - js
+  - node
+  - openssl
+  - jose
+  - tls
+  - cose
+  - ssh
+  - x509-oid
+  kotlin:
+  - kotlin
+  - jca
+  - jose
+  - tls
+  - cose
+  - ssh
+  - x509-oid
+  python:
+  - python
+  - openssl
+  - jose
+  - tls
+  - cose
+  - ssh
+  - x509-oid
+  rust:
+  - rust
+  - openssl
+  - jose
+  - tls
+  - cose
+  - ssh
+  - x509-oid
+  typescript:
+  - js
+  - node
+  - openssl
+  - jose
+  - tls
+  - cose
+  - ssh
+  - x509-oid
+pq_assumptions:
+  code.goppa.sd:
+  - code
+  - code.goppa
+  code.quasi-cyclic.mdpc:
+  - code
+  - code.quasi-cyclic
+  code.quasi-cyclic.sd:
+  - code
+  - code.quasi-cyclic
+  hash.generic.spr:
+  - hash
+  - hash.generic
+  lattice.cyclotomic.mlwe:
+  - lattice
+  - lattice.cyclotomic
+  lattice.cyclotomic.msis:
+  - lattice
+  - lattice.cyclotomic
+  lattice.cyclotomic.ntru:
+  - lattice
+  - lattice.cyclotomic
+  lattice.cyclotomic.ntru-sis:
+  - lattice
+  - lattice.cyclotomic
+  lattice.cyclotomic.rlwe:
+  - lattice
+  - lattice.cyclotomic
+  lattice.prime.ntru:
+  - lattice
+  - lattice.prime
+  lattice.unstructured.lwe:
+  - lattice
+  - lattice.unstructured
+protocol_aliases:
+  jose:
+  - jwe
+  - jws
+  - jwt

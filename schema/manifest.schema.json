@@ -1,0 +1,150 @@
+{
+  "$id": "https://qlens.kaoticon.com/schema/kb/1/manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Signed bundle manifest (`manifest.json`).",
+  "properties": {
+    "content_digest": {
+      "description": "SHA-256 of canonical version metadata, file inventory and any extension claims.",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "created": {
+      "description": "RFC 3339 build timestamp.",
+      "format": "date-time",
+      "type": "string"
+    },
+    "extension": {
+      "additionalProperties": false,
+      "description": "Signed dependencies and typed extensions, present only on KB extension archives.",
+      "properties": {
+        "base_digest": {
+          "description": "Verified original base content digest.",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "dependencies": {
+          "description": "Earlier extension content digests, in application order.",
+          "items": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "extensions": {
+          "description": "Sorted, unique extension targets. All other files must be new.",
+          "items": {
+            "additionalProperties": false,
+            "description": "A single typed extension, bound to the exact normalized prior document.",
+            "properties": {
+              "id": {
+                "description": "Stable normalized document path in both the base and the layer.",
+                "minLength": 1,
+                "type": "string"
+              },
+              "kind": {
+                "description": "Document family, validated independently against the path.",
+                "enum": [
+                  "qlens.api-model",
+                  "qlens.recipe",
+                  "qlens.policy-pack"
+                ]
+              },
+              "predecessor": {
+                "description": "SHA-256 of the prior document including its final newline.",
+                "pattern": "^sha256:[0-9a-f]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "predecessor"
+            ],
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "namespace": {
+          "description": "Approved namespace of the extension publisher.",
+          "pattern": "^[a-z][a-z0-9.-]{0,127}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "namespace",
+        "base_digest",
+        "dependencies",
+        "extensions"
+      ],
+      "type": "object"
+    },
+    "files": {
+      "description": "Lexicographically sorted inventory of content files.",
+      "items": {
+        "additionalProperties": false,
+        "description": "Single file entry recorded inside [`BundleManifest`].",
+        "properties": {
+          "kind": {
+            "description": "Namespaced document kind identifier.",
+            "pattern": "^[a-z][a-z0-9.-]*\\.[a-z][a-z0-9-]*$",
+            "type": "string"
+          },
+          "path": {
+            "description": "Archive-relative path (forward-slash separated, normalized to `.json`).",
+            "minLength": 1,
+            "type": "string"
+          },
+          "sha256": {
+            "description": "Lowercase hex SHA-256 digest of the canonical file bytes.",
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "size": {
+            "description": "Exact byte length of the archive entry.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path",
+          "kind",
+          "sha256",
+          "size"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "kb_version": {
+      "description": "Release version string of this KB bundle (e.g. `\"2026.05.1\"`).",
+      "minLength": 1,
+      "type": "string"
+    },
+    "min_schema_version": {
+      "description": "Minimum reader schema version required to load this bundle.",
+      "maximum": 1,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "schema_version": {
+      "description": "Schema format version of this bundle.",
+      "maximum": 1,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "kb_version",
+    "schema_version",
+    "min_schema_version",
+    "created",
+    "content_digest",
+    "files"
+  ],
+  "title": "QLens KB Bundle Manifest",
+  "type": "object"
+}

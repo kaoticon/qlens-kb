@@ -1,0 +1,52 @@
+# Breadcrumb: qlens-kb / models/go/certificate-transparency-go.yaml
+- model: go.certificate_transparency_go
+  library:
+    ecosystem: go
+    purl: pkg:golang/github.com/google/certificate-transparency-go
+  maturity: stable
+  precedence: 100
+  refs:
+  - https://pkg.go.dev/github.com/google/certificate-transparency-go/x509
+  functions:
+    github.com/google/certificate-transparency-go/x509.ParsePKIXPublicKey:
+      operation: key_load
+      params:
+      - index: 0
+        meaning: data_in
+      lifecycle: key_load
+      symbols:
+      - github.com/google/certificate-transparency-go/x509.ParsePKIXPublicKey
+    github.com/google/certificate-transparency-go/x509.ParseCertificate:
+      lifecycle: key_load
+      operation: key_load
+      symbols:
+      - github.com/google/certificate-transparency-go/x509.ParseCertificate
+  tests:
+  - repo: https://github.com/cloudflare/cfssl
+    commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    path: vendor/github.com/google/certificate-transparency-go/jsonclient/client.go
+    span: L91-L91
+    symbol: github.com/google/certificate-transparency-go/x509.ParsePKIXPublicKey
+    expected_operation: key_load
+    source_sha256: sha256:a09bb9890d840f0abe18772e0e8e431be77883158e43bc74540b73fbce4d0d7a
+  - repo: https://github.com/cloudflare/cfssl
+    commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    path: vendor/github.com/google/certificate-transparency-go/signatures.go
+    span: L43-L43
+    symbol: github.com/google/certificate-transparency-go/x509.ParsePKIXPublicKey
+    expected_operation: key_load
+    source_sha256: sha256:d84e3eb0a2bcee23318b13c4cd1c24776903d0ce9d511ab13b7def2f6028d14d
+  - repo: https://github.com/cloudflare/cfssl
+    commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    path: vendor/github.com/google/certificate-transparency-go/signatures.go
+    span: L53-L53
+    symbol: github.com/google/certificate-transparency-go/x509.ParsePKIXPublicKey
+    expected_operation: key_load
+    source_sha256: sha256:d84e3eb0a2bcee23318b13c4cd1c24776903d0ce9d511ab13b7def2f6028d14d
+  - commit: 81d78bbc067c041b0300da2d6b36e2f6500b29f7
+    expected_operation: key_load
+    source_sha256: sha256:3eb87607c6a8c74284081e7d5707e0aaa03c5861abb8ac43b7a28b0a72ed18c9
+    path: vendor/github.com/google/certificate-transparency-go/types.go
+    repo: https://github.com/cloudflare/cfssl
+    span: L398-L398
+    symbol: github.com/google/certificate-transparency-go/x509.ParseCertificate

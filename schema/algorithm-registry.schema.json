@@ -1,0 +1,997 @@
+{
+  "$defs": {
+    "cyclonedxAlgorithmProperties": {
+      "additionalProperties": false,
+      "description": "CycloneDX cryptographic properties metadata validated against the target schema enums.",
+      "properties": {
+        "algorithmFamily": {
+          "description": "CycloneDX 1.7 algorithm family identifier from cryptography-defs.schema.json.",
+          "enum": [
+            "3DES",
+            "3GPP-XOR",
+            "A5/1",
+            "A5/2",
+            "AES",
+            "ARIA",
+            "Argon2",
+            "Ascon",
+            "BLAKE2",
+            "BLAKE3",
+            "BLS",
+            "Blowfish",
+            "CAMELLIA",
+            "CAST5",
+            "CAST6",
+            "CMAC",
+            "CMEA",
+            "CTR_DRBG",
+            "ChaCha",
+            "ChaCha20",
+            "DES",
+            "DSA",
+            "ECDH",
+            "ECDSA",
+            "ECIES",
+            "EdDSA",
+            "ElGamal",
+            "FFDH",
+            "Fortuna",
+            "GOST",
+            "HC",
+            "HKDF",
+            "HMAC",
+            "HMAC_DRBG",
+            "HPKE",
+            "Hash_DRBG",
+            "IDEA",
+            "IKE-PRF",
+            "J-PAKE",
+            "LMS",
+            "MD2",
+            "MD4",
+            "MD5",
+            "MILENAGE",
+            "ML-DSA",
+            "ML-KEM",
+            "MQV",
+            "OPAQUE",
+            "PBES1",
+            "PBES2",
+            "PBKDF1",
+            "PBKDF2",
+            "PBMAC1",
+            "Poly1305",
+            "RABBIT",
+            "RC2",
+            "RC4",
+            "RC5",
+            "RC6",
+            "RIPEMD",
+            "RSAES-OAEP",
+            "RSAES-PKCS1",
+            "RSASSA-PKCS1",
+            "RSASSA-PSS",
+            "SEED",
+            "SHA-1",
+            "SHA-2",
+            "SHA-3",
+            "SLH-DSA",
+            "SM2",
+            "SM3",
+            "SM4",
+            "SM9",
+            "SNOW3G",
+            "SP800-108",
+            "SPAKE2",
+            "SPAKE2PLUS",
+            "SRP",
+            "Salsa20",
+            "Serpent",
+            "SipHash",
+            "Skipjack",
+            "TUAK",
+            "Twofish",
+            "UMAC",
+            "Whirlpool",
+            "X3DH",
+            "XMSS",
+            "Yarrow",
+            "ZUC",
+            "bcrypt",
+            "scrypt",
+            "yescrypt"
+          ],
+          "type": "string"
+        },
+        "curve": {
+          "description": "CycloneDX 1.7 elliptic curve identifier from cryptography-defs.schema.json.",
+          "enum": [
+            "anssi/FRP256v1",
+            "bls/BLS12-377",
+            "bls/BLS12-381",
+            "bls/BLS12-446",
+            "bls/BLS12-455",
+            "bls/BLS12-638",
+            "bls/BLS24-477",
+            "bls/Bandersnatch",
+            "bn/bn158",
+            "bn/bn190",
+            "bn/bn222",
+            "bn/bn254",
+            "bn/bn286",
+            "bn/bn318",
+            "bn/bn350",
+            "bn/bn382",
+            "bn/bn414",
+            "bn/bn446",
+            "bn/bn478",
+            "bn/bn510",
+            "bn/bn542",
+            "bn/bn574",
+            "bn/bn606",
+            "bn/bn638",
+            "brainpool/brainpoolP160r1",
+            "brainpool/brainpoolP160t1",
+            "brainpool/brainpoolP192r1",
+            "brainpool/brainpoolP192t1",
+            "brainpool/brainpoolP224r1",
+            "brainpool/brainpoolP224t1",
+            "brainpool/brainpoolP256r1",
+            "brainpool/brainpoolP256t1",
+            "brainpool/brainpoolP320r1",
+            "brainpool/brainpoolP320t1",
+            "brainpool/brainpoolP384r1",
+            "brainpool/brainpoolP384t1",
+            "brainpool/brainpoolP512r1",
+            "brainpool/brainpoolP512t1",
+            "gost/gost256",
+            "gost/gost512",
+            "gost/id-GostR3410-2001-CryptoPro-A-ParamSet",
+            "gost/id-GostR3410-2001-CryptoPro-B-ParamSet",
+            "gost/id-GostR3410-2001-CryptoPro-C-ParamSet",
+            "gost/id-tc26-gost-3410-12-512-paramSetA",
+            "gost/id-tc26-gost-3410-12-512-paramSetB",
+            "gost/id-tc26-gost-3410-2012-256-paramSetA",
+            "gost/id-tc26-gost-3410-2012-512-paramSetC",
+            "mnt/mnt1",
+            "mnt/mnt2/1",
+            "mnt/mnt2/2",
+            "mnt/mnt3/1",
+            "mnt/mnt3/2",
+            "mnt/mnt3/3",
+            "mnt/mnt4",
+            "mnt/mnt5/1",
+            "mnt/mnt5/2",
+            "mnt/mnt5/3",
+            "nist/B-163",
+            "nist/B-233",
+            "nist/B-283",
+            "nist/B-409",
+            "nist/B-571",
+            "nist/K-163",
+            "nist/K-233",
+            "nist/K-283",
+            "nist/K-409",
+            "nist/K-571",
+            "nist/P-192",
+            "nist/P-224",
+            "nist/P-256",
+            "nist/P-384",
+            "nist/P-521",
+            "nums/ed-254-mont",
+            "nums/ed-255-mers",
+            "nums/ed-256-mont",
+            "nums/ed-382-mont",
+            "nums/ed-383-mers",
+            "nums/ed-384-mont",
+            "nums/ed-510-mont",
+            "nums/ed-511-mers",
+            "nums/ed-512-mont",
+            "nums/numsp256d1",
+            "nums/numsp256t1",
+            "nums/numsp384d1",
+            "nums/numsp384t1",
+            "nums/numsp512d1",
+            "nums/numsp512t1",
+            "nums/w-254-mont",
+            "nums/w-255-mers",
+            "nums/w-256-mont",
+            "nums/w-382-mont",
+            "nums/w-383-mers",
+            "nums/w-384-mont",
+            "nums/w-510-mont",
+            "nums/w-511-mers",
+            "nums/w-512-mont",
+            "oakley/192-bit Random ECP Group",
+            "oakley/224-bit Random ECP Group",
+            "oakley/256-bit Random ECP Group",
+            "oakley/384-bit Random ECP Group",
+            "oakley/521-bit Random ECP Group",
+            "oakley/Oakley Group 3",
+            "oakley/Oakley Group 4",
+            "oscaa/SM2",
+            "other/BADA55-R-256",
+            "other/BADA55-VPR-224",
+            "other/BADA55-VPR2-224",
+            "other/BADA55-VR-224",
+            "other/BADA55-VR-256",
+            "other/BADA55-VR-384",
+            "other/Curve1174",
+            "other/Curve22103",
+            "other/Curve25519",
+            "other/Curve383187",
+            "other/Curve41417",
+            "other/Curve4417",
+            "other/Curve448",
+            "other/Curve67254",
+            "other/E-222",
+            "other/E-382",
+            "other/E-521",
+            "other/Ed25519",
+            "other/Ed448",
+            "other/Ed448-Goldilocks",
+            "other/FourQ",
+            "other/Fp224BN",
+            "other/Fp254BNa",
+            "other/Fp254BNb",
+            "other/Fp254n2BNa",
+            "other/Fp256BN",
+            "other/Fp384BN",
+            "other/Fp512BN",
+            "other/JubJub",
+            "other/M-221",
+            "other/M-383",
+            "other/M-511",
+            "other/MDC201601",
+            "other/Pallas",
+            "other/Tom-256",
+            "other/Tom-384",
+            "other/Tom-521",
+            "other/Tweedledee",
+            "other/Tweedledum",
+            "other/Vesta",
+            "other/ssc-160",
+            "other/ssc-192",
+            "other/ssc-224",
+            "other/ssc-256",
+            "other/ssc-288",
+            "other/ssc-320",
+            "other/ssc-384",
+            "other/ssc-512",
+            "secg/secp112r1",
+            "secg/secp112r2",
+            "secg/secp128r1",
+            "secg/secp128r2",
+            "secg/secp160k1",
+            "secg/secp160r1",
+            "secg/secp160r2",
+            "secg/secp192k1",
+            "secg/secp192r1",
+            "secg/secp224k1",
+            "secg/secp224r1",
+            "secg/secp256k1",
+            "secg/secp256r1",
+            "secg/secp384r1",
+            "secg/secp521r1",
+            "secg/sect113r1",
+            "secg/sect113r2",
+            "secg/sect131r1",
+            "secg/sect131r2",
+            "secg/sect163k1",
+            "secg/sect163r1",
+            "secg/sect163r2",
+            "secg/sect193r1",
+            "secg/sect193r2",
+            "secg/sect233k1",
+            "secg/sect233r1",
+            "secg/sect239k1",
+            "secg/sect283k1",
+            "secg/sect283r1",
+            "secg/sect409k1",
+            "secg/sect409r1",
+            "secg/sect571k1",
+            "secg/sect571r1",
+            "wtls/wap-wsg-idm-ecid-wtls1",
+            "wtls/wap-wsg-idm-ecid-wtls10",
+            "wtls/wap-wsg-idm-ecid-wtls11",
+            "wtls/wap-wsg-idm-ecid-wtls12",
+            "wtls/wap-wsg-idm-ecid-wtls3",
+            "wtls/wap-wsg-idm-ecid-wtls4",
+            "wtls/wap-wsg-idm-ecid-wtls5",
+            "wtls/wap-wsg-idm-ecid-wtls6",
+            "wtls/wap-wsg-idm-ecid-wtls7",
+            "wtls/wap-wsg-idm-ecid-wtls8",
+            "wtls/wap-wsg-idm-ecid-wtls9",
+            "x962/c2onb191v4",
+            "x962/c2onb191v5",
+            "x962/c2onb239v4",
+            "x962/c2onb239v5",
+            "x962/c2pnb163v1",
+            "x962/c2pnb163v2",
+            "x962/c2pnb163v3",
+            "x962/c2pnb176w1",
+            "x962/c2pnb208w1",
+            "x962/c2pnb272w1",
+            "x962/c2pnb304w1",
+            "x962/c2pnb368w1",
+            "x962/c2tnb191v1",
+            "x962/c2tnb191v2",
+            "x962/c2tnb191v3",
+            "x962/c2tnb239v1",
+            "x962/c2tnb239v2",
+            "x962/c2tnb239v3",
+            "x962/c2tnb359v1",
+            "x962/c2tnb431r1",
+            "x962/prime192v1",
+            "x962/prime192v2",
+            "x962/prime192v3",
+            "x962/prime239v1",
+            "x962/prime239v2",
+            "x962/prime239v3",
+            "x962/prime256v1",
+            "x963/ansip160k1",
+            "x963/ansip160r1",
+            "x963/ansip160r2",
+            "x963/ansip192k1",
+            "x963/ansip224k1",
+            "x963/ansip224r1",
+            "x963/ansip256k1",
+            "x963/ansip384r1",
+            "x963/ansip521r1",
+            "x963/ansit163k1",
+            "x963/ansit163r1",
+            "x963/ansit163r2",
+            "x963/ansit193r1",
+            "x963/ansit193r2",
+            "x963/ansit233k1",
+            "x963/ansit233r1",
+            "x963/ansit239k1",
+            "x963/ansit283k1",
+            "x963/ansit283r1",
+            "x963/ansit409k1",
+            "x963/ansit409r1",
+            "x963/ansit571k1",
+            "x963/ansit571r1"
+          ],
+          "type": "string"
+        },
+        "mode": {
+          "description": "CycloneDX 1.7 cipher mode of operation.",
+          "enum": [
+            "cbc",
+            "ccm",
+            "cfb",
+            "ctr",
+            "ecb",
+            "gcm",
+            "ofb",
+            "other",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "padding": {
+          "description": "CycloneDX 1.7 padding scheme identifier.",
+          "enum": [
+            "oaep",
+            "other",
+            "pkcs1v15",
+            "pkcs5",
+            "pkcs7",
+            "raw",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "parameterSetIdentifier": {
+          "description": "CycloneDX parameter set identifier.",
+          "type": "string"
+        },
+        "primitive": {
+          "description": "CycloneDX 1.7 cryptographic primitive classification.",
+          "enum": [
+            "ae",
+            "block-cipher",
+            "combiner",
+            "drbg",
+            "hash",
+            "kdf",
+            "kem",
+            "key-agree",
+            "key-wrap",
+            "mac",
+            "other",
+            "pke",
+            "signature",
+            "stream-cipher",
+            "unknown",
+            "xof"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$id": "https://qlens.kaoticon.com/schema/kb/1/algorithm-registry.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "additionalProperties": false,
+    "description": "Canonical entry in the KB algorithm registry.",
+    "properties": {
+      "accepts_bit_width": {
+        "description": "Whether this algorithm accepts a nominal integer bit-width initialization argument\n(distinct from named-group algorithms whose width is fixed by the selected group or curve).",
+        "type": "boolean"
+      },
+      "aliases": {
+        "default": [],
+        "description": "Legacy or secondary algorithm IDs aliased by this canonical entry.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "assumptions": {
+        "default": [],
+        "description": "Post-quantum hardness assumptions this algorithm relies on.",
+        "items": {
+          "description": "Validated post-quantum hardness assumption identifier (`<class>.<structure>.<problem>`).",
+          "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "block_bits": {
+        "description": "Fixed cipher block size in bits (equals required IV length for CBC, CFB, OFB, and CTR modes).",
+        "maximum": 65535,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "classical_security": {
+        "additionalProperties": false,
+        "default": null,
+        "description": "Classical bit-strength rules.",
+        "properties": {
+          "by_curve": {
+            "additionalProperties": {
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "default": {},
+            "description": "Mapping from curve ID to classical security bits.",
+            "type": "object"
+          },
+          "by_key_size": {
+            "additionalProperties": {
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "default": {},
+            "description": "Mapping from key size in bits (decimal string) to classical bits.",
+            "type": "object"
+          },
+          "fixed": {
+            "default": null,
+            "description": "Fixed classical security in bits when unparametrized.",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "codepoints": {
+        "additionalProperties": false,
+        "default": null,
+        "description": "Associated protocol codepoints.",
+        "properties": {
+          "cose_alg": {
+            "description": "IANA COSE algorithm identifier.",
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "jose_alg": {
+            "description": "IANA JOSE algorithm identifier.",
+            "type": "string"
+          },
+          "pgp_pubkey_alg": {
+            "description": "IANA OpenPGP public-key algorithm numeric identifiers mapped to this algorithm.",
+            "items": {
+              "maximum": 255,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "tls_ciphersuite": {
+            "description": "IANA TLS Cipher Suite codepoint.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "tls_group": {
+            "description": "IANA TLS Supported Groups codepoint.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "tls_sigalg": {
+            "description": "IANA TLS SignatureScheme codepoint.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "components": {
+        "default": [],
+        "description": "Component algorithm references for hybrid/composite constructions.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "cyclonedx": {
+        "$ref": "#/$defs/cyclonedxAlgorithmProperties",
+        "default": null,
+        "description": "CycloneDX 1.7 metadata mapping."
+      },
+      "family": {
+        "description": "Algorithm family name (`AES`, `ML-KEM`, `RSA`, ...).",
+        "minLength": 1,
+        "type": "string"
+      },
+      "id": {
+        "description": "Canonical lowercase registry ID (`aes`, `ml-kem`, `rsa-oaep`, ...).",
+        "pattern": "^[a-z0-9][a-z0-9-]*$",
+        "type": "string"
+      },
+      "iv_bits": {
+        "description": "Standard fixed or recommended IV or nonce length in bits for single-mode AEAD or stream ciphers.",
+        "maximum": 65535,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "maturity": {
+        "description": "Entry maturity.",
+        "enum": [
+          "experimental",
+          "beta",
+          "stable"
+        ]
+      },
+      "mode_properties": {
+        "additionalProperties": {
+          "additionalProperties": false,
+          "description": "Block-cipher mode behavioral properties declared in `algorithms/families.yaml`.",
+          "properties": {
+            "authenticated": {
+              "default": false,
+              "description": "Whether this mode provides integrated authenticated encryption (AEAD).",
+              "type": "boolean"
+            },
+            "padded_block": {
+              "default": false,
+              "description": "Whether this mode processes padded full blocks.",
+              "type": "boolean"
+            },
+            "requires_block_iv": {
+              "default": false,
+              "description": "Whether this mode requires an initialization vector matching the single cipher block size.",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "description": "Block-cipher mode behavioral properties declared on this family, keyed by canonical lowercase mode identifier.",
+        "propertyNames": {
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "nist_level": {
+        "default": null,
+        "description": "Default NIST security level.",
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "notes": {
+        "default": null,
+        "description": "Explanatory notes.",
+        "type": "string"
+      },
+      "oid_by_params": {
+        "description": "Ordered parameter-conditional PKIX / ASN.1 OID selection rules.",
+        "items": {
+          "additionalProperties": false,
+          "description": "Parameter-conditional PKIX / ASN.1 OID selection rule on an [`AlgorithmDef`].",
+          "properties": {
+            "oid": {
+              "description": "PKIX / ASN.1 dotted object identifier selected when all `when` bindings match.",
+              "pattern": "^[0-9]+(\\.[0-9]+)+$",
+              "type": "string"
+            },
+            "when": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "description": "Boolean scalar.",
+                    "type": "boolean"
+                  },
+                  {
+                    "description": "Signed integer scalar.",
+                    "type": "integer"
+                  },
+                  {
+                    "description": "String scalar.",
+                    "type": "string"
+                  }
+                ],
+                "description": "Scalar configuration or default parameter value inside YAML KB entries."
+              },
+              "description": "Exact parameter key-value bindings required for this rule to match.",
+              "minProperties": 1,
+              "type": "object"
+            }
+          },
+          "required": [
+            "when",
+            "oid"
+          ],
+          "type": "object"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "oids": {
+        "default": [],
+        "description": "Associated PKIX / ASN.1 OIDs.",
+        "items": {
+          "pattern": "^[0-9]+(\\.[0-9]+)+$",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "operations": {
+        "default": [],
+        "description": "Operations this algorithm can perform.",
+        "items": {
+          "enum": [
+            "encrypt",
+            "decrypt",
+            "sign",
+            "verify",
+            "encapsulate",
+            "decapsulate",
+            "key_agreement",
+            "key_transport",
+            "key_wrap",
+            "key_unwrap",
+            "key_generation",
+            "key_derivation",
+            "password_hash",
+            "hash",
+            "mac",
+            "mac_verify",
+            "random",
+            "protocol_config",
+            "certificate_validation",
+            "key_load"
+          ]
+        },
+        "type": "array"
+      },
+      "parameter_sets": {
+        "additionalProperties": {
+          "additionalProperties": false,
+          "description": "Parameter-set metadata for NIST PQC and parametrized primitives (`ML-KEM-768`, etc.).",
+          "properties": {
+            "classical_bits": {
+              "default": null,
+              "description": "Classical security strength in bits.",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "cyclonedx": {
+              "$ref": "#/$defs/cyclonedxAlgorithmProperties",
+              "default": null,
+              "description": "Optional CycloneDX 1.7 metadata overrides."
+            },
+            "effective_bits": {
+              "default": null,
+              "description": "Post-quantum effective security strength in bits.",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "nist_level": {
+              "default": null,
+              "description": "NIST security level (`0..=5`).",
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "oid": {
+              "default": null,
+              "description": "Associated X.509/PKIX OID, if assigned.",
+              "pattern": "^[0-9]+(\\.[0-9]+)+$",
+              "type": "string"
+            },
+            "params": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "description": "Boolean scalar.",
+                    "type": "boolean"
+                  },
+                  {
+                    "description": "Signed integer scalar.",
+                    "type": "integer"
+                  },
+                  {
+                    "description": "String scalar.",
+                    "type": "string"
+                  }
+                ],
+                "description": "Scalar configuration or default parameter value inside YAML KB entries."
+              },
+              "default": {},
+              "description": "Implicit parameter bindings implied by this parameter set.",
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "default": {},
+        "description": "Named parameter sets (`ML-KEM-768`, `ML-DSA-65`, ...).",
+        "type": "object"
+      },
+      "params": {
+        "additionalProperties": {
+          "additionalProperties": false,
+          "description": "Algorithm registry parameter definition.",
+          "properties": {
+            "default": {
+              "anyOf": [
+                {
+                  "description": "Boolean scalar.",
+                  "type": "boolean"
+                },
+                {
+                  "description": "Signed integer scalar.",
+                  "type": "integer"
+                },
+                {
+                  "description": "String scalar.",
+                  "type": "string"
+                }
+              ],
+              "default": null,
+              "description": "Optional default scalar value."
+            },
+            "enum": {
+              "default": [],
+              "description": "Allowed enumerated values if restricted.",
+              "items": {
+                "anyOf": [
+                  {
+                    "description": "Boolean scalar.",
+                    "type": "boolean"
+                  },
+                  {
+                    "description": "Signed integer scalar.",
+                    "type": "integer"
+                  },
+                  {
+                    "description": "String scalar.",
+                    "type": "string"
+                  }
+                ],
+                "description": "Scalar configuration or default parameter value inside YAML KB entries."
+              },
+              "type": "array"
+            },
+            "required": {
+              "default": false,
+              "description": "Whether this parameter is required for classical/quantum resolution.",
+              "type": "boolean"
+            },
+            "type": {
+              "description": "Expected parameter domain (`int`, `string`, `bool`, `algorithm_ref`, ...).",
+              "enum": [
+                "int",
+                "string",
+                "bool",
+                "algorithm_ref",
+                "mode_ref",
+                "curve_ref",
+                "hash_ref"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        "default": {},
+        "description": "Supported parameter definitions.",
+        "type": "object"
+      },
+      "primary_oid": {
+        "description": "Canonical primary PKIX / ASN.1 OID when multiple OIDs belong to this family.",
+        "pattern": "^[0-9]+(\\.[0-9]+)+$",
+        "type": "string"
+      },
+      "primitive": {
+        "description": "CycloneDX 1.7 primitive classification.",
+        "enum": [
+          "ae",
+          "block-cipher",
+          "crng",
+          "drbg",
+          "hash",
+          "kdf",
+          "kem",
+          "key-agree",
+          "mac",
+          "other",
+          "pke",
+          "protocol",
+          "signature",
+          "stream-cipher",
+          "xof"
+        ]
+      },
+      "provider_default_curves": {
+        "additionalProperties": {
+          "pattern": "^[a-z0-9][a-z0-9._-]*$",
+          "type": "string"
+        },
+        "description": "Default canonical curve or named-group ID selected by named cryptographic providers when\nno curve or width parameter is supplied explicitly.",
+        "propertyNames": {
+          "minLength": 1
+        },
+        "type": "object"
+      },
+      "quantum": {
+        "additionalProperties": false,
+        "description": "Quantum security status and effective bit rules.",
+        "properties": {
+          "effective_bits": {
+            "anyOf": [
+              {
+                "description": "Constant post-quantum effective bits.",
+                "maximum": 65535,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "additionalProperties": false,
+                "description": "Lookup table parameterized by key size or fallback fixed value.",
+                "properties": {
+                  "by_key_size": {
+                    "additionalProperties": {
+                      "maximum": 65535,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "default": {},
+                    "description": "Mapping from key size in bits (decimal string) to effective bits.",
+                    "type": "object"
+                  },
+                  "fixed": {
+                    "default": null,
+                    "description": "Default effective bits when no key size matches.",
+                    "maximum": 65535,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            ],
+            "default": null,
+            "description": "Post-Grover / post-quantum effective strength."
+          },
+          "note": {
+            "default": null,
+            "description": "Optional standards note explaining post-quantum security bounds.",
+            "type": "string"
+          },
+          "status": {
+            "description": "Post-quantum vulnerability class.",
+            "enum": [
+              "shor_broken",
+              "grover_reduced",
+              "pq_safe",
+              "hybrid_pq",
+              "not_applicable",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "refs": {
+        "description": "Authoritative FIPS / SP / RFC citations.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "security_status": {
+        "description": "Optional cryptographic hygiene status grounded in authoritative standards.",
+        "enum": [
+          "acceptable",
+          "legacy",
+          "deprecated",
+          "broken"
+        ]
+      },
+      "spki": {
+        "additionalProperties": false,
+        "description": "Optional X.509 `SubjectPublicKeyInfo` parsing and validation metadata.",
+        "properties": {
+          "encoding": {
+            "description": "SubjectPublicKeyInfo encoding convention for this family.",
+            "enum": [
+              "rsa",
+              "raw_fixed"
+            ]
+          },
+          "params_absent": {
+            "default": false,
+            "description": "Whether `AlgorithmIdentifier.parameters` must be absent for this encoding.",
+            "type": "boolean"
+          },
+          "raw_key_bytes": {
+            "description": "Expected exact raw public key length in bytes for [`SpkiEncoding::RawFixed`].",
+            "maximum": 65535,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "encoding"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "id",
+      "family",
+      "primitive",
+      "maturity",
+      "quantum",
+      "refs"
+    ],
+    "type": "object"
+  },
+  "minItems": 1,
+  "title": "QLens KB Algorithm Registry",
+  "type": "array"
+}

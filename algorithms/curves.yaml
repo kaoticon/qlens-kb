@@ -1,0 +1,513 @@
+# Breadcrumb: qlens-kb / algorithms/curves.yaml
+- aliases:
+  - prime192v1
+  - P-192
+  - NIST P-192
+  - secp192r1
+  classical_bits: 96
+  codepoints:
+    tls_group: 19
+  family: NIST-P
+  algorithm: ec
+  field_bits: 192
+  id: secp192r1
+  maturity: stable
+  security_status: deprecated
+  nist_level: 0
+  oids:
+  - 1.2.840.10045.3.1.1
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5480
+  - SEC 2
+- aliases:
+  - P-224
+  - NIST P-224
+  - secp224r1
+  classical_bits: 112
+  codepoints:
+    tls_group: 21
+  family: NIST-P
+  algorithm: ec
+  field_bits: 224
+  id: secp224r1
+  maturity: stable
+  security_status: legacy
+  nist_level: 0
+  oids:
+  - 1.3.132.0.33
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - FIPS 186-5
+  - RFC 5480
+- aliases:
+  - prime256v1
+  - P-256
+  - P_256
+  - p256
+  - NIST P-256
+  - secp256r1
+  classical_bits: 128
+  codepoints:
+    cose_crv: 1
+    jose_crv: P-256
+    tls_group: 23
+  family: NIST-P
+  algorithm: ec
+  field_bits: 256
+  id: secp256r1
+  maturity: stable
+  nist_level: 0
+  oids:
+  - 1.2.840.10045.3.1.7
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - FIPS 186-5
+  - RFC 5480
+- aliases:
+  - P-384
+  - P_384
+  - p384
+  - NIST P-384
+  - secp384r1
+  classical_bits: 192
+  codepoints:
+    cose_crv: 2
+    jose_crv: P-384
+    tls_group: 24
+  family: NIST-P
+  algorithm: ec
+  field_bits: 384
+  id: secp384r1
+  maturity: stable
+  nist_level: 0
+  oids:
+  - 1.3.132.0.34
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - FIPS 186-5
+  - RFC 5480
+- aliases:
+  - P-521
+  - P_521
+  - p521
+  - NIST P-521
+  - secp521r1
+  classical_bits: 256
+  codepoints:
+    cose_crv: 3
+    jose_crv: P-521
+    tls_group: 25
+  family: NIST-P
+  algorithm: ec
+  field_bits: 521
+  id: secp521r1
+  maturity: stable
+  nist_level: 0
+  oids:
+  - 1.3.132.0.35
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - FIPS 186-5
+  - RFC 5480
+- aliases:
+  - secp256k1
+  - P-256K1
+  classical_bits: 128
+  codepoints:
+    jose_crv: secp256k1
+    tls_group: 22
+  family: SECG-K
+  algorithm: ec
+  field_bits: 256
+  id: secp256k1
+  maturity: stable
+  nist_level: 0
+  oids:
+  - 1.3.132.0.10
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - SEC 2
+  - RFC 8812
+- aliases:
+  - K-163
+  - sect163k1
+  classical_bits: 80
+  family: NIST-K
+  algorithm: ec
+  field_bits: 163
+  id: sect163k1
+  maturity: stable
+  security_status: deprecated
+  nist_level: 0
+  oids:
+  - 1.3.132.0.1
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5480
+- aliases:
+  - B-163
+  - sect163r2
+  classical_bits: 80
+  family: NIST-B
+  algorithm: ec
+  field_bits: 163
+  id: sect163r2
+  maturity: stable
+  security_status: deprecated
+  nist_level: 0
+  oids:
+  - 1.3.132.0.15
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5480
+- aliases:
+  - K-233
+  - sect233k1
+  classical_bits: 112
+  family: NIST-K
+  algorithm: ec
+  field_bits: 233
+  id: sect233k1
+  maturity: stable
+  security_status: deprecated
+  nist_level: 0
+  oids:
+  - 1.3.132.0.26
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5480
+- aliases:
+  - B-233
+  - sect233r1
+  classical_bits: 112
+  family: NIST-B
+  algorithm: ec
+  field_bits: 233
+  id: sect233r1
+  maturity: stable
+  security_status: deprecated
+  nist_level: 0
+  oids:
+  - 1.3.132.0.27
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5480
+- aliases:
+  - K-283
+  - sect283k1
+  classical_bits: 128
+  family: NIST-K
+  algorithm: ec
+  field_bits: 283
+  id: sect283k1
+  maturity: stable
+  security_status: deprecated
+  nist_level: 0
+  oids:
+  - 1.3.132.0.16
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5480
+- aliases:
+  - B-283
+  - sect283r1
+  classical_bits: 128
+  family: NIST-B
+  algorithm: ec
+  field_bits: 283
+  id: sect283r1
+  maturity: stable
+  security_status: deprecated
+  nist_level: 0
+  oids:
+  - 1.3.132.0.17
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5480
+- aliases:
+  - K-409
+  - sect409k1
+  classical_bits: 192
+  family: NIST-K
+  algorithm: ec
+  field_bits: 409
+  id: sect409k1
+  maturity: stable
+  security_status: deprecated
+  nist_level: 0
+  oids:
+  - 1.3.132.0.36
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5480
+- aliases:
+  - B-409
+  - sect409r1
+  classical_bits: 192
+  family: NIST-B
+  algorithm: ec
+  field_bits: 409
+  id: sect409r1
+  maturity: stable
+  security_status: deprecated
+  nist_level: 0
+  oids:
+  - 1.3.132.0.37
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5480
+- aliases:
+  - K-571
+  - sect571k1
+  classical_bits: 256
+  family: NIST-K
+  algorithm: ec
+  field_bits: 571
+  id: sect571k1
+  maturity: stable
+  security_status: deprecated
+  nist_level: 0
+  oids:
+  - 1.3.132.0.38
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5480
+- aliases:
+  - B-571
+  - sect571r1
+  classical_bits: 256
+  family: NIST-B
+  algorithm: ec
+  field_bits: 571
+  id: sect571r1
+  maturity: stable
+  security_status: deprecated
+  nist_level: 0
+  oids:
+  - 1.3.132.0.39
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5480
+- aliases:
+  - brainpoolP256r1
+  - brainpoolp256r1
+  classical_bits: 128
+  codepoints:
+    tls_group: 26
+  family: Brainpool
+  algorithm: ec
+  field_bits: 256
+  id: brainpoolp256r1
+  maturity: stable
+  nist_level: 0
+  oids:
+  - 1.3.36.3.3.2.8.1.1.7
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5639
+  - RFC 7027
+- aliases:
+  - brainpoolP384r1
+  - brainpoolp384r1
+  classical_bits: 192
+  codepoints:
+    tls_group: 27
+  family: Brainpool
+  algorithm: ec
+  field_bits: 384
+  id: brainpoolp384r1
+  maturity: stable
+  nist_level: 0
+  oids:
+  - 1.3.36.3.3.2.8.1.1.11
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5639
+  - RFC 7027
+- aliases:
+  - brainpoolP512r1
+  - brainpoolp512r1
+  classical_bits: 256
+  codepoints:
+    tls_group: 28
+  family: Brainpool
+  algorithm: ec
+  field_bits: 512
+  id: brainpoolp512r1
+  maturity: stable
+  nist_level: 0
+  oids:
+  - 1.3.36.3.3.2.8.1.1.13
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5639
+  - RFC 7027
+- aliases:
+  - brainpoolP512t1
+  - brainpoolp512t1
+  classical_bits: 256
+  family: Brainpool
+  algorithm: ec
+  field_bits: 512
+  id: brainpoolp512t1
+  maturity: stable
+  nist_level: 0
+  oids:
+  - 1.3.36.3.3.2.8.1.1.14
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 5639
+- aliases:
+  - X25519
+  - Curve25519
+  - x25519
+  classical_bits: 128
+  codepoints:
+    cose_crv: 4
+    jose_crv: X25519
+    tls_group: 29
+  family: Montgomery
+  algorithm: x25519
+  field_bits: 255
+  id: x25519
+  key_bits: 256
+  maturity: stable
+  named_group: true
+  nist_level: 0
+  oids:
+  - 1.3.101.110
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 7748
+  - RFC 8410
+- aliases:
+  - X448
+  - Curve448
+  - x448
+  classical_bits: 224
+  codepoints:
+    cose_crv: 5
+    jose_crv: X448
+    tls_group: 30
+  family: Montgomery
+  algorithm: x448
+  field_bits: 448
+  id: x448
+  maturity: stable
+  named_group: true
+  nist_level: 0
+  oids:
+  - 1.3.101.111
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 7748
+  - RFC 8410
+- aliases:
+  - Ed25519
+  - Edwards25519
+  - ed25519
+  classical_bits: 128
+  codepoints:
+    cose_crv: 6
+    jose_crv: Ed25519
+  family: Edwards
+  algorithm: ed25519
+  field_bits: 255
+  id: ed25519
+  key_bits: 256
+  maturity: stable
+  named_group: true
+  nist_level: 0
+  oids:
+  - 1.3.101.112
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 8032
+  - RFC 8410
+- aliases:
+  - Ed448
+  - Edwards448
+  - ed448
+  classical_bits: 224
+  codepoints:
+    cose_crv: 7
+    jose_crv: Ed448
+  family: Edwards
+  algorithm: ed448
+  field_bits: 448
+  id: ed448
+  maturity: stable
+  named_group: true
+  nist_level: 0
+  oids:
+  - 1.3.101.113
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - RFC 8032
+  - RFC 8410
+- aliases:
+  - sm2p256v1
+  classical_bits: 128
+  family: SM2
+  algorithm: sm2
+  field_bits: 256
+  id: sm2p256v1
+  maturity: stable
+  nist_level: 0
+  oids:
+  - 1.2.156.10197.1.301
+  quantum:
+    effective_bits: 0
+    status: shor_broken
+  refs:
+  - GB/T 32918
+  - ISO/IEC 14888-3
